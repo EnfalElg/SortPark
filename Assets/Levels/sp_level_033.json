@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "id": 33,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_02",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "green"
+        },
+        {
+          "color": "orange"
+        },
+        {
+          "color": "pink"
+        },
+        {
+          "color": "blue"
+        }
+      ],
+      "position": [
+        0.2582,
+        0.721
+      ]
+    },
+    {
+      "id": "bottle_03",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "grey"
+        },
+        {
+          "color": "cyan"
+        }
+      ],
+      "position": [
+        0.4194,
+        0.721
+      ]
+    },
+    {
+      "id": "bottle_07",
+      "capacity": 4,
+      "balls": [
+        {
+          "type": "keyBall",
+          "keyVariant": "green",
+          "targetCabinetId": "cabinet_green"
+        },
+        {
+          "color": "pink"
+        },
+        {
+          "color": "grey"
+        },
+        {
+          "color": "green"
+        }
+      ],
+      "position": [
+        0.168,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_08",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "orange"
+        },
+        {
+          "color": "cyan"
+        },
+        {
+          "color": "pink"
+        }
+      ],
+      "position": [
+        0.334,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_09",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "green"
+        }
+      ],
+      "position": [
+        0.5,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_10",
+      "capacity": 4,
+      "balls": [],
+      "position": [
+        0.666,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_11",
+      "capacity": 4,
+      "balls": [],
+      "position": [
+        0.832,
+        0.467
+      ]
+    }
+  ],
+  "cabinets": [
+    {
+      "id": "cabinet_blue",
+      "lockVariant": "blue",
+      "position": [
+        0.097,
+        0.721
+      ],
+      "bottles": [
+        {
+          "id": "bottle_01",
+          "capacity": 4,
+          "balls": [
+            {
+              "color": "blue"
+            },
+            {
+              "color": "yellow"
+            },
+            {
+              "color": "blue"
+            },
+            {
+              "color": "grey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cabinet_green",
+      "lockVariant": "green",
+      "position": [
+        0.7418,
+        0.721
+      ],
+      "bottles": [
+        {
+          "id": "bottle_04",
+          "capacity": 4,
+          "balls": [
+            {
+              "color": "yellow"
+            },
+            {
+              "type": "keyBall",
+              "keyVariant": "blue",
+              "targetCabinetId": "cabinet_blue"
+            },
+            {
+              "color": "red"
+            },
+            {
+              "color": "blue"
+            }
+          ]
+        },
+        {
+          "id": "bottle_05",
+          "capacity": 4,
+          "balls": [
+            {
+              "color": "orange"
+            },
+            {
+              "color": "orange"
+            },
+            {
+              "color": "grey"
+            },
+            {
+              "color": "red"
+            }
+          ]
+        },
+        {
+          "id": "bottle_06",
+          "capacity": 4,
+          "balls": [
+            {
+              "color": "green"
+            },
+            {
+              "color": "pink"
+            },
+            {
+              "color": "cyan"
+            },
+            {
+              "color": "cyan"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

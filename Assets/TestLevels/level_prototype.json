@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "level_prototype",
+  "bottles": [
+    {
+      "id": "b1",
+      "type": "standard",
+      "capacity": 4,
+      "position": [0.29, 0.26],
+      "balls": [ { "color": "red" }, { "color": "blue" } ]
+    },
+    {
+      "id": "b2",
+      "type": "standard",
+      "capacity": 4,
+      "position": [0.71, 0.26],
+      "balls": [ { "color": "blue" }, { "color": "blue" } ]
+    }
+  ]
+}

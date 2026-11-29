@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f91b30c5e24c24a599d6e57e9afe301b, type: 3}
+  m_Name: LockedCabinetArt
+  m_EditorClassIdentifier: BallSort::BallSort.LockedCabinetArt
+  variants:
+  - id: red
+    key: {fileID: 449597056, guid: 038300ae74d5a4d0487f409f2ab5724e, type: 3}
+    lockSprite: {fileID: 1942002585, guid: aeafef9a9ee8d442fbf288e898fb138f, type: 3}
+    pieces:
+    - sprite: {fileID: -1117920311, guid: deef02a9a69504a11a74f4b86a4b9160, type: 3}
+      offset: {x: -0.2, y: 0}
+    - sprite: {fileID: 448254321, guid: ed6041d58373e48b2b6a0dc3add3344e, type: 3}
+      offset: {x: 0.21, y: -0.01}
+    - sprite: {fileID: -780366117, guid: 5471a93d98c9f4a5aa00a07ba88364f3, type: 3}
+      offset: {x: -0.11, y: -0.06}
+    - sprite: {fileID: 1023094840, guid: 9bfdb369c6b6946348d6af86220cf13e, type: 3}
+      offset: {x: 0.11, y: 0.06}
+  - id: blue
+    key: {fileID: -1693532404, guid: 8d40eac58fd5742698f9510378f931cc, type: 3}
+    lockSprite: {fileID: 1367680756, guid: 80d98d8ae9f8f4056af8463267f6b87a, type: 3}
+    pieces:
+    - sprite: {fileID: 377682127, guid: e558d2376334b4ac8974f36744b99e4a, type: 3}
+      offset: {x: -0.2, y: 0}
+    - sprite: {fileID: 1943348383, guid: 8e16a3e82dc874c58a1ebd60248ac93c, type: 3}
+      offset: {x: 0.21, y: -0.01}
+    - sprite: {fileID: -525617564, guid: d3899b0c327f34407a37b12af8f53acb, type: 3}
+      offset: {x: -0.11, y: -0.06}
+    - sprite: {fileID: 324902832, guid: 537d11f9f2e9f4fb89b702b9d164701c, type: 3}
+      offset: {x: 0.11, y: 0.06}
+  - id: green
+    key: {fileID: -18239406, guid: c9752ee91260a49948073244c1d7dde3, type: 3}
+    lockSprite: {fileID: -842217685, guid: a9ffbd06f6e844384b6901053dc9b5d2, type: 3}
+    pieces:
+    - sprite: {fileID: 2014793924, guid: 0e39a74a4ea964f92a53d85d7d6cdc7e, type: 3}
+      offset: {x: -0.2, y: 0}
+    - sprite: {fileID: -1155692420, guid: 484f31653f25e4fb3b77da96c433dc5b, type: 3}
+      offset: {x: 0.21, y: -0.01}
+    - sprite: {fileID: 899785577, guid: e4425ea3437be45fb9cfec8c8a930b57, type: 3}
+      offset: {x: -0.11, y: -0.06}
+    - sprite: {fileID: 799938941, guid: a121f7a473b4b412280b118a99b370df, type: 3}
+      offset: {x: 0.11, y: 0.06}
+  housingFragments:
+  - sprite: {fileID: -920693055, guid: 64c42940b390346d695ada369fdee238, type: 3}
+    anchor: 0
+    position: {x: 201, y: 3343}
+    spacing: 0
+  - sprite: {fileID: 1553008342, guid: 9cf8f5d1f6cbe4f8a9e6ea74416067e7, type: 3}
+    anchor: 1
+    position: {x: 143, y: 3363}
+    spacing: 0
+  - sprite: {fileID: -1678583817, guid: c9d3c352adcaf43dfb55e1c3c47fc609, type: 3}
+    anchor: 0
+    position: {x: 96, y: 1148}
+    spacing: 0
+  - sprite: {fileID: 993100242, guid: 26a3e7ae56c1e4c11a7880a9c6c84e65, type: 3}
+    anchor: 1
+    position: {x: 95, y: 558}
+    spacing: 0
+  - sprite: {fileID: 1849893022, guid: 5dd9ea034e24e41eebfa74d29978a2d5, type: 3}
+    anchor: 1
+    position: {x: 66, y: 1715}
+    spacing: 0
+  - sprite: {fileID: -1328569693, guid: 598a15a5d16d24f2d89ad9197120ea5a, type: 3}
+    anchor: 2
+    position: {x: 0, y: 4308}
+    spacing: 760
+  doorChunks:
+  - {fileID: -1749891097, guid: b16998e4ccab34d3a883d22be11d88ad, type: 3}
+  - {fileID: 417158445, guid: 63d6537c6331e437b993352e20a369e8, type: 3}
+  - {fileID: 536568934, guid: 7eb5af5f935fc4bad9378c231b01c24c, type: 3}
+  - {fileID: 150776367, guid: 1bc1f80567e0a438a95524814482850d, type: 3}
+  - {fileID: 1264119639, guid: 3e375df2daf1b498fbecff80679b6a89, type: 3}
+  - {fileID: 1437894349, guid: 40e69e88e1a194a1f94955a18c1e3f9d, type: 3}

@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "id": "level_color_reader_test",
+  "bottles": [
+    { "id": "reader_red",  "type": "colorReader", "requiredColor": "pink",  "capacity": 4, "position": [0.0, 1.0], "balls": [] },
+    { "id": "helper",      "capacity": 4, "position": [1.0, 1.0], "balls": [] },
+    { "id": "reader_blue", "type": "colorReader", "requiredColor": "blue", "capacity": 4, "position": [0.5, 0.5], "balls": [] },
+    { "id": "mixed_c",     "capacity": 4, "position": [1.0, 0.5], "balls": [ { "color": "pink" }, { "color": "blue" } ] },
+    { "id": "mixed_a",     "capacity": 4, "position": [0.0, 0.0], "balls": [ { "color": "blue" }, { "color": "red" }, { "color": "red" } ] },
+    { "id": "mixed_b",     "capacity": 4, "position": [1.0, 0.0], "balls": [ { "color": "red" }, { "color": "blue" }, { "color": "blue" } ] }
+  ]
+}

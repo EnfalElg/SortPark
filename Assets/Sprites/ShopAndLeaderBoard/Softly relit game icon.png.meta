@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: e0b8caee3b02f469e86de1fe5b86c2bd
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6912003910629423594
+    second: Softly relit game icon_0
+  - first:
+      213: -1774896855690982457
+    second: Softly relit game icon_1
+  - first:
+      213: 6092048578701947909
+    second: Softly relit game icon_2
+  - first:
+      213: -4439600344861710945
+    second: Softly relit game icon_3
+  - first:
+      213: 4369708099286949825
+    second: Softly relit game icon_4
+  - first:
+      213: -4688979816637498503
+    second: Softly relit game icon_5
+  - first:
+      213: -4132416697777933233
+    second: Softly relit game icon_6
+  - first:
+      213: -7689701731867364551
+    second: Softly relit game icon_7
+  - first:
+      213: -4247492333939181737
+    second: Softly relit game icon_8
+  - first:
+      213: 6714442191791375131
+    second: Softly relit game icon_9
+  - first:
+      213: 5285018572641140284
+    second: Softly relit game icon_10
+  - first:
+      213: 2446645538577144495
+    second: Softly relit game icon_11
+  - first:
+      213: 6045953646208873363
+    second: Softly relit game icon_12
+  - first:
+      213: -79361681104075634
+    second: Softly relit game icon_13
+  - first:
+      213: -8221295762852062298
+    second: Softly relit game icon_14
+  - first:
+      213: -2578422814823824553
+    second: Softly relit game icon_15
+  - first:
+      213: 8450176790886435789
+    second: Softly relit game icon_16
+  - first:
+      213: 1320959214443415359
+    second: Softly relit game icon_17
+  - first:
+      213: -3688024878871882379
+    second: Softly relit game icon_18
+  - first:
+      213: 1239572343070921849
+    second: Softly relit game icon_19
+  - first:
+      213: -6773620134945930945
+    second: Softly relit game icon_20
+  - first:
+      213: 3319526707458841384
+    second: Softly relit game icon_21
+  - first:
+      213: 2519128727162528702
+    second: Softly relit game icon_22
+  - first:
+      213: -8139028714901670995
+    second: Softly relit game icon_23
+  - first:
+      213: 2400153441779170941
+    second: Softly relit game icon_24
+  - first:
+      213: 8132042920191102288
+    second: Softly relit game icon_25
+  - first:
+      213: 4068984767224148452
+    second: Softly relit game icon_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Softly relit game icon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1237
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61682dc8011a310a0800000000000000
+      internalID: -6912003910629423594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_1
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1189
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cbc49ba6bc4e57e0800000000000000
+      internalID: -1774896855690982457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_2
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1173
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 504f3ffb7ed4b8450800000000000000
+      internalID: 6092048578701947909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_3
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1173
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f95e0d3220f5362c0800000000000000
+      internalID: -4439600344861710945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_4
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1156
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf55265d5254ac30800000000000000
+      internalID: 4369708099286949825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1145
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97b785633b56deeb0800000000000000
+      internalID: -4688979816637498503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1139
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f44bd0968e4b6a6c0800000000000000
+      internalID: -4132416697777933233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_7
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1124
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 933f6534401b84590800000000000000
+      internalID: -7689701731867364551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_8
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1130
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7573c59f930ed05c0800000000000000
+      internalID: -4247492333939181737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_9
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1071
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b13ce9a499d7e2d50800000000000000
+      internalID: 6714442191791375131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_10
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1020
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3efd9df368285940800000000000000
+      internalID: 5285018572641140284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_11
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 655
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faa5f2a872b34f120800000000000000
+      internalID: 2446645538577144495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_12
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 649
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393f1c2feca87e350800000000000000
+      internalID: 6045953646208873363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_13
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 616
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e848305b8fc06eef0800000000000000
+      internalID: -79361681104075634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_14
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 612
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ab57cddf0718ed80800000000000000
+      internalID: -8221295762852062298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_15
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 594
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 753c9a96c1a973cd0800000000000000
+      internalID: -2578422814823824553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_16
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 230
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcb4906350f054570800000000000000
+      internalID: 8450176790886435789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_17
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 198
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f37cda3286df45210800000000000000
+      internalID: 1320959214443415359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_18
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 199
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 575d904a9e081dcc0800000000000000
+      internalID: -3688024878871882379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_19
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 182
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 974142e7a78d33110800000000000000
+      internalID: 1239572343070921849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_20
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 145
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f314d1d10644ff1a0800000000000000
+      internalID: -6773620134945930945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_21
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 138
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b918ce3f3511e20800000000000000
+      internalID: 3319526707458841384
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_22
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 119
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb3210efa3eb5f220800000000000000
+      internalID: 2519128727162528702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_23
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 119
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da3f497918c5c0f80800000000000000
+      internalID: -8139028714901670995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_24
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 103
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7ebda7b6de0f4120800000000000000
+      internalID: 2400153441779170941
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_25
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 103
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d883453f1dad070800000000000000
+      internalID: 8132042920191102288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Softly relit game icon_26
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 81
+        width: 37
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e1fede5610f77830800000000000000
+      internalID: 4068984767224148452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Softly relit game icon_0: -6912003910629423594
+      Softly relit game icon_1: -1774896855690982457
+      Softly relit game icon_10: 5285018572641140284
+      Softly relit game icon_11: 2446645538577144495
+      Softly relit game icon_12: 6045953646208873363
+      Softly relit game icon_13: -79361681104075634
+      Softly relit game icon_14: -8221295762852062298
+      Softly relit game icon_15: -2578422814823824553
+      Softly relit game icon_16: 8450176790886435789
+      Softly relit game icon_17: 1320959214443415359
+      Softly relit game icon_18: -3688024878871882379
+      Softly relit game icon_19: 1239572343070921849
+      Softly relit game icon_2: 6092048578701947909
+      Softly relit game icon_20: -6773620134945930945
+      Softly relit game icon_21: 3319526707458841384
+      Softly relit game icon_22: 2519128727162528702
+      Softly relit game icon_23: -8139028714901670995
+      Softly relit game icon_24: 2400153441779170941
+      Softly relit game icon_25: 8132042920191102288
+      Softly relit game icon_26: 4068984767224148452
+      Softly relit game icon_3: -4439600344861710945
+      Softly relit game icon_4: 4369708099286949825
+      Softly relit game icon_5: -4688979816637498503
+      Softly relit game icon_6: -4132416697777933233
+      Softly relit game icon_7: -7689701731867364551
+      Softly relit game icon_8: -4247492333939181737
+      Softly relit game icon_9: 6714442191791375131
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

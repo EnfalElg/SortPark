@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bcdaa3554dfa74ff28b046c50177de2c, type: 3}
+  m_Name: SceneTransitionSettings
+  m_EditorClassIdentifier: BallSort::BallSort.SceneTransitionSettings
+  irisMaterial: {fileID: 2100000, guid: d4594249d868f4f5383b334e9ce6f9cd, type: 2}
+  irisColor: {r: 0.1, g: 0.04, b: 0.2, a: 1}
+  center: {x: 0.5, y: 0.5}
+  softness: 0.04
+  closeDuration: 0.45
+  closeEase: 8
+  openDuration: 0.5
+  openEase: 9
+  loadingSprite: {fileID: 3092527926031831534, guid: 99ff798a9cfd7475a9bb81949d044c0f, type: 3}
+  loadingBackground: {r: 0.27, g: 0.62, b: 0.66, a: 1}
+  loadingFade: 0.15
+  launchMinimumDisplay: 0.8

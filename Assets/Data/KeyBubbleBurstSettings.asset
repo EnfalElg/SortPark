@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1f479e37bfa5b4240aa2f371081d4bd0, type: 3}
+  m_Name: KeyBubbleBurstSettings
+  m_EditorClassIdentifier: BallSort::BallSort.KeyBubbleBurstSettings
+  startDelay: 0.06
+  anticipationDuration: 0.16
+  anticipationScale: 0.9
+  squash: 0.08
+  anticipationEase: 4
+  expansion: 1.16
+  expansionDuration: 0.1
+  expansionEase: 6
+  popDuration: 0.07
+  popScale: 1.35
+  fragmentCount: 10
+  fragmentSize: 0.2
+  fragmentSpread: 0.9
+  fragmentRotation: 180
+  fragmentOpacity: 0.85
+  fragments:
+    explosionStrength: 2.4
+    initialVelocity: {x: 0, y: 0.6}
+    horizontalSpread: 0.5
+    verticalImpulse: 0.6
+    gravity: 6
+    rotationSpeed: 280
+    fadeDelay: 0.08
+    fadeDuration: 0.3
+    randomness: 0.5
+    scaleVariation: 0.35
+  keyWiggle: 8

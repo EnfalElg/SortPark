@@ -1,0 +1,24 @@
+{
+    "name": "BallSort.Tests.PlayMode",
+    "rootNamespace": "BallSort.Tests",
+    "references": [
+        "UnityEngine.TestRunner",
+        "BallSort.Core",
+        "BallSort",
+        "UnityEngine.UI"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "nunit.framework.dll",
+        "DOTween.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "UNITY_INCLUDE_TESTS"
+    ],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

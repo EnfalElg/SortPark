@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5d9ef6851a2d4e13a2fd7f3c4b62bf15, type: 3}
+  m_Name: PressureButtonSettings
+  m_EditorClassIdentifier: BallSort::BallSort.PressureButtonSettings
+  tubeVisibleWidth: 794
+  platformBottomRow: 2318
+  springTopRow: 2300
+  platformSurfaceRow: 2205
+  cupFloorRow: 2388
+  bridgeStartColumn: 1010
+  bridgeEndColumn: 1405
+  cupFloorOrder: -3
+  springOrder: -2
+  platformOrder: -1
+  tubeOrder: 1
+  baseOrder: 3
+  glowOrder: 4
+  pressDistance: 0.15
+  pressDuration: 0.14
+  pressEase: 6
+  pressOvershoot: 0.35
+  pressSettleDuration: 0.26
+  pressSettleEase: 27
+  ballSquash: 0.93
+  releaseDelay: 0.05
+  releaseDuration: 0.16
+  releaseEase: 9
+  releaseOvershoot: 0.3
+  releaseSettleDuration: 0.24
+  releaseSettleEase: 27
+  lightColor: {r: 1, g: 1, b: 1, a: 1}
+  glowIntensity: 0.8
+  glowFadeIn: 0.22
+  glowFadeOut: 0.2
+  pulseMinimum: 0.65
+  pulseDuration: 1.4
+  indicatorPulseScale: 1.12
+  lightOnDelay: 0.1
+  lidOpenDelay: 0.06
+  lightOffDelay: 0.04
+  lidCloseDelay: 0.04

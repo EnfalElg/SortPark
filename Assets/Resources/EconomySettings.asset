@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 836fd2d5f7a1b44978158ced93c132aa, type: 3}
+  m_Name: EconomySettings
+  m_EditorClassIdentifier: BallSort::BallSort.EconomySettings
+  startCoins: 1000
+  startBoosters: 3
+  maxLives: 5
+  lifeRefillMinutes: 30
+  onboardingIsFree: 1
+  boosterPrice: 300
+  hardLevels: 0f00000019000000230000002d00000037000000410000004b000000550000005f000000
+  superHardLevels: 140000001e00000028000000320000003c00000046000000500000005a00000064000000
+  normalReward: 50
+  hardReward: 150
+  superHardReward: 250
+  coinIcon: {fileID: 2289340407667493150, guid: 504e8f7807f8bcbf26656de14f9999bb, type: 3}
+  badgeCircle: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  badgeColor: {r: 0.86, g: 0.16, b: 0.27, a: 1}
+  messagePanel: {fileID: -4344576601794633024, guid: b57874a8d769a491e9a41b1dbb8b9830, type: 3}
+  messageButton: {fileID: 7430053247389172363, guid: a368821c0d0a142d6bfb81e2045d6f75, type: 3}
+  font: {fileID: 0}
+  livesFullText: Full
+  outOfLivesTitle: Out of lives!
+  outOfLivesMessage: Next life in {0}
+  okText: OK
+  notEnoughCoinsText: Not enough coins!

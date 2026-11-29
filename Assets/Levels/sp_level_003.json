@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "id": 3,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_01",
+      "position": [
+        0.125,
+        0.594
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "bottle_02",
+      "position": [
+        0.375,
+        0.594
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": "bottle_03",
+      "position": [
+        0.625,
+        0.594
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "bottle_04",
+      "position": [
+        0.875,
+        0.594
+      ],
+      "capacity": 4,
+      "balls": []
+    }
+  ]
+}

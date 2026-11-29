@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 72fbc533d9888481f84bb7416af14117, type: 3}
+  m_Name: Haki
+  m_EditorClassIdentifier: BallSort::BallSort.BallColorDefinition
+  id: hakii
+  sprite: {fileID: -3908476001806195524, guid: cb71cc3c8106047e7acfa373389f46a6, type: 3}
+  tint: {r: 0.45265, g: 0.745283, b: 0.40428087, a: 1}

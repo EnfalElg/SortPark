@@ -1,0 +1,56 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 806305836b5446c196b3f6bf4c7dda28, type: 3}
+  m_Name: MagazineBottleSettings
+  m_EditorClassIdentifier: BallSort::BallSort.MagazineBottleSettings
+  tubeCenterX: 1187
+  tubeVisibleWidth: 800
+  ballRestBottom: 2372
+  tubeTopClearance: 0.33
+  tubeTopCut: 750
+  tubeSeamBlend: 90
+  holeCenter: {x: 1187, y: 2385}
+  holeRadii: {x: 300, y: 70}
+  counterWindow:
+    serializedVersion: 2
+    x: 750
+    y: 3268
+    width: 464
+    height: 273
+  supportOrder: -1
+  tubeOrder: 1
+  bodyOrder: 3
+  counterOrder: 4
+  emergenceDelay: 0.1
+  startDepth: 1.35
+  riseDuration: 0.26
+  riseEase: 9
+  overshootHeight: 0.16
+  stretchAmount: 1.15
+  dropDuration: 0.11
+  squashAmount: 0.83
+  landDuration: 0.06
+  bounceDuration: 0.18
+  bounceHeight: 0.045
+  settleDuration: 0.16
+  settleEase: 27
+  counterTextHeight: 1
+  counterColor: {r: 1, g: 1, b: 1, a: 1}
+  counterPunchScale: 1.28
+  counterPunchDuration: 0.26
+  exhaustDuration: 0.42
+  exhaustedTint: {r: 1, g: 1, b: 1, a: 1}
+  exhaustedCounterAlpha: 1
+  exhaustSettleScale: 0.965
+  reopenDuration: 0.25
+  retractDuration: 0.2
+  retractEase: 5

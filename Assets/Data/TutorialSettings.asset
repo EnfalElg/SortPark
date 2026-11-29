@@ -1,0 +1,405 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 68002a63345f84c1286b79c51b0fd5b5, type: 3}
+  m_Name: TutorialSettings
+  m_EditorClassIdentifier: BallSort::BallSort.TutorialSettings
+  levelGuides:
+  - level: 1
+    guidedMoves:
+    - sourceBottleId: bottle_01
+      destinationBottleId: bottle_02
+      selectMessage: Tap to pick from the top
+      dropMessage: Tap the other tube to drop them
+    showDestinationHints: 0
+    hintMessage: 
+  - level: 2
+    guidedMoves:
+    - sourceBottleId: bottle_01
+      destinationBottleId: bottle_03
+      selectMessage: Tap to pick from the top
+      dropMessage: 
+    showDestinationHints: 1
+    hintMessage: Only stack balls of the same color
+  - level: 3
+    guidedMoves: []
+    showDestinationHints: 1
+    hintMessage: Only stack balls of the same color
+  - level: 4
+    guidedMoves: []
+    showDestinationHints: 1
+    hintMessage: An empty tube accepts any color
+  blockerIntros:
+  - id: mystery_ball
+    level: 11
+    mechanic: 0
+    title: Mystery Ball!
+    subtitle: New item unlocked!
+    description: Clear the balls above it to reveal its color!
+    visual:
+    - sprite: {fileID: 8154926295040684441, guid: 60e208de409f247bbba6fc6827b6b20a, type: 3}
+      center: {x: 0.5, y: 0.5}
+      height: 0.8
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    backdrop: 0
+  - id: curtain
+    level: 21
+    mechanic: 1
+    title: Curtain!
+    subtitle: New item unlocked!
+    description: Complete a tube in the curtain's color to open it!
+    visual:
+    - sprite: {fileID: 21300000, guid: 059265bbfadb746859a4dd6b67a2691f, type: 3}
+      center: {x: 0.5, y: 0.5}
+      height: 1
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0.3125
+        y: 0.10347777
+        width: 0.4245968
+        height: 0.65250856
+    backdrop: 0.85
+  - id: locked_cabinet
+    level: 31
+    mechanic: 2
+    title: Tube Locker!
+    subtitle: New item unlocked!
+    description: Free the key to open the <color=#D81B60>LOCKER</color>!
+    visual:
+    - sprite: {fileID: -6712853016712842372, guid: bf82ac62e4ee64fef95b3b9abd91f1e8, type: 3}
+      center: {x: 0.5, y: 0.5}
+      height: 0.87759465
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -721842841, guid: 8c0cefd73fa0d4f30b75d497035fc60a, type: 3}
+      center: {x: 0.5, y: 0.5}
+      height: 0.95
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 1942002585, guid: aeafef9a9ee8d442fbf288e898fb138f, type: 3}
+      center: {x: 0.5, y: 0.5}
+      height: 0.14800492
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    backdrop: 0
+  - id: color_reader
+    level: 51
+    mechanic: 3
+    title: Color Reader!
+    subtitle: New item unlocked!
+    description: Only balls of the shown color can go in!
+    visual:
+    - sprite: {fileID: -6970475390086744220, guid: 86aafbb0705784b2699336cdb76c9be7, type: 3}
+      center: {x: 0.3710507, y: 0.47123438}
+      height: 0.9746899
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 678974077750621968, guid: 1b5a4562016054d34bf7de31a0bf5165, type: 3}
+      center: {x: 0.3748633, y: 0.94142437}
+      height: 0.120617375
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 7942052218333465183, guid: 93dc68b42ca344a07bbda42c862c2cd8, type: 3}
+      center: {x: 0.2949716, y: 0.9173355}
+      height: 0.1022475
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -2108559599764382500, guid: d27f170b9af15485fa6fcca3224fe8f2, type: 3}
+      center: {x: 0.44712973, y: 0.9176822}
+      height: 0.1022475
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -4144892926375867246, guid: 795e77a11fe1f439589820d0a7530515, type: 3}
+      center: {x: 0.37399676, y: 0.9053778}
+      height: 0.1407203
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 91114751, guid: 173bdadbe166b4c16bb5fe5380bba401, type: 3}
+      center: {x: 0.3710507, y: 0.8056265}
+      height: 0.09165714
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 877644314, guid: 173bdadbe166b4c16bb5fe5380bba401, type: 3}
+      center: {x: 0.6487313, y: 0.81754136}
+      height: 0.1536601
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 3122505708356672845, guid: f71fb8a103489498eaa5922c27810d4e, type: 3}
+      center: {x: 0.6596313, y: 0.81708044}
+      height: 0.097498566
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    backdrop: 0.85
+  - id: magazine_bottle
+    level: 71
+    mechanic: 4
+    title: Magazine Bottle!
+    subtitle: New item unlocked!
+    description: Take the top ball to release the next stored one!
+    visual:
+    - sprite: {fileID: -4913813387107123795, guid: 1f4de62f013dd4766ab6ec34fc935659, type: 3}
+      center: {x: 0.46382937, y: 0.69864374}
+      height: 0.115437075
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 7112613058525993956, guid: 7e2f649b71c89410688d1c97fe05d091, type: 3}
+      center: {x: 0.49980342, y: 0.09337528}
+      height: 0.17741303
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 21300000, guid: 576c3d439852b41788d3a03015ec20d3, type: 3}
+      center: {x: 0.469137, y: 0.7987026}
+      height: 0.38246512
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 7548878626191990055, guid: 10e3d2a874c094b3ba07803e5d9b4ef8, type: 3}
+      center: {x: 0.5, y: 0.4120307}
+      height: 0.60781914
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    backdrop: 0
+  - id: pressure_button
+    level: 91
+    mechanic: 5
+    title: Pressure Button!
+    subtitle: New item unlocked!
+    description: Keep a ball on the button to hold the lid open!
+    visual:
+    - sprite: {fileID: -5776421600631150107, guid: ea7db04f4c7d847978b71af13d1a1ea1, type: 3}
+      center: {x: 0.29259574, y: 0.13264099}
+      height: 0.102330506
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -3739957133524300147, guid: daaa6595f34db48c9bd35e56d41b1714, type: 3}
+      center: {x: 0.7004537, y: 0.13403536}
+      height: 0.102330506
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 825534975, guid: 61690f6c70b01485eb7605bc860056e5, type: 3}
+      center: {x: 0.29416442, y: 0.13664982}
+      height: 0.09073967
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 1463405697, guid: 61690f6c70b01485eb7605bc860056e5, type: 3}
+      center: {x: 0.29416442, y: 0.20549761}
+      height: 0.05199317
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 678974077750621968, guid: 1b5a4562016054d34bf7de31a0bf5165, type: 3}
+      center: {x: 0.7060137, y: 0.9451362}
+      height: 0.10424131
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 3410439384014351281, guid: 9137285b2c56c4c6bbe4caa8c96e9746, type: 3}
+      center: {x: 0.2950359, y: 0.22850502}
+      height: 0.3904455
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 4009355068965086491, guid: 027c69cccff01452da1fff6e822f57a7, type: 3}
+      center: {x: 0.7027195, y: 0.48698938}
+      height: 0.88156575
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -674438494, guid: a13622df172794fd4a4857de8d0880d1, type: 3}
+      center: {x: 0.4961761, y: 0.07948001}
+      height: 0.15101202
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: 7942052218333465183, guid: 93dc68b42ca344a07bbda42c862c2cd8, type: 3}
+      center: {x: 0.6333348, y: 0.9232222}
+      height: 0.08836548
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -2108559599764382500, guid: d27f170b9af15485fa6fcca3224fe8f2, type: 3}
+      center: {x: 0.7717557, y: 0.9235376}
+      height: 0.08836548
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    - sprite: {fileID: -4144892926375867246, guid: 795e77a11fe1f439589820d0a7530515, type: 3}
+      center: {x: 0.70522535, y: 0.9123441}
+      height: 0.121614866
+      tint: {r: 1, g: 1, b: 1, a: 1}
+      visibleRect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1
+        height: 1
+    backdrop: 0
+  continueText: Tap to continue
+  pointerSprite: {fileID: 140433255743585067, guid: 096cc373ad1614550a21e5b20f1158bc, type: 3}
+  validSprite: {fileID: 8162524016514009579, guid: 4c97434dbcf874029890b6f3e0df4acd, type: 3}
+  invalidSprite: {fileID: -9111620099698541946, guid: d739d6aed01d14fc59819dca84a34b3d, type: 3}
+  circleSprite: {fileID: 10913, guid: 0000000000000000f000000000000000, type: 0}
+  roundedSprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  panelSprite: {fileID: -8414922668256901703, guid: b57874a8d769a491e9a41b1dbb8b9830, type: 3}
+  sparkleSprite: {fileID: 21300000, guid: 3901f609f021349f7afcbcb4836fd248, type: 3}
+  glowSprite: {fileID: 21300000, guid: 1168c560c9af3440c839684864d30c2c, type: 3}
+  glowColor: {r: 0.62, g: 0.3, b: 1, a: 0.75}
+  backdropColor: {r: 0.06, g: 0.02, b: 0.14, a: 1}
+  backdropSize: 1.5
+  font: {fileID: 0}
+  guidanceDim: 0.72
+  introDim: 0.84
+  invalidBottleResidual: 0.45
+  feather: 0.012
+  cornerRadius: 0.22
+  holePadding: 0.14
+  introGlow: {r: 0.62, g: 0.33, b: 1, a: 0.6}
+  introGlowWidth: 0.035
+  dimmerDownscale: 4
+  messageColor: {r: 1, g: 1, b: 1, a: 1}
+  titleColor: {r: 1, g: 1, b: 1, a: 1}
+  titleOutline: {r: 0.45, g: 0.2, b: 0.9, a: 1}
+  descriptionColor: {r: 1, g: 1, b: 1, a: 1}
+  messageSize: 64
+  titleSize: 116
+  subtitleSize: 58
+  descriptionSize: 56
+  continueSize: 40
+  panelBorder: 120
+  indicatorSize: 0.85
+  validColor: {r: 0.3, g: 0.82, b: 0.25, a: 1}
+  fadeDuration: 0.22
+  popDuration: 0.38
+  minIntroDisplay: 0.6

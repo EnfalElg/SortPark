@@ -1,0 +1,1300 @@
+fileFormatVersion: 2
+guid: a368821c0d0a142d6bfb81e2045d6f75
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7430053247389172363
+    second: fiyat butonu_0
+  - first:
+      213: -2434379556963925600
+    second: fiyat butonu_1
+  - first:
+      213: -7164868469828354830
+    second: fiyat butonu_2
+  - first:
+      213: 4417540205396113796
+    second: fiyat butonu_3
+  - first:
+      213: -1346721792635527756
+    second: fiyat butonu_4
+  - first:
+      213: -875510024857627307
+    second: fiyat butonu_5
+  - first:
+      213: 1558349040140412865
+    second: fiyat butonu_6
+  - first:
+      213: -2532453695457072930
+    second: fiyat butonu_7
+  - first:
+      213: -3327050640563548183
+    second: fiyat butonu_8
+  - first:
+      213: 4972528946596400493
+    second: fiyat butonu_9
+  - first:
+      213: -6584968323826449028
+    second: fiyat butonu_10
+  - first:
+      213: -420545285684544150
+    second: fiyat butonu_11
+  - first:
+      213: -6402767686557662473
+    second: fiyat butonu_12
+  - first:
+      213: -175738516123793022
+    second: fiyat butonu_13
+  - first:
+      213: -1741559172931141027
+    second: fiyat butonu_14
+  - first:
+      213: -2293144923232725309
+    second: fiyat butonu_15
+  - first:
+      213: 4141047768695236139
+    second: fiyat butonu_16
+  - first:
+      213: 778955288862956924
+    second: fiyat butonu_17
+  - first:
+      213: -6090575398817049899
+    second: fiyat butonu_18
+  - first:
+      213: -822918315052937605
+    second: fiyat butonu_19
+  - first:
+      213: 129206983951576180
+    second: fiyat butonu_20
+  - first:
+      213: 6066602739073274627
+    second: fiyat butonu_21
+  - first:
+      213: -364482555876727769
+    second: fiyat butonu_22
+  - first:
+      213: 7438721069793686207
+    second: fiyat butonu_23
+  - first:
+      213: 2790490008783457517
+    second: fiyat butonu_24
+  - first:
+      213: 6582905444206392747
+    second: fiyat butonu_25
+  - first:
+      213: 6834332917070756327
+    second: fiyat butonu_26
+  - first:
+      213: -9025629255782404627
+    second: fiyat butonu_27
+  - first:
+      213: 3337702019681889222
+    second: fiyat butonu_28
+  - first:
+      213: 7157493633435717460
+    second: fiyat butonu_29
+  - first:
+      213: -247779236088793971
+    second: fiyat butonu_30
+  - first:
+      213: 6403471321327379549
+    second: fiyat butonu_31
+  - first:
+      213: -4066415810658321581
+    second: fiyat butonu_32
+  - first:
+      213: 4570501466205252127
+    second: fiyat butonu_33
+  - first:
+      213: 7481368343421029178
+    second: fiyat butonu_34
+  - first:
+      213: -1202938605567545113
+    second: fiyat butonu_35
+  - first:
+      213: 7795108862516505839
+    second: fiyat butonu_36
+  - first:
+      213: -3440543591224846514
+    second: fiyat butonu_37
+  - first:
+      213: -1914135195344327137
+    second: fiyat butonu_38
+  - first:
+      213: 3375767172160289095
+    second: fiyat butonu_39
+  - first:
+      213: 5057484533839215239
+    second: fiyat butonu_40
+  - first:
+      213: -5166582542485119269
+    second: fiyat butonu_41
+  - first:
+      213: 219619215347816163
+    second: fiyat butonu_42
+  - first:
+      213: -3277275877016454881
+    second: fiyat butonu_43
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: fiyat butonu_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2018
+        height: 778
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b828ed8ff0adc1760800000000000000
+      internalID: 7430053247389172363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_1
+      rect:
+        serializedVersion: 2
+        x: 1017
+        y: 763
+        width: 10
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a141bad0b8573ed0800000000000000
+      internalID: -2434379556963925600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_2
+      rect:
+        serializedVersion: 2
+        x: 1038
+        y: 751
+        width: 44
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fcfb797616419c90800000000000000
+      internalID: -7164868469828354830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_3
+      rect:
+        serializedVersion: 2
+        x: 1083
+        y: 745
+        width: 25
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48934a369614e4d30800000000000000
+      internalID: 4417540205396113796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_4
+      rect:
+        serializedVersion: 2
+        x: 1149
+        y: 758
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd9ea23aab7f4de0800000000000000
+      internalID: -1346721792635527756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_5
+      rect:
+        serializedVersion: 2
+        x: 1233
+        y: 763
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5555113654099d3f0800000000000000
+      internalID: -875510024857627307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_6
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 728
+        width: 46
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7e3ad023e50a510800000000000000
+      internalID: 1558349040140412865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_7
+      rect:
+        serializedVersion: 2
+        x: 1307
+        y: 765
+        width: 21
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8e72018caeadcd0800000000000000
+      internalID: -2532453695457072930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_8
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 758
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ef4973e111f3d1d0800000000000000
+      internalID: -3327050640563548183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_9
+      rect:
+        serializedVersion: 2
+        x: 1508
+        y: 761
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6dc9393bb8f10540800000000000000
+      internalID: 4972528946596400493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_10
+      rect:
+        serializedVersion: 2
+        x: 1618
+        y: 762
+        width: 49
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c750029b23e7d94a0800000000000000
+      internalID: -6584968323826449028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_11
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 751
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6dbec27a4ce92af0800000000000000
+      internalID: -420545285684544150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_12
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 740
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f2816f56bcc427a0800000000000000
+      internalID: -6402767686557662473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_13
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 745
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 289461d20c6af8df0800000000000000
+      internalID: -175738516123793022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_14
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 753
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d52cd1ec82db4d7e0800000000000000
+      internalID: -1741559172931141027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_15
+      rect:
+        serializedVersion: 2
+        x: 986
+        y: 747
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c6193887dc1d20e0800000000000000
+      internalID: -2293144923232725309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_16
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 747
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b26e0036105f77930800000000000000
+      internalID: 4141047768695236139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_17
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 742
+        width: 25
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c7d969845b76fca00800000000000000
+      internalID: 778955288862956924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_18
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 742
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d2d6cba1fde97ba0800000000000000
+      internalID: -6090575398817049899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_19
+      rect:
+        serializedVersion: 2
+        x: 1356
+        y: 755
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7e4b1807286494f0800000000000000
+      internalID: -822918315052937605
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_20
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 745
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47ceeec31190bc100800000000000000
+      internalID: 129206983951576180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_21
+      rect:
+        serializedVersion: 2
+        x: 1549
+        y: 753
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 303dfd78c07e03450800000000000000
+      internalID: 6066602739073274627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_22
+      rect:
+        serializedVersion: 2
+        x: 1612
+        y: 719
+        width: 33
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 724242aeb0911faf0800000000000000
+      internalID: -364482555876727769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_23
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 753
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb23444a665ab3760800000000000000
+      internalID: 7438721069793686207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_24
+      rect:
+        serializedVersion: 2
+        x: 1018
+        y: 747
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dec80dad0efc9b620800000000000000
+      internalID: 2790490008783457517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_25
+      rect:
+        serializedVersion: 2
+        x: 1025
+        y: 743
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba538efaf9d2b5b50800000000000000
+      internalID: 6582905444206392747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_26
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 738
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9f2c6049d68de50800000000000000
+      internalID: 6834332917070756327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_27
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 742
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded67bef2068eb280800000000000000
+      internalID: -9025629255782404627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_28
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 744
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb2e319d46e15e20800000000000000
+      internalID: 3337702019681889222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_29
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 732
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45f4e0f9986845360800000000000000
+      internalID: 7157493633435717460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_30
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 730
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d84b53af816bf8cf0800000000000000
+      internalID: -247779236088793971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_31
+      rect:
+        serializedVersion: 2
+        x: 978
+        y: 722
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d54ae1d5d33bdd850800000000000000
+      internalID: 6403471321327379549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_32
+      rect:
+        serializedVersion: 2
+        x: 1162
+        y: 728
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35bbda07d503197c0800000000000000
+      internalID: -4066415810658321581
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_33
+      rect:
+        serializedVersion: 2
+        x: 1399
+        y: 734
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ae0923edead6f30800000000000000
+      internalID: 4570501466205252127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_34
+      rect:
+        serializedVersion: 2
+        x: 1405
+        y: 730
+        width: 14
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b867fced823d760800000000000000
+      internalID: 7481368343421029178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_35
+      rect:
+        serializedVersion: 2
+        x: 1478
+        y: 716
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e0fa8036bd4e4fe0800000000000000
+      internalID: -1202938605567545113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_36
+      rect:
+        serializedVersion: 2
+        x: 1483
+        y: 712
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fecabcfc53acd2c60800000000000000
+      internalID: 7795108862516505839
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_37
+      rect:
+        serializedVersion: 2
+        x: 1546
+        y: 714
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e47dbc225dbb040d0800000000000000
+      internalID: -3440543591224846514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_38
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 704
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1ead6d6e20af65e0800000000000000
+      internalID: -1914135195344327137
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 341
+        width: 10
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749f9058b5229de20800000000000000
+      internalID: 3375767172160289095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_40
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 6
+        width: 76
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ab488436bcf2640800000000000000
+      internalID: 5057484533839215239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_41
+      rect:
+        serializedVersion: 2
+        x: 617
+        y: 0
+        width: 105
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bde90742d8c9c48b0800000000000000
+      internalID: -5166582542485119269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_42
+      rect:
+        serializedVersion: 2
+        x: 830
+        y: 0
+        width: 174
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e618a4438e3c0300800000000000000
+      internalID: 219619215347816163
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: fiyat butonu_43
+      rect:
+        serializedVersion: 2
+        x: 1115
+        y: 0
+        width: 113
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f193a7f14f6c482d0800000000000000
+      internalID: -3277275877016454881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      fiyat butonu_0: 7430053247389172363
+      fiyat butonu_1: -2434379556963925600
+      fiyat butonu_10: -6584968323826449028
+      fiyat butonu_11: -420545285684544150
+      fiyat butonu_12: -6402767686557662473
+      fiyat butonu_13: -175738516123793022
+      fiyat butonu_14: -1741559172931141027
+      fiyat butonu_15: -2293144923232725309
+      fiyat butonu_16: 4141047768695236139
+      fiyat butonu_17: 778955288862956924
+      fiyat butonu_18: -6090575398817049899
+      fiyat butonu_19: -822918315052937605
+      fiyat butonu_2: -7164868469828354830
+      fiyat butonu_20: 129206983951576180
+      fiyat butonu_21: 6066602739073274627
+      fiyat butonu_22: -364482555876727769
+      fiyat butonu_23: 7438721069793686207
+      fiyat butonu_24: 2790490008783457517
+      fiyat butonu_25: 6582905444206392747
+      fiyat butonu_26: 6834332917070756327
+      fiyat butonu_27: -9025629255782404627
+      fiyat butonu_28: 3337702019681889222
+      fiyat butonu_29: 7157493633435717460
+      fiyat butonu_3: 4417540205396113796
+      fiyat butonu_30: -247779236088793971
+      fiyat butonu_31: 6403471321327379549
+      fiyat butonu_32: -4066415810658321581
+      fiyat butonu_33: 4570501466205252127
+      fiyat butonu_34: 7481368343421029178
+      fiyat butonu_35: -1202938605567545113
+      fiyat butonu_36: 7795108862516505839
+      fiyat butonu_37: -3440543591224846514
+      fiyat butonu_38: -1914135195344327137
+      fiyat butonu_39: 3375767172160289095
+      fiyat butonu_4: -1346721792635527756
+      fiyat butonu_40: 5057484533839215239
+      fiyat butonu_41: -5166582542485119269
+      fiyat butonu_42: 219619215347816163
+      fiyat butonu_43: -3277275877016454881
+      fiyat butonu_5: -875510024857627307
+      fiyat butonu_6: 1558349040140412865
+      fiyat butonu_7: -2532453695457072930
+      fiyat butonu_8: -3327050640563548183
+      fiyat butonu_9: 4972528946596400493
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

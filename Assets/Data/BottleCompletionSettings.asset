@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ce9a7284250984d40823e4d04637d4ec, type: 3}
+  m_Name: BottleCompletionSettings
+  m_EditorClassIdentifier: BallSort::BallSort.BottleCompletionSettings
+  lightDuration: 0.35
+  lightEase: 4
+  lightIntensity: 0.6
+  lightWidth: 0.8
+  lightHeight: 1.3
+  lidStartDelay: 0.6
+  lidStartOffset: {x: 0, y: -1.2}
+  lidRiseHeight: 0.4
+  lidMoveDuration: 0.32
+  lidMoveEase: 9
+  lidFadeInDuration: 0.1
+  lidDropDuration: 0.12
+  lidDropEase: 5
+  lidSettleDuration: 0.24
+  lidSettleIntensity: 0.08

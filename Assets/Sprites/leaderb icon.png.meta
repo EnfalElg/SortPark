@@ -1,0 +1,858 @@
+fileFormatVersion: 2
+guid: 4bb28ed11d6ab46bba64f31b83a6ac11
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5235980666718514022
+    second: leaderb icon_0
+  - first:
+      213: 2266274531005592464
+    second: leaderb icon_1
+  - first:
+      213: -8193774940174933994
+    second: leaderb icon_2
+  - first:
+      213: 6386166598049008656
+    second: leaderb icon_3
+  - first:
+      213: 4376320535437378663
+    second: leaderb icon_4
+  - first:
+      213: -5566459462987253847
+    second: leaderb icon_5
+  - first:
+      213: -2548178984788374956
+    second: leaderb icon_6
+  - first:
+      213: -2489187691377126469
+    second: leaderb icon_7
+  - first:
+      213: -4786256397100274348
+    second: leaderb icon_8
+  - first:
+      213: -6596626007943627498
+    second: leaderb icon_9
+  - first:
+      213: 6053151782097599208
+    second: leaderb icon_10
+  - first:
+      213: 8732291818769987799
+    second: leaderb icon_11
+  - first:
+      213: -6831338358429892776
+    second: leaderb icon_12
+  - first:
+      213: -4554800914468049033
+    second: leaderb icon_13
+  - first:
+      213: -8020754073122031813
+    second: leaderb icon_14
+  - first:
+      213: -2146577570697358829
+    second: leaderb icon_15
+  - first:
+      213: 1655652073873311221
+    second: leaderb icon_16
+  - first:
+      213: -6936517247817733873
+    second: leaderb icon_17
+  - first:
+      213: 6865333656224146235
+    second: leaderb icon_18
+  - first:
+      213: 4419601695703503785
+    second: leaderb icon_19
+  - first:
+      213: -8039950584139628852
+    second: leaderb icon_20
+  - first:
+      213: 2426686412264601321
+    second: leaderb icon_21
+  - first:
+      213: 5319983634172096359
+    second: leaderb icon_22
+  - first:
+      213: -5144210624166784461
+    second: leaderb icon_23
+  - first:
+      213: -1442528974778282020
+    second: leaderb icon_24
+  - first:
+      213: -1808608344734434372
+    second: leaderb icon_25
+  - first:
+      213: 3443619116680550013
+    second: leaderb icon_26
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: leaderb icon_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1237
+        height: 1254
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66be19acca0f9a840800000000000000
+      internalID: 5235980666718514022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_1
+      rect:
+        serializedVersion: 2
+        x: 774
+        y: 1189
+        width: 17
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0937a10cdac637f10800000000000000
+      internalID: 2266274531005592464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_2
+      rect:
+        serializedVersion: 2
+        x: 721
+        y: 1173
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6102069ba1dd94e80800000000000000
+      internalID: -8193774940174933994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_3
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1173
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01c0d218fa830a850800000000000000
+      internalID: 6386166598049008656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_4
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1156
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7640ef91750dbbc30800000000000000
+      internalID: 4376320535437378663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_5
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1145
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a7780c5c96ffb2b0800000000000000
+      internalID: -5566459462987253847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_6
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 1139
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45ac293d6bc03acd0800000000000000
+      internalID: -2548178984788374956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_7
+      rect:
+        serializedVersion: 2
+        x: 488
+        y: 1124
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb31134abf0a47dd0800000000000000
+      internalID: -2489187691377126469
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_8
+      rect:
+        serializedVersion: 2
+        x: 965
+        y: 1130
+        width: 15
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45da5ee5a2dc39db0800000000000000
+      internalID: -4786256397100274348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_9
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1071
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61dba60a8931474a0800000000000000
+      internalID: -6596626007943627498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_10
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 1020
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ea337f897d110450800000000000000
+      internalID: 6053151782097599208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_11
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 655
+        width: 36
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8b5dcb4255f2970800000000000000
+      internalID: 8732291818769987799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_12
+      rect:
+        serializedVersion: 2
+        x: 1204
+        y: 649
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f394df4f53231a0800000000000000
+      internalID: -6831338358429892776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_13
+      rect:
+        serializedVersion: 2
+        x: 1161
+        y: 616
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77fe18e53b81ac0c0800000000000000
+      internalID: -4554800914468049033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_14
+      rect:
+        serializedVersion: 2
+        x: 1174
+        y: 612
+        width: 33
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b373bc09aae80b090800000000000000
+      internalID: -8020754073122031813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_15
+      rect:
+        serializedVersion: 2
+        x: 1181
+        y: 594
+        width: 8
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31253cf8213d532e0800000000000000
+      internalID: -2146577570697358829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_16
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 230
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f58bd60ace0af610800000000000000
+      internalID: 1655652073873311221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_17
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 198
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f092479705a8cbf90800000000000000
+      internalID: -6936517247817733873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_18
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 199
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3326c31690964f50800000000000000
+      internalID: 6865333656224146235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_19
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 182
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a31f118354955d30800000000000000
+      internalID: 4419601695703503785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_20
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 145
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cceb9ac8a8b5c6090800000000000000
+      internalID: -8039950584139628852
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_21
+      rect:
+        serializedVersion: 2
+        x: 866
+        y: 138
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e67c405f625da120800000000000000
+      internalID: 2426686412264601321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_22
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 119
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76f28b5cde064d940800000000000000
+      internalID: 5319983634172096359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_23
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 119
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3329fb841b71c98b0800000000000000
+      internalID: -5144210624166784461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_24
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 103
+        width: 20
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdfc1205a8b1bfbe0800000000000000
+      internalID: -1442528974778282020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_25
+      rect:
+        serializedVersion: 2
+        x: 1158
+        y: 103
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbbfb4afa4886e6e0800000000000000
+      internalID: -1808608344734434372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: leaderb icon_26
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 81
+        width: 37
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d761d7f67513acf20800000000000000
+      internalID: 3443619116680550013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      leaderb icon_0: 5235980666718514022
+      leaderb icon_1: 2266274531005592464
+      leaderb icon_10: 6053151782097599208
+      leaderb icon_11: 8732291818769987799
+      leaderb icon_12: -6831338358429892776
+      leaderb icon_13: -4554800914468049033
+      leaderb icon_14: -8020754073122031813
+      leaderb icon_15: -2146577570697358829
+      leaderb icon_16: 1655652073873311221
+      leaderb icon_17: -6936517247817733873
+      leaderb icon_18: 6865333656224146235
+      leaderb icon_19: 4419601695703503785
+      leaderb icon_2: -8193774940174933994
+      leaderb icon_20: -8039950584139628852
+      leaderb icon_21: 2426686412264601321
+      leaderb icon_22: 5319983634172096359
+      leaderb icon_23: -5144210624166784461
+      leaderb icon_24: -1442528974778282020
+      leaderb icon_25: -1808608344734434372
+      leaderb icon_26: 3443619116680550013
+      leaderb icon_3: 6386166598049008656
+      leaderb icon_4: 4376320535437378663
+      leaderb icon_5: -5566459462987253847
+      leaderb icon_6: -2548178984788374956
+      leaderb icon_7: -2489187691377126469
+      leaderb icon_8: -4786256397100274348
+      leaderb icon_9: -6596626007943627498
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

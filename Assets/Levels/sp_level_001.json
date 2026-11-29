@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "id": 1,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_01",
+      "position": [
+        0.36,
+        0.594
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": "bottle_02",
+      "position": [
+        0.64,
+        0.594
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "red"
+        }
+      ]
+    }
+  ]
+}

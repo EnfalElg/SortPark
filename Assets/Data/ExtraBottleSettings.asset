@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62313bbce1e8644efa0ced3ae15747c4, type: 3}
+  m_Name: ExtraBottleSettings
+  m_EditorClassIdentifier: BallSort::BallSort.ExtraBottleSettings
+  capacity: 4
+  rowTolerance: 0.02
+  defaultRowSpacing: 0.3
+  shiftDuration: 0.45
+  shiftEase: 4
+  shiftStagger: 0.03
+  enterDelay: 0.22
+  enterDuration: 0.32
+  enterMoveEase: 9
+  enterRise: 0.45
+  enterStartScale: 0.6
+  settleOvershoot: 1.2
+  spawnVfx: {fileID: 8814327084072252519, guid: 31ea220f0fa2c4ac5a8966a8313e83cb, type: 3}

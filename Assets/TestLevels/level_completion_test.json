@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "level_completion_test",
+  "bottles": [
+    { "id": "pair",   "capacity": 2, "position": [0.12, 0.6], "balls": [ { "color": "red" } ] },
+    { "id": "blues",  "capacity": 4, "position": [0.5,  0.6], "balls": [ { "color": "blue" }, { "color": "blue" }, { "color": "blue" } ] },
+    { "id": "done",   "capacity": 4, "position": [0.88, 0.6],
+      "balls": [ { "color": "blue" }, { "color": "blue" }, { "color": "blue" }, { "color": "blue" } ] },
+    { "id": "reds",   "capacity": 8, "position": [0.3,  0.0],
+      "balls": [ { "color": "red" }, { "color": "red" }, { "color": "red" }, { "color": "red" }, { "color": "red" },
+                 { "color": "red" }, { "color": "red" } ] },
+    { "id": "mix",    "capacity": 4, "position": [0.7,  0.0],
+      "balls": [ { "color": "blue" }, { "color": "red" }, { "color": "red" } ] }
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 1,
+  "id": 81,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_01",
+      "capacity": 10,
+      "balls": [
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "yellow"
+        }
+      ],
+      "position": [
+        0.168,
+        0.37
+      ]
+    },
+    {
+      "id": "bottle_02",
+      "capacity": 10,
+      "balls": [
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        }
+      ],
+      "position": [
+        0.334,
+        0.37
+      ]
+    },
+    {
+      "id": "bottle_03",
+      "capacity": 10,
+      "balls": [
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        }
+      ],
+      "position": [
+        0.5,
+        0.37
+      ]
+    },
+    {
+      "id": "bottle_04",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "yellow"
+        }
+      ],
+      "position": [
+        0.666,
+        0.37
+      ]
+    },
+    {
+      "id": "bottle_05",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "green"
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "green"
+        }
+      ],
+      "position": [
+        0.832,
+        0.37
+      ]
+    }
+  ]
+}

@@ -1,0 +1,832 @@
+fileFormatVersion: 2
+guid: 1d073fa40d1004e60b89dc66a1e295e1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2574900514522159749
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_0"
+  - first:
+      213: 4582318758309046176
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_1"
+  - first:
+      213: -1942133808019435577
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_2"
+  - first:
+      213: -482935661599336077
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_3"
+  - first:
+      213: 1471047824647048018
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_4"
+  - first:
+      213: -3077722279811676486
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_5"
+  - first:
+      213: 709952254122119974
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_6"
+  - first:
+      213: 4408264452479046231
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_7"
+  - first:
+      213: -6793155265566602353
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_8"
+  - first:
+      213: 6120064596886232440
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_9"
+  - first:
+      213: -8732166932425148881
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_10"
+  - first:
+      213: 30120933479319475
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_11"
+  - first:
+      213: 7307627892885470411
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_12"
+  - first:
+      213: -4463527288429952316
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_13"
+  - first:
+      213: -9202298959826340279
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_14"
+  - first:
+      213: -1382991563379878000
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_15"
+  - first:
+      213: 7658771151801677587
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_16"
+  - first:
+      213: -9178911243873873874
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_17"
+  - first:
+      213: -2817637038241298972
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_18"
+  - first:
+      213: -5926137832955872899
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_19"
+  - first:
+      213: 4690486720899401876
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_20"
+  - first:
+      213: 263976681614053162
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_21"
+  - first:
+      213: 6743225412129349820
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_22"
+  - first:
+      213: -8272218505472480619
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_23"
+  - first:
+      213: -3279830745080110701
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_24"
+  - first:
+      213: 1601370523294761227
+    second: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_25"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_0"
+      rect:
+        serializedVersion: 2
+        x: 608
+        y: 1164
+        width: 49
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58a50142062ebb320800000000000000
+      internalID: 2574900514522159749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_1"
+      rect:
+        serializedVersion: 2
+        x: 1116
+        y: 1194
+        width: 10
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7ae9ce1aaa79f30800000000000000
+      internalID: 4582318758309046176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_2"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 17
+        width: 1293
+        height: 1163
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cf89ba67972c05e0800000000000000
+      internalID: -1942133808019435577
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_3"
+      rect:
+        serializedVersion: 2
+        x: 502
+        y: 1153
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 379d00113944c49f0800000000000000
+      internalID: -482935661599336077
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_4"
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 1161
+        width: 27
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25bc2bbd3363a6410800000000000000
+      internalID: 1471047824647048018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_5"
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 1168
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6058a94ebb945d0800000000000000
+      internalID: -3077722279811676486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_6"
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 1165
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623df6a40d14ad900800000000000000
+      internalID: 709952254122119974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_7"
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 1163
+        width: 25
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 752defdd92d4d2d30800000000000000
+      internalID: 4408264452479046231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_8"
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 1159
+        width: 11
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8b04d3174dd9b1a0800000000000000
+      internalID: -6793155265566602353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_9"
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 1167
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87d19db4356dee450800000000000000
+      internalID: 6120064596886232440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_10"
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 1163
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f26f261a07c11d680800000000000000
+      internalID: -8732166932425148881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_11"
+      rect:
+        serializedVersion: 2
+        x: 1104
+        y: 1153
+        width: 33
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b7865454d20b6000800000000000000
+      internalID: 30120933479319475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_12"
+      rect:
+        serializedVersion: 2
+        x: 1132
+        y: 1138
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bccbc22e9d8e96560800000000000000
+      internalID: 7307627892885470411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_13"
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 999
+        width: 77
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c2ced7749d5e02c0800000000000000
+      internalID: -4463527288429952316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_14"
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 1014
+        width: 79
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946ba961addda4080800000000000000
+      internalID: -9202298959826340279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_15"
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 922
+        width: 19
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09751612080aecce0800000000000000
+      internalID: -1382991563379878000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_16"
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 939
+        width: 53
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 317f52fd8cb694a60800000000000000
+      internalID: 7658771151801677587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_17"
+      rect:
+        serializedVersion: 2
+        x: 46
+        y: 347
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e201f0c0bd4fd9080800000000000000
+      internalID: -9178911243873873874
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_18"
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 296
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e5c4adca0eb5e8d0800000000000000
+      internalID: -2817637038241298972
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_19"
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 278
+        width: 31
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7979a8f90122cda0800000000000000
+      internalID: -5926137832955872899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_20"
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 181
+        width: 75
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 49845e642d4f71140800000000000000
+      internalID: 4690486720899401876
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_21"
+      rect:
+        serializedVersion: 2
+        x: 1168
+        y: 123
+        width: 109
+        height: 140
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f8790b465d9a300800000000000000
+      internalID: 263976681614053162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_22"
+      rect:
+        serializedVersion: 2
+        x: 751
+        y: 39
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb06b5209cfb49d50800000000000000
+      internalID: 6743225412129349820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_23"
+      rect:
+        serializedVersion: 2
+        x: 988
+        y: 48
+        width: 21
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59a66ece81d233d80800000000000000
+      internalID: -8272218505472480619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_24"
+      rect:
+        serializedVersion: 2
+        x: 1122
+        y: 31
+        width: 15
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 391681c8053bb72d0800000000000000
+      internalID: -3279830745080110701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_25"
+      rect:
+        serializedVersion: 2
+        x: 1014
+        y: 23
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0104caa106393610800000000000000
+      internalID: 1601370523294761227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_0": 2574900514522159749
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_1": 4582318758309046176
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_10": -8732166932425148881
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_11": 30120933479319475
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_12": 7307627892885470411
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_13": -4463527288429952316
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_14": -9202298959826340279
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_15": -1382991563379878000
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_16": 7658771151801677587
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_17": -9178911243873873874
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_18": -2817637038241298972
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_19": -5926137832955872899
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_2": -1942133808019435577
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_20": 4690486720899401876
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_21": 263976681614053162
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_22": 6743225412129349820
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_23": -8272218505472480619
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_24": -3279830745080110701
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_25": 1601370523294761227
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_3": -482935661599336077
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_4": 1471047824647048018
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_5": -3077722279811676486
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_6": 709952254122119974
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_7": 4408264452479046231
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_8": -6793155265566602353
+      "Alt\u0131n c\u0327erc\u0327eveli mor kar\u0131s\u0327t\u0131rma butonu_9": 6120064596886232440
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

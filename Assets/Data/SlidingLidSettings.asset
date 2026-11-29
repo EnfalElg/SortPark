@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8fd3414dd8c884c7e861c08d3edef3b5, type: 3}
+  m_Name: SlidingLidSettings
+  m_EditorClassIdentifier: BallSort::BallSort.SlidingLidSettings
+  travel: 1
+  opening:
+    anticipationDuration: 0.06
+    anticipationDistance: 0.012
+    anticipationEase: 3
+    duration: 0.32
+    ease: 10
+    reversalEase: 4
+    overshoot: 0.03
+    settleDuration: 0.05
+    settleEase: 3
+  closing:
+    anticipationDuration: 0
+    anticipationDistance: 0
+    anticipationEase: 3
+    duration: 0.3
+    ease: 9
+    reversalEase: 4
+    overshoot: 0
+    settleDuration: 0
+    settleEase: 3

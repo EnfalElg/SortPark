@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee7813759c984e059d97f253a4d4faec, type: 3}
+  m_Name: BottleSprites
+  m_EditorClassIdentifier: BallSort::BallSort.BottleSpriteSet
+  entries:
+  - capacity: 1
+    sprite: {fileID: 8253387236000435797, guid: 634be65a0d2a1438fb4010a62a7a51c4, type: 3}
+    visibleRect:
+      serializedVersion: 2
+      x: 0.045924224
+      y: 0.056526206
+      width: 0.9115959
+      height: 0.89516956
+  - capacity: 2
+    sprite: {fileID: 5929844311631711945, guid: 760a3e1c401bf4771879f3b3f854aac2, type: 3}
+    visibleRect:
+      serializedVersion: 2
+      x: 0.04669704
+      y: 0.03669113
+      width: 0.9066059
+      height: 0.9319546
+  - capacity: 4
+    sprite: {fileID: -6970475390086744220, guid: 86aafbb0705784b2699336cdb76c9be7, type: 3}
+    visibleRect:
+      serializedVersion: 2
+      x: 0.04638009
+      y: 0.021636507
+      width: 0.9072398
+      height: 0.9598741
+  - capacity: 8
+    sprite: {fileID: -6640450119296390143, guid: 201f39edfa1c94e4bb80e34ea4b1033a, type: 3}
+    visibleRect:
+      serializedVersion: 2
+      x: 0.045300115
+      y: 0.0112405475
+      width: 0.90826726
+      height: 0.9791539
+  - capacity: 10
+    sprite: {fileID: 5644578773569887216, guid: 201f39edfa1c94e4bb80e34ea4b1033a, type: 3}
+    visibleRect:
+      serializedVersion: 2
+      x: 0.04524887
+      y: 0.009165139
+      width: 0.9072398
+      height: 0.98300284

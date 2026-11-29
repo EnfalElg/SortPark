@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1f08bcd32a814a22bae1fc935c4f33e, type: 3}
+  m_Name: LevelTransitionSettings
+  m_EditorClassIdentifier: BallSort::BallSort.LevelTransitionSettings
+  entranceFrom: 0
+  entranceOffset: 1.1
+  entranceDuration: 0.55
+  entranceStagger: 0.06
+  entranceEase: 27
+  entranceOvershoot: 0.9
+  exitTo: 1
+  exitOffset: 1.1
+  exitDuration: 0.42
+  exitStagger: 0.04
+  exitEase: 26
+  exitOvershoot: 0.8
+  winHold: 0.25

@@ -1,0 +1,57 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 89c59cbab184409b814b270a7c6cdd37, type: 3}
+  m_Name: AudioSettings
+  m_EditorClassIdentifier: BallSort::BallSort.AudioSettings
+  music: {fileID: 8300000, guid: 5f5317d1b00ca43f79523dbe3598bd0b, type: 3}
+  musicVolume: 0.5
+  sfxVolume: 1
+  playButton:
+    clip: {fileID: 8300000, guid: 1f6caf65de0884dd7b4872ef9f782301, type: 3}
+    volume: 1
+    minInterval: 0
+  ballLand:
+    clip: {fileID: 8300000, guid: e2bacca0778b046e395c857210f44340, type: 3}
+    volume: 0.8
+    minInterval: 0.06
+  bottleComplete:
+    clip: {fileID: 8300000, guid: 59286a433d1164139a8cbaead5ddad99, type: 3}
+    volume: 1
+    minInterval: 0
+  lidClose:
+    clip: {fileID: 8300000, guid: b36bcb84208e1453aa3e0e420fbe5125, type: 3}
+    volume: 1
+    minInterval: 0.05
+  pressureDown:
+    clip: {fileID: 8300000, guid: cad9916c13a68479fb930a6deb69b0df, type: 3}
+    volume: 1
+    minInterval: 0
+  cabinetUnlock:
+    clip: {fileID: 8300000, guid: 8a43f7bed79654e7db36c124745ffce2, type: 3}
+    volume: 1
+    minInterval: 0
+  mysteryReveal:
+    clip: {fileID: 8300000, guid: 19b38ee90a9174f83a76ebb65ae50620, type: 3}
+    volume: 1
+    minInterval: 0.05
+  magazineAdvance:
+    clip: {fileID: 8300000, guid: 36aae57c52e394465a3f2079a442151d, type: 3}
+    volume: 1
+    minInterval: 0
+  levelWin:
+    clip: {fileID: 8300000, guid: c9ba92764b0fa49d7862772b6f83aec7, type: 3}
+    volume: 1
+    minInterval: 0
+  levelStuck:
+    clip: {fileID: 8300000, guid: b2f572c1aef5749ab9d354eb41565231, type: 3}
+    volume: 1
+    minInterval: 0

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 29ca6f2732f9649a691f17f6de80d966, type: 3}
+  m_Name: KeyFlightSettings
+  m_EditorClassIdentifier: BallSort::BallSort.KeyFlightSettings
+  initialRise: 0.9
+  riseDuration: 0.2
+  riseEase: 3
+  releaseScale: 1.25
+  flightDuration: 0.72
+  arcHeight: 1.8
+  curvature: 0.16
+  rotationAmount: 360
+  movementEase: 4
+  alignedAngle: 45
+  sizeAtLock: 0.72
+  alignDuration: 0.1
+  approachHeight: 0.35
+  insertDuration: 0.09
+  insertEase: 8
+  impactScale: 0.82
+  vanishDuration: 0.12
+  sortingOrder: 40

@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "level_locked_cabinet_test",
+  "bottles": [
+    { "id": "keys",   "capacity": 4, "position": [0.0, 1.0],
+      "balls": [ { "color": "blue" }, { "type": "keyBall", "keyVariant": "red", "targetCabinetId": "cabinet_red" }, { "color": "red" }, { "color": "red" } ] },
+    { "id": "blues",  "capacity": 4, "position": [0.5, 1.0], "balls": [ { "color": "blue" } ] },
+    { "id": "empty",  "capacity": 4, "position": [1.0, 1.0], "balls": [] }
+  ],
+  "cabinets": [
+    { "id": "cabinet_red", "lockVariant": "red", "position": [0.0, 0.0],
+      "bottles": [
+        { "id": "red_1", "capacity": 4, "balls": [ { "color": "red" }, { "type": "keyBall", "keyVariant": "blue", "targetCabinetId": "cabinet_blue" }, { "color": "blue" } ] },
+        { "id": "red_2", "capacity": 4, "balls": [ { "color": "red" } ] }
+      ] },
+    { "id": "cabinet_blue", "lockVariant": "blue", "position": [1.0, 0.0],
+      "bottles": [
+        { "id": "blue_1", "capacity": 4, "balls": [ { "color": "blue" } ] }
+      ] }
+  ]
+}

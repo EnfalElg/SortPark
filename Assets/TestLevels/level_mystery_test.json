@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "level_mystery_test",
+  "bottles": [
+    {
+      "id": "left",
+      "capacity": 4,
+      "position": [0.125, 0.3],
+      "balls": [ { "color": "blue" }, { "color": "red", "mystery": true }, { "color": "red" }, { "color": "red" } ]
+    },
+    {
+      "id": "right",
+      "capacity": 4,
+      "position": [0.375, 0.3],
+      "balls": [ { "color": "red" }, { "color": "blue", "mystery": true }, { "color": "blue", "mystery": true }, { "color": "blue" } ]
+    },
+    { "id": "helper_a", "capacity": 4, "position": [0.625, 0.3], "balls": [] },
+    { "id": "helper_b", "capacity": 4, "position": [0.875, 0.3], "balls": [] }
+  ]
+}

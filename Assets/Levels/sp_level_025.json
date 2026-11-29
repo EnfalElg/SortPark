@@ -1,0 +1,220 @@
+{
+  "schemaVersion": 1,
+  "id": 25,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_01",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "red"
+        },
+        {
+          "color": "red",
+          "mystery": true
+        },
+        {
+          "color": "cyan"
+        },
+        {
+          "color": "purple"
+        }
+      ],
+      "type": "curtainBottle",
+      "curtainColor": "blue",
+      "position": [
+        0.1687,
+        0.7208
+      ]
+    },
+    {
+      "id": "bottle_02",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "purple"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "cyan"
+        }
+      ],
+      "position": [
+        0.3343,
+        0.7208
+      ]
+    },
+    {
+      "id": "bottle_03",
+      "capacity": 4,
+      "balls": [],
+      "position": [
+        0.5,
+        0.7208
+      ]
+    },
+    {
+      "id": "bottle_04",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "blue"
+        }
+      ],
+      "position": [
+        0.6657,
+        0.7208
+      ]
+    },
+    {
+      "id": "bottle_05",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "pink",
+          "mystery": true
+        },
+        {
+          "color": "yellow",
+          "mystery": true
+        },
+        {
+          "color": "yellow",
+          "mystery": true
+        },
+        {
+          "color": "orange"
+        }
+      ],
+      "type": "curtainBottle",
+      "curtainColor": "red",
+      "position": [
+        0.8313,
+        0.7208
+      ]
+    },
+    {
+      "id": "bottle_06",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "green",
+          "mystery": true
+        },
+        {
+          "color": "pink"
+        },
+        {
+          "color": "green",
+          "mystery": true
+        },
+        {
+          "color": "purple"
+        }
+      ],
+      "type": "curtainBottle",
+      "curtainColor": "yellow",
+      "position": [
+        0.1687,
+        0.4667
+      ]
+    },
+    {
+      "id": "bottle_07",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "pink"
+        },
+        {
+          "color": "orange"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "yellow"
+        }
+      ],
+      "position": [
+        0.3343,
+        0.4667
+      ]
+    },
+    {
+      "id": "bottle_08",
+      "capacity": 4,
+      "balls": [],
+      "position": [
+        0.5,
+        0.4667
+      ]
+    },
+    {
+      "id": "bottle_09",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "green"
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "purple"
+        },
+        {
+          "color": "orange"
+        }
+      ],
+      "position": [
+        0.6657,
+        0.4667
+      ]
+    },
+    {
+      "id": "bottle_10",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "cyan",
+          "mystery": true
+        },
+        {
+          "color": "pink"
+        },
+        {
+          "color": "orange",
+          "mystery": true
+        },
+        {
+          "color": "cyan"
+        }
+      ],
+      "type": "curtainBottle",
+      "curtainColor": "green",
+      "position": [
+        0.8313,
+        0.4667
+      ]
+    }
+  ]
+}

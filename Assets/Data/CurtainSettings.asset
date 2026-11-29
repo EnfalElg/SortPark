@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e30f3d703364b35b652de4cb3240e8b, type: 3}
+  m_Name: CurtainSettings
+  m_EditorClassIdentifier: BallSort::BallSort.CurtainSettings
+  sequences:
+  - colorId: red
+    frames:
+    - {fileID: 21300000, guid: 059265bbfadb746859a4dd6b67a2691f, type: 3}
+    - {fileID: 21300000, guid: bf150bc906ecd4ad7bb053a478703b39, type: 3}
+    - {fileID: 21300000, guid: 2b0c481d309534bd791dd71b1640b29d, type: 3}
+    - {fileID: 21300000, guid: 0a4d4c9abbe85471e87cdae180efc26e, type: 3}
+    - {fileID: 21300000, guid: 131dcda8733784922a1541fa69bb0ba3, type: 3}
+    - {fileID: 21300000, guid: b1844ea06b2524d4a917c348b1848fd6, type: 3}
+    - {fileID: 21300000, guid: a8cb00a61d51b421d875bbe9d068f4d3, type: 3}
+    - {fileID: 21300000, guid: 93f14635c5dba48de85a65d85ffa4e4f, type: 3}
+    - {fileID: 21300000, guid: 028b1d396cce04d63a7060a36873eeb0, type: 3}
+  - colorId: blue
+    frames:
+    - {fileID: 21300000, guid: f6430b8c0055a431f8f76472154fbb28, type: 3}
+    - {fileID: 21300000, guid: 0842db4f3213a4325a77cf627f252131, type: 3}
+    - {fileID: 21300000, guid: edd79ac0d82ea41759a56d45701194bf, type: 3}
+    - {fileID: 21300000, guid: 3c249d28652d74a15b89015a45ad6e8e, type: 3}
+    - {fileID: 21300000, guid: 499a1985b0d2843d9abbd8c135b990b3, type: 3}
+    - {fileID: 21300000, guid: d2eb86d7749ff42e0a598fdd3b05d077, type: 3}
+    - {fileID: 21300000, guid: eab10030c33ef4cdcbe793b8dba48e2b, type: 3}
+    - {fileID: 21300000, guid: fbe12e3eb59084c2db2fecb387815b16, type: 3}
+    - {fileID: 21300000, guid: 4009503bf285d4889bd61ba38f9181a8, type: 3}
+  - colorId: green
+    frames:
+    - {fileID: 21300000, guid: a11ce8e65ad5b4c0d87b9eeb24126240, type: 3}
+    - {fileID: 21300000, guid: 94d93e3e499de4dcab1c81a49b191f53, type: 3}
+    - {fileID: 21300000, guid: 98d11e94de6db4badb1fedb89a35edce, type: 3}
+    - {fileID: 21300000, guid: c4cdf5066f5da49cf87f12c0f891436c, type: 3}
+    - {fileID: 21300000, guid: 2613cc82c82d641b4a6f1f13843ebe56, type: 3}
+    - {fileID: 21300000, guid: df0f44462a67742f1a5f2d835c0d162f, type: 3}
+    - {fileID: 21300000, guid: 8aea5133eb6d94dad99adb462d5df8df, type: 3}
+    - {fileID: 21300000, guid: 846561b0729ac4a05831889c136fca81, type: 3}
+    - {fileID: 21300000, guid: fe7140e9102da4d81a9ee00a84f57c9d, type: 3}
+  - colorId: yellow
+    frames:
+    - {fileID: 21300000, guid: 6e21eabbd41f6439298344763309c2e3, type: 3}
+    - {fileID: 21300000, guid: cfde8b42e127940658ad01a1d8aa3e83, type: 3}
+    - {fileID: 21300000, guid: 94e52a8e75c2042f68e7dc6a4e4aa146, type: 3}
+    - {fileID: 21300000, guid: d7fed5da0c25e4dfab4b550000a7e6f3, type: 3}
+    - {fileID: 21300000, guid: 94e21b3a551354e6197e7430adfa0fa9, type: 3}
+    - {fileID: 21300000, guid: b3ca4d7ec2a704877af040e8e58f6ff3, type: 3}
+    - {fileID: 21300000, guid: 820e8d8d73edc437397b71fed8cbb45d, type: 3}
+    - {fileID: 21300000, guid: d9f29fd14944b40f48ea5a04d275ace6, type: 3}
+    - {fileID: 21300000, guid: 285f23e75bcb648a1811a0eb021d7953, type: 3}
+  - colorId: orange
+    frames:
+    - {fileID: 21300000, guid: 0f05672306b7b4396bddd0b7d270e406, type: 3}
+    - {fileID: 21300000, guid: 1f16bc94d40ef4067b7a2a24e86ba107, type: 3}
+    - {fileID: 21300000, guid: 43641d840905945f1ba45feb574b344f, type: 3}
+    - {fileID: 21300000, guid: 186217a8c56b54d04abe03b92db1f0cb, type: 3}
+    - {fileID: 21300000, guid: b4267c60a206e48eeb248814264f4639, type: 3}
+    - {fileID: 21300000, guid: 6d463afd8d6a9413fab42751c806d3b0, type: 3}
+    - {fileID: 21300000, guid: 40b17fc611eb8477d864db47a2f21011, type: 3}
+    - {fileID: 21300000, guid: 12d6d7eff0e79411084e46dd44b30e8b, type: 3}
+    - {fileID: 21300000, guid: 97ca6c12cc5b5436e9c39df26e21624c, type: 3}
+  - colorId: purple
+    frames:
+    - {fileID: 21300000, guid: 113d2ac03fa114e0b8d827d5d8be8580, type: 3}
+    - {fileID: 21300000, guid: 20a490a0e6ff644c6acf00f1d4a4dafe, type: 3}
+    - {fileID: 21300000, guid: 0d468cfbd58a94989ace46518c85b517, type: 3}
+    - {fileID: 21300000, guid: 1b917f488e40e4ffb80d0412462a1cad, type: 3}
+    - {fileID: 21300000, guid: dc5ce7ceee78d4eef9fadd7d3ecacadd, type: 3}
+    - {fileID: 21300000, guid: 2f2f0cc28719e498180e6c5b97732939, type: 3}
+    - {fileID: 21300000, guid: 2e679d76758af4d32ad8e99807500f51, type: 3}
+    - {fileID: 21300000, guid: f03fabaff03514f5fb221d467ba067bf, type: 3}
+    - {fileID: 21300000, guid: 005ea027f7ccc4ef0b9c0ea21bc9caa3, type: 3}
+  bottleWidthPixels: 700
+  closedSizePixels: {x: 1054, y: 2244}
+  pixelsPerUnit: 100
+  sortingOrder: 6
+  frameDuration: 0.02
+  riseDelay: 0
+  riseDistance: 3
+  riseDuration: 0.35
+  riseEase: 1
+  fadeDuration: 0.2
+  fadeEase: 5

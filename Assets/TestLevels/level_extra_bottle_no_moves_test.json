@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "level_extra_bottle_no_moves_test",
+  "bottles": [
+    { "id": "left",   "capacity": 2, "position": [0.3, 0.3], "balls": [ { "color": "red" }, { "color": "blue" } ] },
+    { "id": "middle", "capacity": 4, "position": [0.5, 0.3], "balls": [ { "color": "red" }, { "color": "red" }, { "color": "blue" } ] },
+    { "id": "right",  "capacity": 2, "position": [0.7, 0.3], "balls": [ { "color": "red" }, { "color": "blue" } ] }
+  ]
+}

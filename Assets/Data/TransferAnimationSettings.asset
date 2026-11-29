@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f77de0ffc8d2942de926a542a7742176, type: 3}
+  m_Name: TransferAnimationSettings
+  m_EditorClassIdentifier: Assembly-CSharp::BallSort.TransferAnimationSettings
+  liftDuration: 0.18
+  liftEase: 9
+  liftStretch: 1.08
+  hoverClearance: 0.25
+  groupLiftStagger: 0.04
+  flightBaseDuration: 0.34
+  flightReferenceLength: 4
+  flightEasePower: 1.7
+  travelArcHeight: 0.25
+  flightEntrySteepness: 0.35
+  fallBaseDuration: 0.22
+  fallReferenceDistance: 3
+  fallEase: 5
+  fallStretch: 1.161
+  impactSquash: 0.83
+  impactDuration: 0.06
+  reboundStretch: 1.05
+  reboundHeight: 0.08
+  reboundDuration: 0.1
+  settleFallDuration: 0.08
+  settleSquash: 0.93
+  settleSquashDuration: 0.05
+  recoverDuration: 0.16
+  recoverEase: 27
+  reactionDelay: 0.015
+  reactionSquash: 0.938
+  reactionSquashDuration: 0.06
+  reactionRecoverDuration: 0.16
+  reactionRecoverEase: 27
+  contactFollow: 1
+  reactionFalloff: 0.4
+  reactionPropagationDelay: 0.03
+  reactionMaxDepth: 3
+  groupTransferStagger: 0.06
+  groupMinSeparation: 1.05
+  partialHopHeight: 0.3
+  partialHopDuration: 0.14

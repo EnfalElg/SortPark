@@ -1,0 +1,676 @@
+fileFormatVersion: 2
+guid: 6a39dac2bebce4d82b3512697aeafb71
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5044500108579415797
+    second: Blank lilac statistic card backplate-5_0
+  - first:
+      213: -1640864754769009495
+    second: Blank lilac statistic card backplate-5_1
+  - first:
+      213: -5965770439862537843
+    second: Blank lilac statistic card backplate-5_2
+  - first:
+      213: 5131188504900364898
+    second: Blank lilac statistic card backplate-5_3
+  - first:
+      213: -8996213175586241112
+    second: Blank lilac statistic card backplate-5_4
+  - first:
+      213: -3078177657124760897
+    second: Blank lilac statistic card backplate-5_5
+  - first:
+      213: -5247188952937029591
+    second: Blank lilac statistic card backplate-5_6
+  - first:
+      213: 5313187127852952118
+    second: Blank lilac statistic card backplate-5_7
+  - first:
+      213: -8646600394170153237
+    second: Blank lilac statistic card backplate-5_8
+  - first:
+      213: -9082788887038160302
+    second: Blank lilac statistic card backplate-5_9
+  - first:
+      213: 7370036489768227954
+    second: Blank lilac statistic card backplate-5_10
+  - first:
+      213: 2224015154262830775
+    second: Blank lilac statistic card backplate-5_11
+  - first:
+      213: -7940981042554088856
+    second: Blank lilac statistic card backplate-5_12
+  - first:
+      213: 3522430589898693489
+    second: Blank lilac statistic card backplate-5_13
+  - first:
+      213: 5816590500009269026
+    second: Blank lilac statistic card backplate-5_14
+  - first:
+      213: -358379698444862830
+    second: Blank lilac statistic card backplate-5_15
+  - first:
+      213: -9084323537000810105
+    second: Blank lilac statistic card backplate-5_16
+  - first:
+      213: 1565917508826573645
+    second: Blank lilac statistic card backplate-5_17
+  - first:
+      213: -1719632681667284304
+    second: Blank lilac statistic card backplate-5_18
+  - first:
+      213: 2593475153109125390
+    second: Blank lilac statistic card backplate-5_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1209
+        height: 1297
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0954bec0e55ef9b0800000000000000
+      internalID: -5044500108579415797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_1
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 1292
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a4e88ff23a7a39e0800000000000000
+      internalID: -1640864754769009495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_2
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 1292
+        width: 12
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d81b7789463553da0800000000000000
+      internalID: -5965770439862537843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_3
+      rect:
+        serializedVersion: 2
+        x: 457
+        y: 1290
+        width: 22
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26a672e42c4a53740800000000000000
+      internalID: 5131188504900364898
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_4
+      rect:
+        serializedVersion: 2
+        x: 507
+        y: 1278
+        width: 59
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a54e71e7c7072380800000000000000
+      internalID: -8996213175586241112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_5
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 1278
+        width: 31
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb2d88fcabd1845d0800000000000000
+      internalID: -3078177657124760897
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_6
+      rect:
+        serializedVersion: 2
+        x: 646
+        y: 1285
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920a5d6b27d3e27b0800000000000000
+      internalID: -5247188952937029591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_7
+      rect:
+        serializedVersion: 2
+        x: 460
+        y: 1274
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63a6ad4da8b3cb940800000000000000
+      internalID: 5313187127852952118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_8
+      rect:
+        serializedVersion: 2
+        x: 850
+        y: 1257
+        width: 23
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be64cbec0ca110880800000000000000
+      internalID: -8646600394170153237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_9
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 1258
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 252993241a373f180800000000000000
+      internalID: -9082788887038160302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 757
+        width: 7
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2745d4aa321a74660800000000000000
+      internalID: 7370036489768227954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_11
+      rect:
+        serializedVersion: 2
+        x: 1175
+        y: 707
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7beebecdff94dde10800000000000000
+      internalID: 2224015154262830775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_12
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 679
+        width: 7
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862d37e90d7fbc190800000000000000
+      internalID: -7940981042554088856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_13
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 21
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17b91e875ff22e030800000000000000
+      internalID: 3522430589898693489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_14
+      rect:
+        serializedVersion: 2
+        x: 518
+        y: 7
+        width: 42
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 227d6fcfd3ea8b050800000000000000
+      internalID: 5816590500009269026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_15
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 21
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29a7b732097c60bf0800000000000000
+      internalID: -358379698444862830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_16
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 17
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789b858bfdffde180800000000000000
+      internalID: -9084323537000810105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_17
+      rect:
+        serializedVersion: 2
+        x: 558
+        y: 7
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4b2c2d7da14bb510800000000000000
+      internalID: 1565917508826573645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_18
+      rect:
+        serializedVersion: 2
+        x: 595
+        y: 7
+        width: 20
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b2b111ef23a228e0800000000000000
+      internalID: -1719632681667284304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Blank lilac statistic card backplate-5_19
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 2
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e090fd239efddf320800000000000000
+      internalID: 2593475153109125390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Blank lilac statistic card backplate-5_0: -5044500108579415797
+      Blank lilac statistic card backplate-5_1: -1640864754769009495
+      Blank lilac statistic card backplate-5_10: 7370036489768227954
+      Blank lilac statistic card backplate-5_11: 2224015154262830775
+      Blank lilac statistic card backplate-5_12: -7940981042554088856
+      Blank lilac statistic card backplate-5_13: 3522430589898693489
+      Blank lilac statistic card backplate-5_14: 5816590500009269026
+      Blank lilac statistic card backplate-5_15: -358379698444862830
+      Blank lilac statistic card backplate-5_16: -9084323537000810105
+      Blank lilac statistic card backplate-5_17: 1565917508826573645
+      Blank lilac statistic card backplate-5_18: -1719632681667284304
+      Blank lilac statistic card backplate-5_19: 2593475153109125390
+      Blank lilac statistic card backplate-5_2: -5965770439862537843
+      Blank lilac statistic card backplate-5_3: 5131188504900364898
+      Blank lilac statistic card backplate-5_4: -8996213175586241112
+      Blank lilac statistic card backplate-5_5: -3078177657124760897
+      Blank lilac statistic card backplate-5_6: -5247188952937029591
+      Blank lilac statistic card backplate-5_7: 5313187127852952118
+      Blank lilac statistic card backplate-5_8: -8646600394170153237
+      Blank lilac statistic card backplate-5_9: -9082788887038160302
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

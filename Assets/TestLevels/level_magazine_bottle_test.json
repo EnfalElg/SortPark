@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "level_magazine_bottle_test",
+  "bottles": [
+    { "id": "red_jar",  "capacity": 4, "position": [0.12, 0.66], "balls": [ { "color": "red" } ] },
+    { "id": "spare",    "capacity": 2, "position": [0.5, 0.66],  "balls": [] },
+    { "id": "blue_jar", "capacity": 4, "position": [0.88, 0.66], "balls": [ { "color": "blue" }, { "color": "blue" } ] },
+    {
+      "id": "magazine",
+      "type": "magazineBottle",
+      "position": [0.5, 0.0],
+      "visibleBall": "red",
+      "reserveBalls": [ "red", "blue", "red", "blue" ]
+    }
+  ]
+}

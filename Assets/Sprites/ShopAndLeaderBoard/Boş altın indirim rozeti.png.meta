@@ -1,0 +1,624 @@
+fileFormatVersion: 2
+guid: e713018f1f20a4a10aa5d0d1824baebb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4865342567007788108
+    second: "Bos\u0327 alt\u0131n indirim rozeti_0"
+  - first:
+      213: -8064724805409714190
+    second: "Bos\u0327 alt\u0131n indirim rozeti_1"
+  - first:
+      213: 6044311747990333470
+    second: "Bos\u0327 alt\u0131n indirim rozeti_2"
+  - first:
+      213: 4902085835608118484
+    second: "Bos\u0327 alt\u0131n indirim rozeti_3"
+  - first:
+      213: 8590102997970487073
+    second: "Bos\u0327 alt\u0131n indirim rozeti_4"
+  - first:
+      213: 6887916018664731701
+    second: "Bos\u0327 alt\u0131n indirim rozeti_5"
+  - first:
+      213: 6811127869504498965
+    second: "Bos\u0327 alt\u0131n indirim rozeti_6"
+  - first:
+      213: -2677201500815811647
+    second: "Bos\u0327 alt\u0131n indirim rozeti_7"
+  - first:
+      213: -422134570653046048
+    second: "Bos\u0327 alt\u0131n indirim rozeti_8"
+  - first:
+      213: -1592572658911872995
+    second: "Bos\u0327 alt\u0131n indirim rozeti_9"
+  - first:
+      213: -9096836233770465780
+    second: "Bos\u0327 alt\u0131n indirim rozeti_10"
+  - first:
+      213: 8609549790537645364
+    second: "Bos\u0327 alt\u0131n indirim rozeti_11"
+  - first:
+      213: -3491481827575267252
+    second: "Bos\u0327 alt\u0131n indirim rozeti_12"
+  - first:
+      213: -9215045338289773574
+    second: "Bos\u0327 alt\u0131n indirim rozeti_13"
+  - first:
+      213: 4161089867482384903
+    second: "Bos\u0327 alt\u0131n indirim rozeti_14"
+  - first:
+      213: -5355863713685070887
+    second: "Bos\u0327 alt\u0131n indirim rozeti_15"
+  - first:
+      213: 9041396771997210448
+    second: "Bos\u0327 alt\u0131n indirim rozeti_16"
+  - first:
+      213: 5429596760545825059
+    second: "Bos\u0327 alt\u0131n indirim rozeti_17"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_0"
+      rect:
+        serializedVersion: 2
+        x: 28
+        y: 0
+        width: 1114
+        height: 1212
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b3e9e686b4da7cb0800000000000000
+      internalID: -4865342567007788108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_1"
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 1139
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ffc54aa487541090800000000000000
+      internalID: -8064724805409714190
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_2"
+      rect:
+        serializedVersion: 2
+        x: 105
+        y: 981
+        width: 31
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e182faab285b1e350800000000000000
+      internalID: 6044311747990333470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_3"
+      rect:
+        serializedVersion: 2
+        x: 1044
+        y: 785
+        width: 233
+        height: 319
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d455e95815b70440800000000000000
+      internalID: 4902085835608118484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_4"
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 897
+        width: 72
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1278c021a2d263770800000000000000
+      internalID: 8590102997970487073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_5"
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 935
+        width: 51
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534fb3f002bc69f50800000000000000
+      internalID: 6887916018664731701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_6"
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 919
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51d249dd5bcf58e50800000000000000
+      internalID: 6811127869504498965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_7"
+      rect:
+        serializedVersion: 2
+        x: 1242
+        y: 918
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cb1bbf5b6ba8dad0800000000000000
+      internalID: -2677201500815811647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_8"
+      rect:
+        serializedVersion: 2
+        x: 120
+        y: 905
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ea20d438d6442af0800000000000000
+      internalID: -422134570653046048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_9"
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 879
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d18fe82ca9b06e9e0800000000000000
+      internalID: -1592572658911872995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_10"
+      rect:
+        serializedVersion: 2
+        x: 30
+        y: 825
+        width: 46
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06853a74ab81c180800000000000000
+      internalID: -9096836233770465780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_11"
+      rect:
+        serializedVersion: 2
+        x: 1264
+        y: 817
+        width: 9
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43df80d4be34b7770800000000000000
+      internalID: 8609549790537645364
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_12"
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 336
+        width: 18
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4005a7c6c3cb8fc0800000000000000
+      internalID: -3491481827575267252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_13"
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 354
+        width: 17
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af36e1696159d1080800000000000000
+      internalID: -9215045338289773574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_14"
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 354
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ac3c520392fb930800000000000000
+      internalID: 4161089867482384903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_15"
+      rect:
+        serializedVersion: 2
+        x: 1157
+        y: 325
+        width: 90
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9db956834562ca5b0800000000000000
+      internalID: -5355863713685070887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_16"
+      rect:
+        serializedVersion: 2
+        x: 1062
+        y: 189
+        width: 134
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 057d144f57e797d70800000000000000
+      internalID: 9041396771997210448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Bos\u0327 alt\u0131n indirim rozeti_17"
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 31
+        width: 21
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32112f98c7dc95b40800000000000000
+      internalID: 5429596760545825059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Bos\u0327 alt\u0131n indirim rozeti_0": -4865342567007788108
+      "Bos\u0327 alt\u0131n indirim rozeti_1": -8064724805409714190
+      "Bos\u0327 alt\u0131n indirim rozeti_10": -9096836233770465780
+      "Bos\u0327 alt\u0131n indirim rozeti_11": 8609549790537645364
+      "Bos\u0327 alt\u0131n indirim rozeti_12": -3491481827575267252
+      "Bos\u0327 alt\u0131n indirim rozeti_13": -9215045338289773574
+      "Bos\u0327 alt\u0131n indirim rozeti_14": 4161089867482384903
+      "Bos\u0327 alt\u0131n indirim rozeti_15": -5355863713685070887
+      "Bos\u0327 alt\u0131n indirim rozeti_16": 9041396771997210448
+      "Bos\u0327 alt\u0131n indirim rozeti_17": 5429596760545825059
+      "Bos\u0327 alt\u0131n indirim rozeti_2": 6044311747990333470
+      "Bos\u0327 alt\u0131n indirim rozeti_3": 4902085835608118484
+      "Bos\u0327 alt\u0131n indirim rozeti_4": 8590102997970487073
+      "Bos\u0327 alt\u0131n indirim rozeti_5": 6887916018664731701
+      "Bos\u0327 alt\u0131n indirim rozeti_6": 6811127869504498965
+      "Bos\u0327 alt\u0131n indirim rozeti_7": -2677201500815811647
+      "Bos\u0327 alt\u0131n indirim rozeti_8": -422134570653046048
+      "Bos\u0327 alt\u0131n indirim rozeti_9": -1592572658911872995
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

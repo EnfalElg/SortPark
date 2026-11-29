@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8bc5d58bd3b514204aa1415a4b35d400, type: 3}
+  m_Name: GameSessionUISettings
+  m_EditorClassIdentifier: BallSort::BallSort.GameSessionUISettings
+  confettiDelay: 0.08
+  confettiLeadTime: 0.85
+  winDimAlpha: 0.6
+  winFadeDuration: 0.25
+  winPanelStartScale: 0.75
+  winPanelPopDuration: 0.4
+  winPanelPopEase: 27
+  winTapDelay: 0.5
+  tapPromptPulseDuration: 0.7
+  tapPromptMinAlpha: 0.35
+  noMovesDelay: 0.2
+  noMovesDimAlpha: 0.35
+  noMovesDimDuration: 0.25
+  slideDuration: 0.45
+  slideEase: 27
+  optionsDelay: 0.1

@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "id": 95,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_03",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "green"
+        },
+        {
+          "color": "pink",
+          "mystery": true
+        },
+        {
+          "color": "orange"
+        },
+        {
+          "color": "grey"
+        }
+      ],
+      "position": [
+        0.4194,
+        0.721
+      ]
+    },
+    {
+      "id": "bottle_04",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "red",
+          "mystery": true
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "pink"
+        },
+        {
+          "color": "blue"
+        }
+      ],
+      "position": [
+        0.5806,
+        0.721
+      ]
+    },
+    {
+      "id": "bottle_05",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "blue"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "cyan"
+        },
+        {
+          "color": "yellow"
+        }
+      ],
+      "position": [
+        0.7418,
+        0.721
+      ]
+    },
+    {
+      "id": "bottle_06",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "pink"
+        },
+        {
+          "color": "haki"
+        },
+        {
+          "color": "red",
+          "mystery": true
+        },
+        {
+          "color": "darkblue"
+        }
+      ],
+      "position": [
+        0.903,
+        0.721
+      ]
+    },
+    {
+      "id": "bottle_07",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "cyan"
+        },
+        {
+          "color": "blue",
+          "mystery": true
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "green"
+        }
+      ],
+      "position": [
+        0.097,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_08",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "darkblue"
+        },
+        {
+          "color": "yellow",
+          "mystery": true
+        },
+        {
+          "color": "haki",
+          "mystery": true
+        },
+        {
+          "color": "darkblue"
+        }
+      ],
+      "position": [
+        0.2582,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_09",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "grey"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "pink"
+        },
+        {
+          "color": "green"
+        }
+      ],
+      "position": [
+        0.4194,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_10",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "haki"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "grey"
+        }
+      ],
+      "position": [
+        0.5806,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_11",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "cyan"
+        },
+        {
+          "color": "darkblue",
+          "mystery": true
+        },
+        {
+          "color": "haki"
+        },
+        {
+          "color": "cyan"
+        }
+      ],
+      "position": [
+        0.7418,
+        0.467
+      ]
+    },
+    {
+      "id": "bottle_12",
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "grey"
+        }
+      ],
+      "position": [
+        0.903,
+        0.467
+      ]
+    }
+  ],
+  "pressureButtons": [
+    {
+      "id": "pressure_pair_1",
+      "position": [
+        0.1776,
+        0.721
+      ],
+      "button": {
+        "id": "bottle_01",
+        "balls": []
+      },
+      "controlledBottle": {
+        "id": "bottle_02",
+        "capacity": 4,
+        "balls": [
+          {
+            "color": "orange"
+          },
+          {
+            "color": "orange"
+          },
+          {
+            "color": "orange"
+          }
+        ]
+      }
+    }
+  ]
+}

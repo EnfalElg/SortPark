@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "level_cabinet_sizes_preview",
+  "bottles": [
+    { "id": "keys", "capacity": 8, "position": [0.62, 1.0],
+      "balls": [
+        { "type": "keyBall", "keyVariant": "red",   "targetCabinetId": "cabinet_1" },
+        { "type": "keyBall", "keyVariant": "blue",  "targetCabinetId": "cabinet_2" },
+        { "type": "keyBall", "keyVariant": "green", "targetCabinetId": "cabinet_3" },
+        { "type": "keyBall", "keyVariant": "red",   "targetCabinetId": "cabinet_4" },
+        { "type": "keyBall", "keyVariant": "blue",  "targetCabinetId": "cabinet_5" },
+        { "color": "red" }
+      ] },
+    { "id": "receiver", "capacity": 4, "position": [1.0, 1.0], "balls": [] }
+  ],
+  "cabinets": [
+    { "id": "cabinet_1", "lockVariant": "red",   "position": [0.15, 1.0],
+      "bottles": [ { "id": "c1_a", "capacity": 4, "balls": [ { "color": "red" }, { "color": "red" }, { "color": "red" } ] } ] },
+    { "id": "cabinet_2", "lockVariant": "blue",  "position": [0.5, 0.75],
+      "bottles": [ { "id": "c2_a", "capacity": 4, "balls": [ { "color": "blue" } ] },
+                   { "id": "c2_b", "capacity": 4, "balls": [ { "color": "blue" } ] } ] },
+    { "id": "cabinet_3", "lockVariant": "green", "position": [0.5, 0.5],
+      "bottles": [ { "id": "c3_a", "capacity": 4, "balls": [ { "color": "blue" } ] },
+                   { "id": "c3_b", "capacity": 4, "balls": [ { "color": "blue" } ] },
+                   { "id": "c3_c", "capacity": 4, "balls": [] } ] },
+    { "id": "cabinet_4", "lockVariant": "red",   "position": [0.5, 0.25],
+      "bottles": [ { "id": "c4_a", "capacity": 4, "balls": [] }, { "id": "c4_b", "capacity": 4, "balls": [] },
+                   { "id": "c4_c", "capacity": 4, "balls": [] }, { "id": "c4_d", "capacity": 4, "balls": [] } ] },
+    { "id": "cabinet_5", "lockVariant": "blue",  "position": [0.5, 0.0],
+      "bottles": [ { "id": "c5_a", "capacity": 4, "balls": [] }, { "id": "c5_b", "capacity": 4, "balls": [] },
+                   { "id": "c5_c", "capacity": 4, "balls": [] }, { "id": "c5_d", "capacity": 4, "balls": [] },
+                   { "id": "c5_e", "capacity": 4, "balls": [] } ] }
+  ]
+}

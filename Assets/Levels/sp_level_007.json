@@ -1,0 +1,138 @@
+{
+  "schemaVersion": 1,
+  "id": 7,
+  "layout": {
+    "coordinateSystem": "normalized",
+    "anchor": "bottomCenter"
+  },
+  "bottles": [
+    {
+      "id": "bottle_01",
+      "position": [
+        0.03,
+        0.82375
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "blue"
+        },
+        {
+          "color": "purple"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "red"
+        }
+      ]
+    },
+    {
+      "id": "bottle_02",
+      "position": [
+        0.343931,
+        0.82375
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "purple"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "bottle_03",
+      "position": [
+        0.656069,
+        0.82375
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "green"
+        },
+        {
+          "color": "red"
+        },
+        {
+          "color": "blue"
+        },
+        {
+          "color": "blue"
+        }
+      ]
+    },
+    {
+      "id": "bottle_04",
+      "position": [
+        0.97,
+        0.82375
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "purple"
+        },
+        {
+          "color": "purple"
+        },
+        {
+          "color": "green"
+        }
+      ]
+    },
+    {
+      "id": "bottle_05",
+      "position": [
+        0.157366,
+        0.36375
+      ],
+      "capacity": 4,
+      "balls": [
+        {
+          "color": "yellow"
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "green"
+        },
+        {
+          "color": "yellow"
+        }
+      ]
+    },
+    {
+      "id": "bottle_06",
+      "position": [
+        0.5,
+        0.36375
+      ],
+      "capacity": 4,
+      "balls": []
+    },
+    {
+      "id": "bottle_07",
+      "position": [
+        0.842634,
+        0.36375
+      ],
+      "capacity": 4,
+      "balls": []
+    }
+  ]
+}

@@ -1,0 +1,728 @@
+fileFormatVersion: 2
+guid: c431feb458e9e4c69935273826fdfcfc
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -361403879789155467
+    second: "Mor dis\u0327li ayar simgesi_0"
+  - first:
+      213: -7092837930968153667
+    second: "Mor dis\u0327li ayar simgesi_1"
+  - first:
+      213: -5909776045746465467
+    second: "Mor dis\u0327li ayar simgesi_2"
+  - first:
+      213: -7984324008604278923
+    second: "Mor dis\u0327li ayar simgesi_3"
+  - first:
+      213: -2885321428125932119
+    second: "Mor dis\u0327li ayar simgesi_4"
+  - first:
+      213: 4676766061970965136
+    second: "Mor dis\u0327li ayar simgesi_5"
+  - first:
+      213: 5900594232158617788
+    second: "Mor dis\u0327li ayar simgesi_6"
+  - first:
+      213: -1386972688074577410
+    second: "Mor dis\u0327li ayar simgesi_7"
+  - first:
+      213: 8469919739508250733
+    second: "Mor dis\u0327li ayar simgesi_8"
+  - first:
+      213: -2607944491350121764
+    second: "Mor dis\u0327li ayar simgesi_9"
+  - first:
+      213: 4997302942160591316
+    second: "Mor dis\u0327li ayar simgesi_10"
+  - first:
+      213: -530338953316132002
+    second: "Mor dis\u0327li ayar simgesi_11"
+  - first:
+      213: 7749631472361653568
+    second: "Mor dis\u0327li ayar simgesi_12"
+  - first:
+      213: 7903450473807113766
+    second: "Mor dis\u0327li ayar simgesi_13"
+  - first:
+      213: -698760079259600065
+    second: "Mor dis\u0327li ayar simgesi_14"
+  - first:
+      213: 4562602428091119124
+    second: "Mor dis\u0327li ayar simgesi_15"
+  - first:
+      213: -4044606815212972361
+    second: "Mor dis\u0327li ayar simgesi_16"
+  - first:
+      213: -4648086619787338513
+    second: "Mor dis\u0327li ayar simgesi_17"
+  - first:
+      213: -2378987823621919735
+    second: "Mor dis\u0327li ayar simgesi_18"
+  - first:
+      213: 3627230671402736781
+    second: "Mor dis\u0327li ayar simgesi_19"
+  - first:
+      213: 7303929360800742219
+    second: "Mor dis\u0327li ayar simgesi_20"
+  - first:
+      213: 4236150731396111918
+    second: "Mor dis\u0327li ayar simgesi_21"
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_0"
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1254
+        height: 1184
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57b28bc06190cfaf0800000000000000
+      internalID: -361403879789155467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_1"
+      rect:
+        serializedVersion: 2
+        x: 506
+        y: 1181
+        width: 136
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db10a333b7d219d90800000000000000
+      internalID: -7092837930968153667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_2"
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1172
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5455b2b6ff14cfda0800000000000000
+      internalID: -5909776045746465467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_3"
+      rect:
+        serializedVersion: 2
+        x: 752
+        y: 1179
+        width: 14
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57fd48fed9bf13190800000000000000
+      internalID: -7984324008604278923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_4"
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 1158
+        width: 21
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a52bbdb27745f7d0800000000000000
+      internalID: -2885321428125932119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_5"
+      rect:
+        serializedVersion: 2
+        x: 858
+        y: 1124
+        width: 33
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092c16d64f537e040800000000000000
+      internalID: 4676766061970965136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_6"
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 1164
+        width: 92
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb08883013f13e150800000000000000
+      internalID: 5900594232158617788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_7"
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 1150
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef9652e40bb70cce0800000000000000
+      internalID: -1386972688074577410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_8"
+      rect:
+        serializedVersion: 2
+        x: 119
+        y: 1146
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d685575a0233b8570800000000000000
+      internalID: 8469919739508250733
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_9"
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 1090
+        width: 42
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd2a3277d48becbd0800000000000000
+      internalID: -2607944491350121764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_10"
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 1098
+        width: 67
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d91f7e8c8cf95540800000000000000
+      internalID: 4997302942160591316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_11"
+      rect:
+        serializedVersion: 2
+        x: 840
+        y: 1127
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5b1a05288bd3a8f0800000000000000
+      internalID: -530338953316132002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_12"
+      rect:
+        serializedVersion: 2
+        x: 62
+        y: 897
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 045cd4ac3c83c8b60800000000000000
+      internalID: 7749631472361653568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_13"
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 935
+        width: 52
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62e6a27e452bead60800000000000000
+      internalID: 7903450473807113766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_14"
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 873
+        width: 24
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3bf18cf8618d46f0800000000000000
+      internalID: -698760079259600065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_15"
+      rect:
+        serializedVersion: 2
+        x: 1103
+        y: 867
+        width: 49
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 416b4b11cbe915f30800000000000000
+      internalID: 4562602428091119124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_16"
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 867
+        width: 14
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b65b13e78baed7c0800000000000000
+      internalID: -4044606815212972361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_17"
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 795
+        width: 68
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fec545e88ddae7fb0800000000000000
+      internalID: -4648086619787338513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_18"
+      rect:
+        serializedVersion: 2
+        x: 1125
+        y: 809
+        width: 54
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90c2908cd232cfed0800000000000000
+      internalID: -2378987823621919735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_19"
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 793
+        width: 6
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c9c57e313865230800000000000000
+      internalID: 3627230671402736781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_20"
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 232
+        width: 6
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4bf2174e05cc5560800000000000000
+      internalID: 7303929360800742219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: "Mor dis\u0327li ayar simgesi_21"
+      rect:
+        serializedVersion: 2
+        x: 1192
+        y: 174
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2e50e765a4d9ca30800000000000000
+      internalID: 4236150731396111918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      "Mor dis\u0327li ayar simgesi_0": -361403879789155467
+      "Mor dis\u0327li ayar simgesi_1": -7092837930968153667
+      "Mor dis\u0327li ayar simgesi_10": 4997302942160591316
+      "Mor dis\u0327li ayar simgesi_11": -530338953316132002
+      "Mor dis\u0327li ayar simgesi_12": 7749631472361653568
+      "Mor dis\u0327li ayar simgesi_13": 7903450473807113766
+      "Mor dis\u0327li ayar simgesi_14": -698760079259600065
+      "Mor dis\u0327li ayar simgesi_15": 4562602428091119124
+      "Mor dis\u0327li ayar simgesi_16": -4044606815212972361
+      "Mor dis\u0327li ayar simgesi_17": -4648086619787338513
+      "Mor dis\u0327li ayar simgesi_18": -2378987823621919735
+      "Mor dis\u0327li ayar simgesi_19": 3627230671402736781
+      "Mor dis\u0327li ayar simgesi_2": -5909776045746465467
+      "Mor dis\u0327li ayar simgesi_20": 7303929360800742219
+      "Mor dis\u0327li ayar simgesi_21": 4236150731396111918
+      "Mor dis\u0327li ayar simgesi_3": -7984324008604278923
+      "Mor dis\u0327li ayar simgesi_4": -2885321428125932119
+      "Mor dis\u0327li ayar simgesi_5": 4676766061970965136
+      "Mor dis\u0327li ayar simgesi_6": 5900594232158617788
+      "Mor dis\u0327li ayar simgesi_7": -1386972688074577410
+      "Mor dis\u0327li ayar simgesi_8": 8469919739508250733
+      "Mor dis\u0327li ayar simgesi_9": -2607944491350121764
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8ebdc397c059488f9224a19dd3e5453, type: 3}
+  m_Name: ShopSettings
+  m_EditorClassIdentifier: BallSort::BallSort.ShopSettings
+  coinPacks:
+  - productId: coins_1000
+    coins: 1000
+    price: "\u20BA99,99"
+    icon: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  - productId: coins_5000
+    coins: 5000
+    price: "\u20BA399,99"
+    icon: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  - productId: coins_10000
+    coins: 10000
+    price: "\u20BA699,99"
+    icon: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  - productId: coins_25000
+    coins: 25000
+    price: "\u20BA1.499,99"
+    icon: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  - productId: coins_50000
+    coins: 50000
+    price: "\u20BA2.999,99"
+    icon: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  - productId: coins_100000
+    coins: 100000
+    price: "\u20BA4.999,99"
+    icon: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  boosterOffers:
+  - productId: booster_undo
+    booster: 0
+    title: Undo
+    price: "\u20BA29,99"
+  - productId: booster_shuffle
+    booster: 1
+    title: Shuffle
+    price: "\u20BA39,99"
+  - productId: booster_extra
+    booster: 2
+    title: Extra Tube
+    price: "\u20BA49,99"
+  bundles:
+  - productId: bundle_coins_undo
+    title: 1,000 Coins + 1 Undo
+    coins: 1000
+    boosters: 00000000
+    discount: '20%
+
+      OFF'
+    oldPrice: "\u20BA129,98"
+    price: "\u20BA103,99"
+  - productId: bundle_boosters
+    title: 3 Booster Pack
+    coins: 0
+    boosters: 000000000100000002000000
+    discount: '25%
+
+      OFF'
+    oldPrice: "\u20BA119,97"
+    price: "\u20BA89,99"
+  title: Shop
+  coinPacksTitle: Coin Packs
+  boostersTitle: Boosters & Bundles
+  comingSoonText: Coming Soon!
+  rowSprite: {fileID: -2590013046834272946, guid: 00a4f56399175457d8c5975426ee2702, type: 3}
+  priceButton: {fileID: 7430053247389172363, guid: a368821c0d0a142d6bfb81e2045d6f75, type: 3}
+  discountBadge: {fileID: -4865342567007788108, guid: e713018f1f20a4a10aa5d0d1824baebb, type: 3}
+  coinStack: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
+  undoIcon: {fileID: 8030091129468589175, guid: 2c88646f2ace046b8a340c846865f1b8, type: 3}
+  shuffleIcon: {fileID: -1942133808019435577, guid: 1d073fa40d1004e60b89dc66a1e295e1, type: 3}
+  extraBottleIcon: {fileID: -4719250353881517709, guid: 4df9d75525d5b41e986975b411c77976, type: 3}
+  font: {fileID: 0}

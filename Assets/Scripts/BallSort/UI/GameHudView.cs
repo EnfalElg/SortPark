@@ -125,7 +125,7 @@ namespace BallSort
             EconomySettings settings = Economy.Settings;
             if (toast == null)
             {
-                toast = UiKit.Outline(UiKit.Text("NotEnoughCoins", transform, settings != null ? settings.Font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf"),
+                toast = UiKit.Outline(UiKit.Text("NotEnoughCoins", transform, settings != null ? settings.Font : GameFonts.Main,
                                                  string.Empty, 46, Color.white), new Color(0.3f, 0.05f, 0.25f, 1f), 3f);
                 toast.rectTransform.sizeDelta = new Vector2(700f, 80f);
             }
@@ -150,7 +150,7 @@ namespace BallSort
             Button button = BoosterButton(kind);
             if (button == null) return null;
             EconomySettings settings = Economy.Settings;
-            Font font = settings != null ? settings.Font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = settings != null ? settings.Font : GameFonts.Main;
             var badge = new Badge();
 
             Image disc = UiKit.Image("CountBadge", button.transform, settings != null ? settings.BadgeCircle : null,

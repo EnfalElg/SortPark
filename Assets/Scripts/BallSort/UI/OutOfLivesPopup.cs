@@ -24,7 +24,7 @@ namespace BallSort
             if (Current != null) return Current;
             if (canvas == null) return null;
             EconomySettings settings = Economy.Settings;
-            Font font = settings != null ? settings.Font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = settings != null ? settings.Font : GameFonts.Main;
 
             RectTransform root = UiKit.Stretch(UiKit.Rect("OutOfLivesPopup", canvas.rootCanvas.transform));
             root.SetAsLastSibling();

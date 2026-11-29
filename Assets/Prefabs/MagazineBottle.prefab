@@ -455,7 +455,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10100, guid: 0000000000000000e000000000000000, type: 0}
+  - {fileID: 2100000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -495,9 +495,9 @@ TextMesh:
   m_Alignment: 1
   m_TabSize: 4
   m_FontSize: 128
-  m_FontStyle: 1
+  m_FontStyle: 0
   m_RichText: 1
-  m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+  m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
   m_Color:
     serializedVersion: 2
     rgba: 4294967295
@@ -814,6 +814,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: BallSort::BallSort.BottleView
   spriteRenderer: {fileID: 0}
+  sprites: {fileID: 0}
   visibleRect:
     serializedVersion: 2
     x: 0.0453

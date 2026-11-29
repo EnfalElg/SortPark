@@ -261,9 +261,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
     m_FontSize: 44
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
@@ -876,9 +876,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
     m_FontSize: 44
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
@@ -955,9 +955,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
     m_FontSize: 44
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
@@ -1305,9 +1305,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
     m_FontSize: 44
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
@@ -1384,9 +1384,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
     m_FontSize: 44
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
@@ -1555,9 +1555,9 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_Font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
     m_FontSize: 44
-    m_FontStyle: 1
+    m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
     m_MaxSize: 44
@@ -1584,6 +1584,62 @@ PrefabInstance:
       propertyPath: openButton
       value: 
       objectReference: {fileID: 2748751196137892014}
+    - target: {fileID: 763311268145793456, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 763311268145793456, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1722145343760842157, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 1722145343760842157, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3948644411847075583, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 3948644411847075583, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5032797354608598370, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 5032797354608598370, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5161808642677583451, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 5161808642677583451, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5918109117093578699, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 5918109117093578699, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6553344953717487024, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 6553344953717487024, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8653494984190692233, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1662,6 +1718,14 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8653494984190692233, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9164780848256636881, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_Font
+      value: 
+      objectReference: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
+    - target: {fileID: 9164780848256636881, guid: 70c71b9ea73b1465bb9772d63936fbfb, type: 3}
+      propertyPath: m_FontData.m_FontStyle
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []

@@ -168,7 +168,7 @@ namespace BallSort
         [SerializeField] private Color backdropColor = new Color(0.06f, 0.02f, 0.14f, 1f);
         [Tooltip("Backdrop diameter relative to the illustration box.")]
         [Range(0.5f, 3f)] [SerializeField] private float backdropSize = 1.5f;
-        [Tooltip("Text font. Empty = built-in LegacyRuntime.")]
+        [Tooltip("Text font. Empty = the game font (Lilita One).")]
         [SerializeField] private Font font;
 
         [Header("Dimmer")]

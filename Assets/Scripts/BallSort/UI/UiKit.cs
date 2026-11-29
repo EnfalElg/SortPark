@@ -77,7 +77,7 @@ namespace BallSort
         {
             RectTransform rect = Rect(name, parent);
             var text = rect.gameObject.AddComponent<Text>();
-            text.font = font;
+            text.font = GameFonts.Or(font); // every code-built text uses the game font
             text.text = value;
             text.fontSize = size;
             text.fontStyle = style;

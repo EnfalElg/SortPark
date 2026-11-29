@@ -26,6 +26,14 @@ namespace BallSort
         [Header("Boosters")]
         [Min(0)] [SerializeField] private int boosterPrice = 300;
 
+        [Header("Out of Moves")]
+        [Tooltip("Coins to continue a lost level with one extra bottle.")]
+        [Min(0)] [SerializeField] private int continuePrice = 900;
+
+        [Header("Refill Lives")]
+        [Tooltip("Coins to refill every life at once.")]
+        [Min(0)] [SerializeField] private int refillLivesPrice = 900;
+
         [Header("Level difficulty and first-clear rewards (every other level is Normal)")]
         [SerializeField] private int[] hardLevels = { 15, 25, 35, 45, 55, 65, 75, 85, 95 };
         [SerializeField] private int[] superHardLevels = { 20, 30, 40, 50, 60, 70, 80, 90, 100 };
@@ -56,12 +64,14 @@ namespace BallSort
         public int MaxLives => maxLives;
         public bool OnboardingIsFree => onboardingIsFree;
         public int BoosterPrice => boosterPrice;
+        public int ContinuePrice => continuePrice;
+        public int RefillLivesPrice => refillLivesPrice;
         public Sprite CoinIcon => coinIcon;
         public Sprite BadgeCircle => badgeCircle;
         public Color BadgeColor => badgeColor;
         public Sprite MessagePanel => messagePanel;
         public Sprite MessageButton => messageButton;
-        public Font Font => font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        public Font Font => GameFonts.Or(font);
         public string LivesFullText => livesFullText;
         public string OutOfLivesTitle => outOfLivesTitle;
         public string OutOfLivesMessage => outOfLivesMessage;
@@ -78,6 +88,8 @@ namespace BallSort
             LifeRefillSeconds = lifeRefillMinutes * 60,
             StartBoosters = startBoosters,
             BoosterPrice = boosterPrice,
+            ContinuePrice = continuePrice,
+            RefillLivesPrice = refillLivesPrice,
             Difficulty = Difficulty
         };
 

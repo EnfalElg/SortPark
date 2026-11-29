@@ -46,6 +46,20 @@ namespace BallSort
         /// <summary>The level continued after a loss with an extra bottle (<see cref="ContinueAfterLossWithExtraBottle"/>).</summary>
         public event Action ContinuedAfterLoss;
 
+        /// <summary>
+        /// Out of Moves X: the player gives up the lost level. <see cref="LevelFlow"/> answers it with its exit flow (one
+        /// life, iris to the main menu); without a listener the controller returns to the main menu itself.
+        /// </summary>
+        public event Action GiveUpRequested;
+
+        private int winReward;
+
+        /// <summary>
+        /// The coins this win has paid (set by <see cref="LevelFlow"/> when it grants the reward), shown on the win panel.
+        /// Display only: nothing is paid here.
+        /// </summary>
+        public void SetWinReward(int coins) => winReward = Mathf.Max(0, coins);
+
         /// <summary>Whether <see cref="ContinueAfterLossWithExtraBottle"/> would succeed right now (for a loss panel's button).</summary>
         public bool CanContinueAfterLoss => session != null && booster != null && booster.CanContinueAfterLoss;
 
@@ -131,8 +145,9 @@ namespace BallSort
             }
             if (noMoves != null)
             {
-                noMoves.RestartRequested += Restart;
-                noMoves.ExtraBottleRequested += AddExtraBottle;
+                noMoves.TryAgainRequested += HandleTryAgain;
+                noMoves.ContinueRequested += HandleContinueRequested;
+                noMoves.CloseRequested += GiveUp;
             }
             if (winResult != null) winResult.ContinueRequested += ReturnToMainMenu;
 
@@ -157,8 +172,9 @@ namespace BallSort
             }
             if (noMoves != null)
             {
-                noMoves.RestartRequested -= Restart;
-                noMoves.ExtraBottleRequested -= AddExtraBottle;
+                noMoves.TryAgainRequested -= HandleTryAgain;
+                noMoves.ContinueRequested -= HandleContinueRequested;
+                noMoves.CloseRequested -= GiveUp;
             }
             if (winResult != null) winResult.ContinueRequested -= ReturnToMainMenu;
         }
@@ -173,7 +189,6 @@ namespace BallSort
             hud.SetExtraBottleInteractable(extraBottle);
             hud.SetShuffleInteractable(shuffle != null && (shuffle.CanActivate || shuffle.IsSelecting));
             if (!economyEnabled) hud.SetShuffleCount(shuffle != null ? shuffle.Remaining : -1);
-            if (noMoves != null) noMoves.SetExtraBottleAvailable(extraBottle);
         }
 
         /// <summary>
@@ -209,6 +224,47 @@ namespace BallSort
         }
 
         /// <summary>
+        /// Out of Moves Continue: one extra bottle for <see cref="PlayerEconomy.ContinuePrice"/> coins, through the loss
+        /// Continue above (same attempt, board kept; the board shrinks only if the bottle doesn't fit at its scale).
+        /// Atomic: the coins are checked first, the bottle is added, and only then are the coins spent, all in this call
+        /// (nothing can change the balance in between), so a refused or failed continue never costs anything. Not
+        /// enough coins: nothing happens and the panel says so. Once continued, the level is no longer lost, so repeated
+        /// taps do nothing. Free when the economy is off (scenes run without the level flow).
+        /// </summary>
+        public bool ContinueAfterLossForCoins()
+        {
+            if (session == null || session.State != GameSessionState.NoAvailableMoves) return false;
+            PlayerEconomy economy = economyEnabled ? Economy.Current : null;
+            int price = economy != null ? economy.ContinuePrice : 0;
+            if (economy != null && economy.Coins < price)
+            {
+                if (noMoves != null) noMoves.ShowNotEnoughCoins();
+                return false;
+            }
+            if (!ContinueAfterLossWithExtraBottle())
+            {
+                if (noMoves != null) noMoves.ShowContinueUnavailable();
+                return false;
+            }
+            if (economy != null && price > 0)
+            {
+                if (economy.TrySpendCoins(price)) Debug.Log($"Continued after a loss with an extra bottle for {price} coins ({economy.Coins} left).");
+                else Debug.LogError($"{name}: the continue price could not be charged after the bottle was added.", this);
+            }
+            return true;
+        }
+
+        private void HandleContinueRequested() => ContinueAfterLossForCoins();
+
+        /// <summary>Out of Moves X: hands over to the exit flow (see <see cref="GiveUpRequested"/>).</summary>
+        public void GiveUp()
+        {
+            if (session == null) return;
+            if (GiveUpRequested != null) GiveUpRequested.Invoke();
+            else ReturnToMainMenu();
+        }
+
+        /// <summary>
         /// Shuffle booster: enters target selection (the player then taps the bottle to shuffle), or leaves it when pressed
         /// again; nothing is used until a bottle has been shuffled. From No Available Moves it dismisses the overlay.
         /// </summary>
@@ -239,10 +295,13 @@ namespace BallSort
         /// Immediate restart: cancels every animation and celebration, restores the initial board, completion states
         /// and JSON layout, clears history and selection. The level is playable again right away.
         /// </summary>
-        public void Restart()
+        public void Restart() => TryRestart();
+
+        // True when the restart is handled: done, or refused by the gate because the player is leaving (no life left).
+        private bool TryRestart()
         {
-            if (session == null || (shuffle != null && shuffle.IsShuffling)) return;
-            if (restartGate != null && !restartGate()) return;
+            if (session == null || (shuffle != null && shuffle.IsShuffling)) return false;
+            if (restartGate != null && !restartGate()) return true;
             ResetBoard(() =>
             {
                 shuffle?.Cancel();             // leaves shuffle selection, every view at rest, before the layout is restored
@@ -250,6 +309,14 @@ namespace BallSort
                 session.Restart();             // ball distribution, completion, history; removes added bottles
             }, restoreLayout: true);
             Debug.Log("Level restarted.");
+            return true;
+        }
+
+        // Out of Moves Try Again: the same restart (a lost attempt costs a life through the gate); if it couldn't run,
+        // the panel accepts a choice again instead of staying locked.
+        private void HandleTryAgain()
+        {
+            if (!TryRestart() && noMoves != null) noMoves.Unlock();
         }
 
         /// <summary>Applies any snapshot of this board (debug tools) with the same cleanup as restart.</summary>
@@ -292,13 +359,22 @@ namespace BallSort
                 seq.AppendCallback(() =>
                 {
                     if (winContinuation != null) winContinuation();
-                    else if (winResult != null) winResult.Show();
+                    else if (winResult != null)
+                    {
+                        winResult.SetReward(winReward);
+                        winResult.Show();
+                    }
                 });
             }
             else
             {
                 seq.AppendInterval(settings.NoMovesDelay);
-                seq.AppendCallback(() => { if (noMoves != null) noMoves.Show(); });
+                seq.AppendCallback(() =>
+                {
+                    if (noMoves == null) return;
+                    noMoves.SetContinueAvailable(CanContinueAfterLoss); // no valid placement even after shrinking: Continue is off
+                    noMoves.Show();
+                });
             }
             seq.OnComplete(() => presentation = null);
             presentation = seq;

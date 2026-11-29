@@ -30,9 +30,16 @@ namespace BallSort
         [Header("Difficulty art")]
         [Tooltip("The Play button's background image. Empty = the Play button's own Image.")]
         [SerializeField] private Image playBackground;
+        [Tooltip("Green.")]
         [SerializeField] private Sprite normalSprite;
+        [Tooltip("Navy (Level butonlari/SuperHard.png: the file names don't match their colours).")]
         [SerializeField] private Sprite hardSprite;
+        [Tooltip("Red (Level butonlari/Hard.png).")]
         [SerializeField] private Sprite superHardSprite;
+
+        [Header("No lives")]
+        [Tooltip("Offered when Play is pressed with no lives; after a refill the level starts. Empty = the old message.")]
+        [SerializeField] private RefillLivesPanel refillLives;
 
         private int shownDeveloperLevel = -1;
 
@@ -71,8 +78,8 @@ namespace BallSort
         {
             switch (difficulty)
             {
-                case LevelDifficulty.SuperHard: return hardSprite;
-                case LevelDifficulty.Hard: return superHardSprite;
+                case LevelDifficulty.SuperHard: return superHardSprite; // red
+                case LevelDifficulty.Hard: return hardSprite;           // navy
                 default: return normalSprite;
             }
         }
@@ -117,6 +124,11 @@ namespace BallSort
             int level = PlayLevel;
             if (!DeveloperLevelOverride.IsActive && Economy.LivesApplyTo(level) && Economy.Current.Lives <= 0)
             {
+                if (refillLives != null)
+                {
+                    refillLives.Show(Play); // after a successful refill, the level the player chose starts at once
+                    return;
+                }
                 Canvas canvas = GetComponentInParent<Canvas>();
                 OutOfLivesPopup.Show(canvas != null ? canvas : FindFirstObjectByType<Canvas>());
                 return;

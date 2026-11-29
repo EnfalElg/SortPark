@@ -118,7 +118,7 @@ namespace BallSort
         private void Build(TutorialSettings source)
         {
             settings = source;
-            font = settings.Font != null ? settings.Font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font = GameFonts.Or(settings.Font);
 
             canvas = gameObject.AddComponent<Canvas>();
             canvas.renderMode = RenderMode.ScreenSpaceOverlay;

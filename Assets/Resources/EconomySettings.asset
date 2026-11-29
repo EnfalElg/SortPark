@@ -18,6 +18,7 @@ MonoBehaviour:
   lifeRefillMinutes: 30
   onboardingIsFree: 1
   boosterPrice: 300
+  continuePrice: 900
   hardLevels: 0f00000019000000230000002d00000037000000410000004b000000550000005f000000
   superHardLevels: 140000001e00000028000000320000003c00000046000000500000005a00000064000000
   normalReward: 50
@@ -28,7 +29,7 @@ MonoBehaviour:
   badgeColor: {r: 0.86, g: 0.16, b: 0.27, a: 1}
   messagePanel: {fileID: -4344576601794633024, guid: b57874a8d769a491e9a41b1dbb8b9830, type: 3}
   messageButton: {fileID: 7430053247389172363, guid: a368821c0d0a142d6bfb81e2045d6f75, type: 3}
-  font: {fileID: 0}
+  font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
   livesFullText: Full
   outOfLivesTitle: Out of lives!
   outOfLivesMessage: Next life in {0}

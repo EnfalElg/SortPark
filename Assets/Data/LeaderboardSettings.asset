@@ -34,7 +34,19 @@ MonoBehaviour:
   - {fileID: 8924168357628301391, guid: 9174968f3bf90425eadb22077e869caf, type: 3}
   - {fileID: 4790928631348859932, guid: 85650908de4f74f14b7bdd8848abed9d, type: 3}
   rowSprite: {fileID: -2590013046834272946, guid: 00a4f56399175457d8c5975426ee2702, type: 3}
+  rowVisibleRect:
+    serializedVersion: 2
+    x: 0.0056
+    y: 0.26
+    width: 0.9828
+    height: 0.51
   playerRowSprite: {fileID: 7430053247389172363, guid: a368821c0d0a142d6bfb81e2045d6f75, type: 3}
+  playerRowVisibleRect:
+    serializedVersion: 2
+    x: 0.0149
+    y: 0.0964
+    width: 0.9713
+    height: 0.7943
   rankBadge: {fileID: -4865342567007788108, guid: e713018f1f20a4a10aa5d0d1824baebb, type: 3}
   activeTab: {fileID: -5993112012373322873, guid: 6244b416ea8214bdf83d77ac5873384b, type: 3}
   inactiveTab: {r: 0.45, g: 0.3, b: 0.82, a: 1}
@@ -43,4 +55,4 @@ MonoBehaviour:
   - {r: 0.6, g: 0.82, b: 1, a: 1}
   - {r: 1, g: 0.55, b: 0.3, a: 1}
   - {r: 1, g: 0.95, b: 0.86, a: 1}
-  font: {fileID: 0}
+  font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}

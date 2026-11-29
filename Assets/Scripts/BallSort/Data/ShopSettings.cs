@@ -100,7 +100,7 @@ namespace BallSort
         public Sprite PriceButton => priceButton;
         public Sprite DiscountBadge => discountBadge;
         public Sprite CoinStack => coinStack;
-        public Font Font => font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        public Font Font => GameFonts.Or(font);
 
         public Sprite BoosterIcon(BoosterKind kind) => kind == BoosterKind.Undo ? undoIcon : kind == BoosterKind.Shuffle ? shuffleIcon : extraBottleIcon;
 

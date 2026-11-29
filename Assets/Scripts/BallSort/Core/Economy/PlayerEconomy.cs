@@ -25,6 +25,13 @@ namespace BallSort
     }
 
     /// <summary>Tunable economy numbers (from EconomySettings in the game).</summary>
+    public enum RefillLivesResult
+    {
+        Refilled,
+        NotEnoughCoins,
+        AlreadyFull
+    }
+
     public sealed class EconomyRules
     {
         public int StartCoins = 1000;
@@ -33,6 +40,8 @@ namespace BallSort
         public int LifeRefillSeconds = 30 * 60;
         public int StartBoosters = 3;
         public int BoosterPrice = 300;
+        public int ContinuePrice = 900;
+        public int RefillLivesPrice = 900;
         public DifficultyTable Difficulty = DifficultyTable.Default;
     }
 
@@ -183,6 +192,28 @@ namespace BallSort
             return true;
         }
 
+        /// <summary>Coins for refilling every life at once (Refill Lives panel).</summary>
+        public int RefillLivesPrice => rules.RefillLivesPrice;
+
+        /// <summary>
+        /// Refill Lives purchase, all or nothing: only when lives are not full and the price can be paid, the coins are
+        /// spent and lives are set to the maximum (the regeneration countdown stops, as at full lives) in one save.
+        /// Otherwise nothing changes.
+        /// </summary>
+        public RefillLivesResult TryRefillLives()
+        {
+            Regenerate();
+            if (RawLives >= rules.MaxLives) return RefillLivesResult.AlreadyFull;
+            int coins = Coins;
+            int price = Math.Max(0, rules.RefillLivesPrice);
+            if (coins < price) return RefillLivesResult.NotEnoughCoins;
+            store.SetInt(CoinsKey, coins - price);
+            store.SetInt(LivesKey, rules.MaxLives);
+            store.DeleteKey(RefillStartKey);
+            Commit();
+            return RefillLivesResult.Refilled;
+        }
+
         /// <summary>Developer / future refill offers: sets lives (clamped to 0..max) and the countdown accordingly.</summary>
         public void SetLives(int lives)
         {
@@ -242,6 +273,9 @@ namespace BallSort
         // ------------------------------------------------------------ boosters
 
         public int BoosterPrice => rules.BoosterPrice;
+
+        /// <summary>Coins for continuing a lost level with one extra bottle (Out of Moves).</summary>
+        public int ContinuePrice => rules.ContinuePrice;
 
         public int BoosterCount(BoosterKind kind) => Math.Max(0, store.GetInt(BoosterKey(kind), 0));
 

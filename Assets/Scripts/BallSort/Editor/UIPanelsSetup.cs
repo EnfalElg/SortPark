@@ -11,8 +11,7 @@ namespace BallSort.EditorTools
     ///   • Can / Para bar  - lives and coins pills (Assets/can para barı) at the top-left of GameHUD.prefab;
     ///   • Settings panel  - SettingsPanel.prefab (Assets/settingsSprites), nested in GameHUD.prefab and opened by a gear
     ///                       button next to Restart; Music / Sound drive the existing AudioManager;
-    ///   • No Available Moves - NoMovesPanel.prefab's content rebuilt from Assets/no avaliable moves ("Play On" = the
-    ///                       Extra Bottle continuation, "Give Up" = Restart).
+    ///   • Out of Moves    - NoMovesPanel.prefab gets the Out of Moves popup's art (see <see cref="ProfileUiSetup"/>).
     ///
     /// The prefabs are edited in place: GameHUD's existing buttons, the prefab roots and their components are kept, so
     /// the scene's prefab overrides and GameSessionController's references stay valid. Safe to run again (it replaces
@@ -24,7 +23,6 @@ namespace BallSort.EditorTools
         public const string SettingsPanelPath = GameSessionSetup.UIFolder + "/SettingsPanel.prefab";
 
         private const string BarFolder = "Assets/can para barı";
-        private const string NoMovesFolder = "Assets/no avaliable moves";
         private const string SettingsFolder = "Assets/settingsSprites";
         private const string AIDesignsFolder = "Assets/Sprites/AIDesigns";
 
@@ -42,11 +40,6 @@ namespace BallSort.EditorTools
         private static readonly Color TitleCream = new Color32(255, 246, 228, 255);
         private static readonly Color TitleOutline = new Color32(74, 16, 102, 255);
         private static readonly Color CountBrown = new Color32(99, 52, 22, 255);
-        private static readonly Color OrangeTint = new Color(1f, 0.52f, 0.12f);
-        private static readonly Color GoldOutline = new Color32(255, 196, 28, 255);
-        private static readonly Color BrownOutline = new Color32(112, 52, 6, 255);
-        private static readonly Color GreenOutline = new Color32(28, 92, 10, 255);
-        private static readonly Color OrangeOutline = new Color32(138, 56, 4, 255);
 
         private static Font font;
         private static Sprite roundedSprite;
@@ -55,7 +48,7 @@ namespace BallSort.EditorTools
         [MenuItem("Tools/Ball Sort/Set Up UI Panels")]
         public static void SetUp()
         {
-            font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font = ProfileUiSetup.UiFont();
             roundedSprite = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
             missingSprites = 0;
 
@@ -69,7 +62,8 @@ namespace BallSort.EditorTools
             GameObject settingsPrefab = BuildSettingsPanelPrefab(art);
             if (settingsPrefab == null) return;
             if (!AddToHud(art, settingsPrefab)) return;
-            if (!RebuildNoMovesPanel(art)) return;
+            // The No Moves panel is the Out of Moves popup now (built in code from its art).
+            if (!ProfileUiSetup.SetUpOutOfMovesPrefab(font)) return;
 
             AssetDatabase.SaveAssets();
             Debug.Log($"[UI Panels] Built {SettingsPanelPath}, added the lives / coins bar and the Settings button to " +
@@ -84,9 +78,6 @@ namespace BallSort.EditorTools
             public readonly Sprite Heart = Find(BarFolder, "Softly lit dimensional red heart");
             public readonly Sprite BarPill = Find(BarFolder, "Sıcak bej boş liderlik satırı");
 
-            public readonly Sprite YellowButton = Find(NoMovesFolder, "Parlak altın sarısı yuvarlak oyun düğmesi");
-            public readonly Sprite GreenButton = Find(NoMovesFolder, "A881566B-DE59-4BEE-B670-9AE437B7513D");
-            public readonly Sprite BrokenHeart = Find(NoMovesFolder, "D0B566F2-990F-465E-BC5C-EF7A16805EAB");
 
             public readonly Sprite MusicOn = Find(SettingsFolder, "Mor müzik düğmesi-5");
             public readonly Sprite MusicOff = Find(SettingsFolder, "Fildişi notalı gri düğme-4");
@@ -370,163 +361,6 @@ namespace BallSort.EditorTools
             labelRect.offsetMin = new Vector2(iconSize - 4f, 0f);
             labelRect.offsetMax = new Vector2(-14f, -2f);
             return label;
-        }
-
-        // ---------------------------------------------------------------- No Available Moves
-
-        // Layout from no avaliable moves/Ekran görüntüsü: an outlined title under the HUD row, no banner; two chunky
-        // gold-rimmed buttons side by side at ~17% of the screen height (above the HUD's booster bar).
-        private static bool RebuildNoMovesPanel(Art art)
-        {
-            string path = GameSessionSetup.NoMovesPrefabPath;
-            GameObject root = PrefabUtility.LoadPrefabContents(path);
-            if (root == null)
-            {
-                Debug.LogError($"[UI Panels] Could not open {path}.");
-                return false;
-            }
-
-            try
-            {
-                var view = root.GetComponent<NoMovesView>();
-                if (view == null)
-                {
-                    Debug.LogError($"[UI Panels] {path} has no NoMovesView; not rebuilt.");
-                    return false;
-                }
-
-                // The root (its CanvasGroup and NoMovesView, incl. the settings reference) stays; its content is rebuilt.
-                for (int i = root.transform.childCount - 1; i >= 0; i--) Object.DestroyImmediate(root.transform.GetChild(i).gameObject);
-
-                // Raycast target: blocks gameplay taps while the overlay is up (alpha animated by the view).
-                GameObject dimObject = CreateRect("Dim", root.transform);
-                Stretch(dimObject);
-                var dim = dimObject.AddComponent<Image>();
-                dim.color = new Color(0f, 0f, 0f, 0f);
-
-                GameObject message = CreateRect("Message", root.transform);
-                var messageRect = (RectTransform)message.transform;
-                messageRect.anchorMin = new Vector2(0f, 1f);
-                messageRect.anchorMax = new Vector2(1f, 1f);
-                messageRect.pivot = new Vector2(0.5f, 0.5f);
-                messageRect.offsetMin = new Vector2(30f, 0f);
-                messageRect.offsetMax = new Vector2(-30f, 0f);
-                messageRect.sizeDelta = new Vector2(messageRect.sizeDelta.x, 140f);
-                messageRect.anchoredPosition = new Vector2(0f, -272f);
-                Text title = CreateText("Text", message.transform, "No Available Moves", 82, Color.white);
-                Stretch(title.gameObject);
-                title.resizeTextForBestFit = true;
-                title.resizeTextMinSize = 48;
-                title.resizeTextMaxSize = 82;
-                title.horizontalOverflow = HorizontalWrapMode.Wrap;
-                title.verticalOverflow = VerticalWrapMode.Truncate;
-                // Gold outline with a dark brown edge, like the reference's title.
-                AddOutline(title.gameObject, GoldOutline, new Vector2(5f, -5f));
-                AddOutline(title.gameObject, BrownOutline, new Vector2(2.5f, -2.5f));
-                AddShadow(title.gameObject, new Color(0.2f, 0.08f, 0f, 0.7f), new Vector2(0f, -6f));
-
-                GameObject options = CreateRect("Options", root.transform);
-                var optionsRect = (RectTransform)options.transform;
-                optionsRect.anchorMin = new Vector2(0f, 0f);
-                optionsRect.anchorMax = new Vector2(1f, 0f);
-                optionsRect.pivot = new Vector2(0.5f, 0f);
-                optionsRect.offsetMin = Vector2.zero;
-                optionsRect.offsetMax = Vector2.zero;
-                optionsRect.sizeDelta = new Vector2(0f, 230f);
-                optionsRect.anchoredPosition = new Vector2(0f, 226f);
-
-                // Play On continues with the existing Extra Bottle booster (free: no coins exist, the price is the
-                // reference's label only). Give Up is the existing Restart.
-                Button playOn = CreateChunkyButton("PlayOnButton", options.transform, art.YellowButton, art.GreenButton, Color.white,
-                                                   0.035f, 0.49f);
-                Transform playOnContent = CreateRow(playOn.transform);
-                AddRowText(playOnContent, "Label", "Play On", GreenOutline);
-                AddRowIcon(playOnContent, "CoinIcon", art.Coin, 52f);
-                AddRowText(playOnContent, "Price", "900", GreenOutline);
-
-                Button giveUp = CreateChunkyButton("GiveUpButton", options.transform, art.YellowButton, art.YellowButton, OrangeTint,
-                                                   0.51f, 0.965f);
-                Transform giveUpContent = CreateRow(giveUp.transform);
-                AddRowText(giveUpContent, "Label", "Give Up", OrangeOutline);
-                AddRowIcon(giveUpContent, "BrokenHeartIcon", art.BrokenHeart, 66f);
-
-                SetReference(view, "dim", dim);
-                SetReference(view, "message", messageRect);
-                SetReference(view, "options", optionsRect);
-                SetReference(view, "restartButton", giveUp);
-                SetReference(view, "extraBottleButton", playOn);
-                SetReference(view, "watchAdButton", null);
-
-                PrefabUtility.SaveAsPrefabAsset(root, path, out bool success);
-                if (!success) Debug.LogError($"[UI Panels] Could not save {path}.");
-                return success;
-            }
-            finally
-            {
-                PrefabUtility.UnloadPrefabContents(root);
-            }
-        }
-
-        // A gold rim (the yellow button) with the face drawn 9 units inside it. Spans [xMin, xMax] of the parent's width.
-        private static Button CreateChunkyButton(string name, Transform parent, Sprite rimSprite, Sprite faceSprite, Color faceTint,
-                                                 float xMin, float xMax)
-        {
-            GameObject go = CreateRect(name, parent);
-            var rect = (RectTransform)go.transform;
-            rect.anchorMin = new Vector2(xMin, 0f);
-            rect.anchorMax = new Vector2(xMax, 1f);
-            rect.offsetMin = rect.offsetMax = Vector2.zero;
-
-            const float height = 230f, inset = 9f;
-            Image rim = AddImage(CreateRect("Rim", go.transform), rimSprite, Color.white, Image.Type.Sliced, 620f / height);
-            Stretch(rim.gameObject);
-
-            Image face = AddImage(CreateRect("Face", go.transform), faceSprite, faceTint, Image.Type.Sliced, 620f / (height - 2f * inset));
-            Inset(face.rectTransform, inset);
-            face.raycastTarget = false;
-
-            // The face's own color carries the tint; the button's color states multiply it.
-            var button = go.AddComponent<Button>();
-            button.targetGraphic = face;
-            ColorBlock colors = button.colors;
-            colors.pressedColor = new Color(0.85f, 0.85f, 0.85f);
-            colors.disabledColor = new Color(0.55f, 0.55f, 0.55f, 1f);
-            button.colors = colors;
-            return button;
-        }
-
-        private static Transform CreateRow(Transform button)
-        {
-            GameObject row = CreateRect("Content", button);
-            Stretch(row);
-            ((RectTransform)row.transform).offsetMin = new Vector2(16f, 8f);
-            ((RectTransform)row.transform).offsetMax = new Vector2(-16f, -4f);
-            var layout = row.AddComponent<HorizontalLayoutGroup>();
-            layout.childAlignment = TextAnchor.MiddleCenter;
-            layout.spacing = 12f;
-            layout.childControlWidth = true;
-            layout.childControlHeight = true;
-            layout.childForceExpandWidth = false;
-            layout.childForceExpandHeight = false;
-            return row.transform;
-        }
-
-        private static void AddRowText(Transform row, string name, string content, Color outline)
-        {
-            Text text = CreateText(name, row, content, 52, Color.white);
-            text.horizontalOverflow = HorizontalWrapMode.Overflow;
-            AddOutline(text.gameObject, outline, new Vector2(3f, -3f));
-            AddShadow(text.gameObject, new Color(0f, 0f, 0f, 0.35f), new Vector2(0f, -4f));
-        }
-
-        private static void AddRowIcon(Transform row, string name, Sprite sprite, float size)
-        {
-            Image image = AddImage(CreateRect(name, row), sprite, Color.white, Image.Type.Simple, 1f);
-            image.preserveAspect = true;
-            image.raycastTarget = false;
-            var element = image.gameObject.AddComponent<LayoutElement>();
-            element.preferredWidth = size;
-            element.preferredHeight = size;
         }
 
         // ---------------------------------------------------------------- UI helpers

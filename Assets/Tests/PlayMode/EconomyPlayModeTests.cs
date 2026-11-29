@@ -286,19 +286,19 @@ namespace BallSort.Tests
             var presenter = bar.GetComponent<EconomyBarPresenter>();
             Assert.IsNotNull(presenter, "The Main Menu has the coin and lives bar.");
             Assert.AreEqual("1,000", bar.CoinsLabel.text);
-            Assert.AreEqual("5/5", bar.LivesLabel.text);
-            Assert.AreEqual("Full", presenter.TimerText);
+            Assert.AreEqual("5", bar.LivesLabel.text, "The count on the heart.");
+            Assert.AreEqual("Full", presenter.TimerText, "The pill shows the time to the next life.");
 
             Economy.LoseLife();
             Economy.AddCoins(250);
             yield return null;
             Assert.AreEqual("1,250", bar.CoinsLabel.text, "Updates automatically.");
-            Assert.AreEqual("4/5", bar.LivesLabel.text);
+            Assert.AreEqual("4", bar.LivesLabel.text);
             StringAssert.IsMatch(@"^(30:00|29:5\d)$", presenter.TimerText);
         }
 
         [UnityTest]
-        public IEnumerator NoLives_BlocksANormalLevel_WithTheCountdownMessage()
+        public IEnumerator NoLives_BlocksANormalLevel_AndOffersTheRefill()
         {
             new LevelProgress(store).SetCurrentLevel(10);
             Economy.SetLives(0);
@@ -307,8 +307,8 @@ namespace BallSort.Tests
             yield return null;
             Object.FindFirstObjectByType<MainMenuController>().Play();
             yield return null;
-            Assert.IsNotNull(OutOfLivesPopup.Current, "The out-of-lives message shows.");
-            StringAssert.Contains("Next life in", OutOfLivesPopup.Current.MessageText);
+            var refill = Object.FindFirstObjectByType<RefillLivesPanel>();
+            Assert.IsTrue(refill != null && refill.IsOpen, "The Refill Lives panel opens.");
             Assert.IsFalse(SceneTransition.IsBusy, "The level does not start.");
             Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name);
         }

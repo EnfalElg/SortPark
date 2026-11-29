@@ -23,6 +23,8 @@ namespace BallSort
 
         [SerializeField] private List<Page> pages = new List<Page>();
         [SerializeField] private MenuNavigation.Section startPage = MenuNavigation.Section.Home;
+        [Tooltip("Shared parts of the menu drawn above every page, bottom to top (top bar, navigation, popups).")]
+        [SerializeField] private List<RectTransform> keepAbovePages = new List<RectTransform>();
 
         [Header("Transition")]
         [Min(0.01f)] [SerializeField] private float duration = 0.22f;
@@ -136,11 +138,14 @@ namespace BallSort
             Shown?.Invoke(to.section);
         }
 
-        // Pages live under the same canvas as the bottom navigation, which must stay drawn above them.
+        // Pages live under the same canvas as the bottom navigation, the shared top bar and the popups, which must stay
+        // drawn above them (in their listed order).
         private void KeepNavigationOnTop()
         {
             MenuNavigation navigation = GetComponentInChildren<MenuNavigation>(true);
             if (navigation != null && navigation.transform.parent == transform) navigation.transform.SetAsLastSibling();
+            foreach (RectTransform shared in keepAbovePages)
+                if (shared != null && shared.parent == transform) shared.SetAsLastSibling();
         }
 
         private Page Find(MenuNavigation.Section section)
@@ -161,6 +166,9 @@ namespace BallSort
 #if UNITY_EDITOR
         /// <summary>Editor (setup tool) only.</summary>
         public void SetPages(List<Page> value) => pages = value;
+
+        /// <summary>Editor (setup tool) only.</summary>
+        public void SetKeepAbovePages(List<RectTransform> value) => keepAbovePages = value ?? new List<RectTransform>();
 #endif
     }
 }

@@ -378,7 +378,7 @@ MonoBehaviour:
   glowColor: {r: 0.62, g: 0.3, b: 1, a: 0.75}
   backdropColor: {r: 0.06, g: 0.02, b: 0.14, a: 1}
   backdropSize: 1.5
-  font: {fileID: 0}
+  font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}
   guidanceDim: 0.72
   introDim: 0.84
   invalidBottleResidual: 0.45

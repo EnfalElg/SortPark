@@ -11,6 +11,8 @@ namespace BallSort
         public bool HasKey(string key) => PlayerPrefs.HasKey(key);
         public int GetInt(string key, int fallback) => PlayerPrefs.GetInt(key, fallback);
         public void SetInt(string key, int value) => PlayerPrefs.SetInt(key, value);
+        public string GetString(string key, string fallback) => PlayerPrefs.GetString(key, fallback);
+        public void SetString(string key, string value) => PlayerPrefs.SetString(key, value ?? string.Empty);
         public void DeleteKey(string key) => PlayerPrefs.DeleteKey(key);
         public void Save() => PlayerPrefs.Save();
     }

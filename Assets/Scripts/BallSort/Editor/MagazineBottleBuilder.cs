@@ -131,7 +131,7 @@ namespace BallSort.EditorTools
 
             // ---- prefab ----
             Material spriteMaterial = FindBottleSpriteMaterial();
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = ProfileUiSetup.UiFont();
 
             var root = new GameObject("MagazineBottle");
             try
@@ -167,7 +167,7 @@ namespace BallSort.EditorTools
                 counter.font = font;
                 counter.fontSize = 128;
                 counter.characterSize = 0.1f;
-                counter.fontStyle = FontStyle.Bold;
+                counter.fontStyle = FontStyle.Normal; // Lilita One has one (heavy) weight
                 counter.anchor = TextAnchor.MiddleCenter;
                 counter.alignment = TextAlignment.Center;
                 counter.color = settings.CounterColor;

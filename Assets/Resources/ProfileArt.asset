@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 27d65103ec8fe4fecab692dedaf777f7, type: 3}
+  m_Name: ProfileArt
+  m_EditorClassIdentifier: BallSort::BallSort.ProfileArtCatalog
+  avatars:
+  - id: avatar_purple_monster
+    sprite: {fileID: 1302723820812287101, guid: a256ba07cedf249bcbb50c800a17075e, type: 3}
+  - id: avatar_yellow_monster
+    sprite: {fileID: 8416243949045666254, guid: c5fa049df1bec463fad2aab2de8599a8, type: 3}
+  - id: avatar_red_monster
+    sprite: {fileID: 7781202394294830402, guid: e98605754d3e84827a26ab38be1c1205, type: 3}
+  frames:
+  - id: frame_purple
+    sprite: {fileID: -6614896736114350380, guid: 81a6e51c4f5e04c13b7f921cf8c72d34, type: 3}
+  - id: frame_orange
+    sprite: {fileID: 4093939214056103716, guid: 16feebd5b2b894c179e25378940c91ff, type: 3}
+  - id: frame_yellow
+    sprite: {fileID: 5210680702959139202, guid: 3aa560a301df2446783836e90fe242bc, type: 3}
+  - id: frame_green
+    sprite: {fileID: 8924168357628301391, guid: 9174968f3bf90425eadb22077e869caf, type: 3}
+  - id: frame_blue
+    sprite: {fileID: 5158777977847959888, guid: de4922360f32d40eda28638586afd318, type: 3}
+  - id: frame_red
+    sprite: {fileID: 4790928631348859932, guid: 85650908de4f74f14b7bdd8848abed9d, type: 3}
+  defaultAvatarId: avatar_purple_monster
+  defaultFrameId: frame_purple
+  avatarMask: {fileID: -5044500108579415797, guid: 6a39dac2bebce4d82b3512697aeafb71, type: 3}
+  avatarInset: 0.13

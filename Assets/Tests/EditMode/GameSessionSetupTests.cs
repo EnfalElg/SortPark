@@ -36,32 +36,30 @@ namespace BallSort.Tests
         }
 
         [Test]
-        public void WinResultPanel_IsWiredAndShowsTapToContinue()
+        public void WinResultPanel_IsTheYouWonPopup_WithItsArt()
         {
             var view = Load<GameObject>("Assets/Prefabs/UI/WinResultPanel.prefab").GetComponent<WinResultView>();
-            Assert.IsNotNull(view);
-            AssertAssigned(view, "settings", "backdrop", "panel", "tapPrompt", "tapArea");
-
-            Assert.IsTrue(view.GetComponentsInChildren<Text>(true).Any(t => t.text == "Tap to continue"));
-            var group = view.GetComponent<CanvasGroup>();
-            Assert.AreEqual(0f, group.alpha, "Hidden until the session reports a win.");
-            Assert.IsFalse(group.blocksRaycasts);
+            Assert.IsNotNull(view, "Run Tools ▸ Ball Sort ▸ Set Up Win Panel, Refill Lives and Level Badge.");
+            var serialized = new SerializedObject(view);
+            foreach (string art in new[] { "panelArt", "headerArt", "trophyArt", "coinArt", "buttonArt" })
+                Assert.IsNotNull(serialized.FindProperty(art).FindPropertyRelative("sprite").objectReferenceValue, $"WinResultView.{art} has no sprite.");
+            AssertAssigned(view, "glowSprite", "sparkleSprite");
+            Assert.AreEqual("You Won!", serialized.FindProperty("title").stringValue);
+            Assert.AreEqual(0, view.transform.childCount, "The content is built in code (no leftover old layout).");
         }
 
         [Test]
-        public void NoMovesPanel_OffersOnlyWorkingOptionsAsInteractable()
+        public void NoMovesPanel_IsTheOutOfMovesPopup_WithItsArt()
         {
             var view = Load<GameObject>("Assets/Prefabs/UI/NoMovesPanel.prefab").GetComponent<NoMovesView>();
-            Assert.IsNotNull(view);
-            AssertAssigned(view, "settings", "dim", "message", "options", "restartButton", "extraBottleButton", "watchAdButton");
-            Assert.IsFalse(FindButton(view, "ExtraBottleButton").GetComponentsInChildren<Text>(true).Any(t => t.text.Contains("Coin")),
-                           "No coin cost is shown while there is no economy.");
-
-            Assert.IsTrue(view.GetComponentsInChildren<Text>(true).Any(t => t.text == "No Available Moves"));
-            Assert.IsTrue(FindButton(view, "ExtraBottleButton").interactable, "Extra Bottle continues the level (free while testing).");
-            Assert.IsFalse(FindButton(view, "WatchAdButton").interactable, "Rewarded ads are not implemented yet.");
-            Assert.IsTrue(FindButton(view, "RestartButton").interactable);
-            Assert.IsFalse(view.GetComponent<CanvasGroup>().blocksRaycasts, "Hidden until the session reports no moves.");
+            Assert.IsNotNull(view, "Run Tools ▸ Ball Sort ▸ Set Up Profile, Out of Moves and Font.");
+            var serialized = new SerializedObject(view);
+            foreach (string art in new[] { "panelArt", "headerArt", "closeArt", "boosterIconArt", "continueButtonArt", "tryAgainButtonArt",
+                                           "coinArt", "brokenHeartArt" })
+                Assert.IsNotNull(serialized.FindProperty(art).FindPropertyRelative("sprite").objectReferenceValue, $"NoMovesView.{art} has no sprite.");
+            Assert.AreEqual("Out of Moves", serialized.FindProperty("title").stringValue);
+            Assert.AreEqual(0, view.transform.childCount, "The content is built in code from the art (no leftover old layout).");
+            if (view.TryGetComponent(out CanvasGroup group)) Assert.AreEqual(1f, group.alpha, "The root never hides the popup.");
         }
 
         [Test]
@@ -111,7 +109,7 @@ namespace BallSort.Tests
                 var hud = (GameHudView)serialized.FindProperty("hud").objectReferenceValue;
                 var noMoves = (NoMovesView)serialized.FindProperty("noMoves").objectReferenceValue;
                 var win = (WinResultView)serialized.FindProperty("winResult").objectReferenceValue;
-                Assert.Greater(hud.transform.GetSiblingIndex(), noMoves.transform.GetSiblingIndex(), "Undo must stay reachable above the No Available Moves dim.");
+                Assert.Greater(noMoves.transform.GetSiblingIndex(), hud.transform.GetSiblingIndex(), "Out of Moves is modal: drawn above the HUD.");
                 Assert.Greater(win.transform.GetSiblingIndex(), hud.transform.GetSiblingIndex(), "The win result covers the HUD.");
             }
             finally

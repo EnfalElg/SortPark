@@ -71,7 +71,8 @@ namespace BallSort.Tests
             Assert.AreEqual(section, Pages.Current);
             Assert.AreEqual(section, Navigation.Current, "The selected tab follows the page.");
             Assert.IsTrue(Navigation.gameObject.activeInHierarchy, "The bottom navigation stays visible.");
-            Assert.AreEqual(Navigation.transform.parent.childCount - 1, Navigation.transform.GetSiblingIndex(), "...and on top of the pages.");
+            foreach (MenuPages.Page page in Pages.Pages)
+                Assert.Greater(Navigation.transform.GetSiblingIndex(), page.root.GetSiblingIndex(), "...and on top of the pages.");
         }
 
         [UnityTest]
@@ -149,15 +150,17 @@ namespace BallSort.Tests
             yield return LoadMenu();
             Navigation.Open(MenuNavigation.Section.Shop);
             yield return WaitForSwitch();
-            CurrencyBarView bar = Pages.RootOf(MenuNavigation.Section.Shop).GetComponentInChildren<CurrencyBarView>();
-            Assert.IsNotNull(bar, "The Shop page keeps its coin display.");
+            MenuTopBar topBar = Object.FindFirstObjectByType<MenuTopBar>();
+            Assert.IsNotNull(topBar, "The shared top bar shows coins and lives on every page.");
+            Assert.Greater(topBar.transform.GetSiblingIndex(), Pages.RootOf(MenuNavigation.Section.Shop).GetSiblingIndex(), "Above the Shop page.");
+            CurrencyBarView bar = topBar.Currency;
             yield return null;
             Assert.AreEqual("1,000", bar.CoinsLabel.text);
             Economy.Current.AddCoins(500);
             Economy.Current.LoseLife();
             yield return null;
             Assert.AreEqual("1,500", bar.CoinsLabel.text);
-            Assert.AreEqual("4/5", bar.LivesLabel.text);
+            Assert.AreEqual("4", bar.LivesLabel.text, "The count on the heart.");
         }
 
         [UnityTest]

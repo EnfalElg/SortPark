@@ -65,7 +65,7 @@ namespace BallSort
         public Sprite RankBadge => rankBadge;
         public Sprite ActiveTab => activeTab;
         public Color InactiveTab => inactiveTab;
-        public Font Font => font != null ? font : Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+        public Font Font => GameFonts.Or(font);
 
         /// <summary>Badge tint: gold, silver-blue, bronze, then cream.</summary>
         public Color RankColor(int rank) => rankColors.Length == 0 ? Color.white : rankColors[Mathf.Clamp(rank - 1, 0, rankColors.Length - 1)];

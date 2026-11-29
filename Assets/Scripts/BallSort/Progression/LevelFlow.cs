@@ -173,6 +173,7 @@ namespace BallSort
                 sessionController.EnableEconomy();
                 sessionController.SetRestartGate(GateRestart);
                 sessionController.ContinuedAfterLoss += HandleContinued;
+                sessionController.GiveUpRequested += ExitToMainMenu; // Out of Moves X: the same exit (one life, iris)
             }
             bootstrapper.Controller.TransferStarted += HandleMoveAfterLoss;
 
@@ -311,7 +312,10 @@ namespace BallSort
             if (state != GameSessionState.Won || LevelNumber <= 0) return;
             if (IsDeveloperLevel)
             {
-                // Test run: the save is untouched; the selection moves on like progression would.
+                // Test run: the save is untouched; the selection moves on like progression would. The reward is paid into
+                // the developer session (memory only, never the real save) so the win panel shows what a player earns.
+                int testReward = Economy.Current.GrantLevelReward(LevelNumber);
+                if (sessionController != null) sessionController.SetWinReward(testReward);
                 DeveloperLevelOverride.Level = LevelNumber + 1;
                 Debug.Log($"Level flow: developer level {LevelNumber} won (not saved); selection is now level {LevelNumber + 1}.");
                 if (continuation != WinContinuation.ShowResultScreen && sessionController == null) ContinueAfterWin();
@@ -320,6 +324,7 @@ namespace BallSort
             bool advanced = progress.RecordCompletion(LevelNumber);
             // First clear only: the reward key guards against repeated callbacks, replays and restarts too.
             int reward = advanced ? Economy.Current.GrantLevelReward(LevelNumber) : 0;
+            if (sessionController != null) sessionController.SetWinReward(reward); // the panel shows exactly what was paid
             if (reward > 0) Debug.Log($"Level flow: +{reward} coins for level {LevelNumber} ({Economy.Difficulty.Resolve(LevelNumber)}).");
             Debug.Log(advanced
                 ? $"Level flow: level {LevelNumber} completed and saved; current level is now {progress.CurrentLevel}."
@@ -390,7 +395,11 @@ namespace BallSort
         {
             if (exitButton != null) exitButton.onClick.RemoveListener(RequestExit);
             if (exitConfirm != null) exitConfirm.QuitConfirmed -= ExitToMainMenu;
-            if (sessionController != null) sessionController.ContinuedAfterLoss -= HandleContinued;
+            if (sessionController != null)
+            {
+                sessionController.ContinuedAfterLoss -= HandleContinued;
+                sessionController.GiveUpRequested -= ExitToMainMenu;
+            }
             if (bootstrapper != null) bootstrapper.Built -= HandleBuilt;
             if (bootstrapper != null && bootstrapper.Controller != null) bootstrapper.Controller.TransferStarted -= HandleMoveAfterLoss;
             if (session != null) session.ResultReady -= HandleResult;

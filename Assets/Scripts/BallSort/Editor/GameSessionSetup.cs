@@ -65,7 +65,7 @@ namespace BallSort.EditorTools
             GameSessionUISettings settings = GetOrCreateSettings();
             GetOrCreateAsset<ExtraBottleSettings>(ExtraBottleSettingsPath);
             GetOrCreateAsset<ShuffleBoosterSettings>(ShuffleBoosterSetup.SettingsPath);
-            Font font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            Font font = ProfileUiSetup.UiFont();
             Sprite rounded = AssetDatabase.GetBuiltinExtraResource<Sprite>("UI/Skin/UISprite.psd");
 
             GameObject hud = SavePrefab(BuildHud(font, rounded), HudPrefabPath);

@@ -22,7 +22,10 @@ namespace BallSort.Tests
             Assert.AreEqual(300, rules.BoosterPrice);
             Assert.AreEqual(LevelDifficulty.Hard, settings.Difficulty.Resolve(45));
             Assert.AreEqual(LevelDifficulty.SuperHard, settings.Difficulty.Resolve(100));
-            StringAssert.StartsWith("Assets/can para barı/", AssetDatabase.GetAssetPath(settings.CoinIcon), "The project's coin art.");
+            string coinPath = AssetDatabase.GetAssetPath(settings.CoinIcon);
+            Assert.IsTrue(coinPath.EndsWith("/Golden Star Coin Icon.png") &&
+                          (coinPath.StartsWith("Assets/can para barı/") || coinPath.StartsWith("Assets/Sprites/LastPanels/")),
+                          $"The project's coin art (now kept in Sprites/LastPanels), not {coinPath}.");
         }
 
         [Test]

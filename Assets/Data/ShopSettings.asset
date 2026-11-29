@@ -74,10 +74,16 @@ MonoBehaviour:
   boostersTitle: Boosters & Bundles
   comingSoonText: Coming Soon!
   rowSprite: {fileID: -2590013046834272946, guid: 00a4f56399175457d8c5975426ee2702, type: 3}
+  rowVisibleRect:
+    serializedVersion: 2
+    x: 0.0056
+    y: 0.26
+    width: 0.9828
+    height: 0.51
   priceButton: {fileID: 7430053247389172363, guid: a368821c0d0a142d6bfb81e2045d6f75, type: 3}
   discountBadge: {fileID: -4865342567007788108, guid: e713018f1f20a4a10aa5d0d1824baebb, type: 3}
   coinStack: {fileID: -685686770214422098, guid: 13be8b7f9e4894347b7053cbe567f989, type: 3}
   undoIcon: {fileID: 8030091129468589175, guid: 2c88646f2ace046b8a340c846865f1b8, type: 3}
   shuffleIcon: {fileID: -1942133808019435577, guid: 1d073fa40d1004e60b89dc66a1e295e1, type: 3}
   extraBottleIcon: {fileID: -4719250353881517709, guid: 4df9d75525d5b41e986975b411c77976, type: 3}
-  font: {fileID: 0}
+  font: {fileID: 12800000, guid: 3ad31fa275bdc4e208e45025573f7763, type: 3}

@@ -344,7 +344,7 @@ namespace BallSort.Tests
             yield return null;
 
             Assert.IsFalse(FindHudButton("UndoButton").interactable, "Undo stays unavailable on this screen.");
-            Button option = overlay.GetComponentsInChildren<Button>(true).First(b => b.name == "ExtraBottleButton");
+            Button option = overlay.ContinueButton; // Out of Moves Continue (free here: this scene runs without the level flow's economy)
             Assert.IsTrue(option.interactable);
 
             option.onClick.Invoke();

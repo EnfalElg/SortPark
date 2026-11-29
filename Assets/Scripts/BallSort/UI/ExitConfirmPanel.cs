@@ -178,7 +178,7 @@ namespace BallSort
         private void Build()
         {
             var root = (RectTransform)transform;
-            if (font == null) font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            font = GameFonts.Or(font);
 
             overlay = UiKit.Stretch(UiKit.Rect("Overlay", root)).gameObject;
             group = overlay.AddComponent<CanvasGroup>();

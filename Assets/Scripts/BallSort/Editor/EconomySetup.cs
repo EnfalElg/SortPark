@@ -369,7 +369,7 @@ namespace BallSort.EditorTools
             EditorSceneManager.MarkSceneDirty(menu);
             EditorSceneManager.SaveScene(menu);
 
-            BuildScreenScene(menu, menuCanvas, menuBar, ShopScenePath, MenuNavigation.Section.Shop, withCurrencyBar: true, screen =>
+            BuildScreenScene(menu, menuCanvas, menuBar, ShopScenePath, MenuNavigation.Section.Shop, withCurrencyBar: false, screen =>
             {
                 var shop = screen.AddComponent<ShopScreen>();
                 SetObject(shop, "settings", AssetDatabase.LoadAssetAtPath<ShopSettings>(ShopSettingsPath));
@@ -438,7 +438,8 @@ namespace BallSort.EditorTools
         // without changing its layout. The shared background and bottom navigation stay outside the pages. Idempotent.
         private static void BuildMenuPages()
         {
-            GameObject shopPage = SavePagePrefab(ShopScenePath, ShopPagePrefabPath, "ShopPage", "ShopScreen", "CurrencyBar");
+            // The coins / lives bar is the Main Menu's shared top bar (ProfileUiSetup), not part of a page.
+            GameObject shopPage = SavePagePrefab(ShopScenePath, ShopPagePrefabPath, "ShopPage", "ShopScreen");
             GameObject leaderboardPage = SavePagePrefab(LeaderboardScenePath, LeaderboardPagePrefabPath, "LeaderboardPage", "LeaderboardScreen");
 
             Scene menu = EditorSceneManager.OpenScene(GameSessionSetup.MainMenuScenePath, OpenSceneMode.Single);

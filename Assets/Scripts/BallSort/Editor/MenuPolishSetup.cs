@@ -26,8 +26,9 @@ namespace BallSort.EditorTools
         public const string HomeBackgroundPath = NavFolder + "IMG_5864-1.png";        // centre (tall)
         public const string LeaderboardBackgroundPath = NavFolder + "IMG_5864-2.png"; // right
         public const string NormalPlayPath = PlayFolder + "Normal.png";
-        public const string HardPlayPath = PlayFolder + "Hard.png";
-        public const string SuperHardPlayPath = PlayFolder + "SuperHard.png";
+        // By colour: Hard is navy, Super Hard is red. The files are named the other way round.
+        public const string HardPlayPath = PlayFolder + "SuperHard.png";
+        public const string SuperHardPlayPath = PlayFolder + "Hard.png";
 
         /// <summary>Base (unscaled) section height; the runtime layout scales the sections to fit the bar width.</summary>
         private const float SectionHeight = 240f;

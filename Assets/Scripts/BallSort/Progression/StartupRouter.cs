@@ -4,69 +4,58 @@ using UnityEngine.SceneManagement;
 namespace BallSort
 {
     /// <summary>
-    /// Lives in the first scene (MainMenu). On app launch, while the player is still in onboarding (current level within
-    /// Levels 1..N and its file exists), it hides the menu and goes straight into the gameplay scene, which loads the
-    /// current level: a new player starts Level 1, a returning one resumes the first level not yet completed. Otherwise
-    /// (onboarding finished) the menu shows as before. It routes once per launch, so a later visit to the menu behaves
-    /// normally. Only the scene the app launches into is routed: a MainMenu loaded later (from gameplay, tests) is
-    /// never redirected.
+    /// Lives in LoadingScene, the app's entry scene (Build Index 0), which is only ever loaded when the application
+    /// launches: nothing else loads it, so ordinary scene changes (menu ↔ gameplay, restart, win, loss) never pass through
+    /// here and keep using the iris transition.
+    ///
+    /// On launch it decides where the player goes, from the saved progression: while the player is still in onboarding
+    /// (current level within Levels 1..9 and its file exists) the gameplay scene, which starts the current level (a new
+    /// player gets Level 1, a returning one resumes the first level not yet completed); otherwise the main menu. The
+    /// launch artwork stays on screen (<see cref="SceneTransition.LoadFromCovered"/>) until the destination has loaded
+    /// and initialised, then the iris opens on it.
     /// </summary>
     [DefaultExecutionOrder(-100)]
     [DisallowMultipleComponent]
     public sealed class StartupRouter : MonoBehaviour
     {
         [SerializeField] private ProgressionSettings progression;
-        [Tooltip("Hidden while routing so the menu never flashes (optional).")]
-        [SerializeField] private GameObject menuRoot;
 
-        // True from app start until the first scene has finished loading: Awake of the launch scene runs inside that
-        // window, a later-loaded MainMenu doesn't.
-        private static bool launchScenePending = true;
-
-        /// <summary>The scene the router decided to load on this launch (tests); null when the menu stays.</summary>
+        /// <summary>The scene the router decided to load on this launch.</summary>
         public string RoutedTo { get; private set; }
 
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-        private static void ResetStatics() => launchScenePending = true;
-
-        [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
-        private static void LaunchSceneLoaded() => launchScenePending = false;
-
-        /// <summary>Tests: the next MainMenu load behaves like the app's launch scene.</summary>
-        internal static void ResetLaunchForTests() => launchScenePending = true;
-
-        /// <summary>Tests: the next MainMenu load behaves like a normal (non-launch) visit.</summary>
-        internal static void EndLaunchForTests() => launchScenePending = false;
-
-        private string MissingReason(int number) =>
-            progression.Catalog != null ? progression.Catalog.DescribeMissing(number) : "no level catalog is assigned to the progression settings.";
+        /// <summary>
+        /// Where the app goes on launch: the gameplay scene while the current level is a playable onboarding level (or a
+        /// developer-selected level is pending), otherwise the main menu. Never changes the save.
+        /// </summary>
+        public static string ChooseScene(ProgressionSettings progression, int currentLevel, bool developerLevel, Object context = null)
+        {
+            if (progression == null) return "MainMenu";
+            if (developerLevel || OnboardingRules.ShouldStartInGame(currentLevel, progression.LastOnboardingLevel, progression.LevelExists))
+                return progression.GameScene;
+            if (OnboardingRules.IsOnboardingLevel(currentLevel, progression.LastOnboardingLevel))
+            {
+                string reason = progression.Catalog != null ? progression.Catalog.DescribeMissing(currentLevel) : "no level catalog is assigned to the progression settings.";
+                Debug.LogError($"Onboarding level {currentLevel} can't be loaded: {reason} Showing the main menu.", context);
+            }
+            return progression.MainMenuScene;
+        }
 
         private void Awake()
         {
-            if (!launchScenePending) return;
-            launchScenePending = false;
-            if (progression == null) return;
+            if (progression == null) Debug.LogError($"{name}: no progression settings assigned; going to the main menu.", this);
 
-            var progress = new LevelProgress(GameSaveStore.Current);
-            int current = progress.CurrentLevel;
-            bool developerLevel = DeveloperLevelOverride.IsActive;
-            if (!developerLevel && !OnboardingRules.ShouldStartInGame(current, progression.LastOnboardingLevel, progression.LevelExists))
+            int current = new LevelProgress(GameSaveStore.Current).CurrentLevel;
+            string scene = ChooseScene(progression, current, DeveloperLevelOverride.IsActive, this);
+            string menu = progression != null ? progression.MainMenuScene : "MainMenu";
+            if (scene != menu && !Application.CanStreamedLevelBeLoaded(scene))
             {
-                if (OnboardingRules.IsOnboardingLevel(current, progression.LastOnboardingLevel))
-                    Debug.LogError($"Onboarding level {current} can't be loaded: {MissingReason(current)} Showing the main menu.", this);
-                SceneTransition.RevealLaunchScene(); // launch artwork over the menu while it initialises, then the iris opens
-                return;
-            }
-            if (!Application.CanStreamedLevelBeLoaded(progression.GameScene))
-            {
-                Debug.LogError($"{name}: scene '{progression.GameScene}' is not in Build Settings.", this);
-                return;
+                Debug.LogError($"{name}: scene '{scene}' is not in Build Settings; going to the main menu.", this);
+                scene = menu;
             }
 
-            if (menuRoot != null) menuRoot.SetActive(false);
-            RoutedTo = progression.GameScene;
-            // Covered by the loading screen from the first frame; the iris opens on the level once it has started.
-            if (!SceneTransition.LoadFromCovered(progression.GameScene)) SceneManager.LoadScene(progression.GameScene);
+            RoutedTo = scene;
+            // The launch artwork covers the screen from the first frame; the iris opens once the destination has started.
+            if (!SceneTransition.LoadFromCovered(scene)) SceneManager.LoadScene(scene);
         }
     }
 }

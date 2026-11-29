@@ -75,7 +75,7 @@ namespace BallSort.Tests
             string[] scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
             CollectionAssert.Contains(scenes, EconomySetup.ShopScenePath);
             CollectionAssert.Contains(scenes, EconomySetup.LeaderboardScenePath);
-            Assert.AreEqual("Assets/Scenes/MainMenu.unity", scenes[0], "MainMenu stays the launch scene.");
+            Assert.AreEqual(OnboardingSetup.LoadingScenePath, scenes[0], "LoadingScene is the launch scene.");
         }
     }
 }

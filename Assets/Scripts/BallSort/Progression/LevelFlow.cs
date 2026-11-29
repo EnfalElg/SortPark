@@ -316,7 +316,9 @@ namespace BallSort
                 // the developer session (memory only, never the real save) so the win panel shows what a player earns.
                 int testReward = Economy.Current.GrantLevelReward(LevelNumber);
                 if (sessionController != null) sessionController.SetWinReward(testReward);
-                DeveloperLevelOverride.Level = LevelNumber + 1;
+#if UNITY_EDITOR
+                DeveloperLevelOverride.Level = LevelNumber + 1; // the override exists in the editor only (read-only 0 in builds)
+#endif
                 Debug.Log($"Level flow: developer level {LevelNumber} won (not saved); selection is now level {LevelNumber + 1}.");
                 if (continuation != WinContinuation.ShowResultScreen && sessionController == null) ContinueAfterWin();
                 return;

@@ -21,7 +21,7 @@ namespace BallSort.Tests
 
         private static readonly (string folder, string colorId)[] Colors =
         {
-            ("Kırmızı perde", "red"), ("Mavi perde", "blue"), ("Yeşil perde", "green"),
+            ("Kırmızı perde", "red"), ("Mavi perde", "darkblue"), ("Mavi perde", "blue"), ("Yeşil perde", "green"),
             ("Sarı perde", "yellow"), ("Turuncu perde", "orange"), ("Mor perde", "purple")
         };
         private static T Load<T>(string path) where T : Object
@@ -33,11 +33,19 @@ namespace BallSort.Tests
 
         private static CurtainSettings Settings => Load<CurtainSettings>(SettingsPath);
 
+        private static Sprite[] Frames(string colorId)
+        {
+            Assert.IsTrue(Settings.TryGetFrames(colorId, out Sprite[] frames), colorId);
+            return frames;
+        }
+
         [Test]
         public void AllSixColors_HaveTheirFramesInNumericOrder()
         {
-            CollectionAssert.AreEquivalent(new[] { "red", "blue", "green", "yellow", "orange", "purple" },
+            // Six artworks; the blue one serves "darkblue" (the levels' curtain colour) and "blue" (older content).
+            CollectionAssert.AreEquivalent(new[] { "red", "darkblue", "blue", "green", "yellow", "orange", "purple" },
                                            Settings.Sequences.Select(s => s.colorId).ToArray());
+            CollectionAssert.AreEqual(Frames("blue"), Frames("darkblue"), "Dark blue reuses the blue curtain artwork, frame for frame.");
             foreach ((string folder, string colorId) in Colors)
             {
                 Assert.IsTrue(Settings.TryGetFrames(colorId, out Sprite[] frames), colorId);

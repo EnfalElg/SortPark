@@ -31,10 +31,11 @@ namespace BallSort.EditorTools
         public const string CurtainPrefabPath = "Assets/Prefabs/CurtainBottle.prefab";
         public const string ViewPrefabPath = "Assets/Prefabs/Curtains.prefab";
 
-        // Curtain folders and the ball color each opens on (and is drawn in).
+        // Curtain folders and the ball color each opens on (and is drawn in). The blue artwork serves both "darkblue" (the
+        // id the levels use since the blue curtain was renamed) and "blue" (older content and test levels).
         public static readonly (string folder, string colorId)[] Colors =
         {
-            ("Kırmızı perde", "red"), ("Mavi perde", "blue"), ("Yeşil perde", "green"),
+            ("Kırmızı perde", "red"), ("Mavi perde", "darkblue"), ("Mavi perde", "blue"), ("Yeşil perde", "green"),
             ("Sarı perde", "yellow"), ("Turuncu perde", "orange"), ("Mor perde", "purple")
         };
 

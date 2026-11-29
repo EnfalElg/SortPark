@@ -86,7 +86,7 @@ namespace BallSort.EditorTools
             DeveloperLevelOverride.Clear();
             new LevelProgress(store).ResetToFirstLevel();
             if (settings != null) ResetAllTutorials(store, settings);
-            Debug.Log("[Dev] Brand-new player state (progress + tutorials). Other save data unchanged. Press Play from the MainMenu scene.");
+            Debug.Log("[Dev] Brand-new player state (progress + tutorials). Other save data unchanged. Press Play from LoadingScene (the launch scene).");
         }
 
         // ------------------------------------------------------------ economy (real save; developer only)
@@ -288,7 +288,7 @@ namespace BallSort.EditorTools
             EditorGUILayout.LabelField("PLAY", EditorStyles.boldLabel);
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("Play from launch (MainMenu)")) PlayScene(GameSessionSetup.MainMenuScenePath);
+                if (GUILayout.Button("Play from launch (LoadingScene)")) PlayScene(OnboardingSetup.LoadingScenePath);
                 if (GUILayout.Button("Simulate first launch")) SimulateFirstLaunchMenu();
             }
 

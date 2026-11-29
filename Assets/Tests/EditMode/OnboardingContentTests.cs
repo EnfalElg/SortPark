@@ -247,7 +247,7 @@ namespace BallSort.Tests
             foreach (string original in new[] { "m_Name: BottomNavigator", "m_Name: Shop", "m_Name: Playground", "m_Name: Leadership", "m_Name: PlayButton" })
                 StringAssert.Contains(original, menu, "The original Main Menu objects are back.");
             Assert.IsFalse(File.Exists("Assets/Scripts/BallSort/UI/BottomNavigationBar.cs"));
-            StringAssert.Contains("m_Name: StartupRouter", menu, "Onboarding routing is kept.");
+            StringAssert.DoesNotContain("m_Name: StartupRouter", menu, "Launch routing moved to LoadingScene.");
             StringAssert.Contains("playLabel: {fileID:", menu, "The level label on Play is kept.");
             StringAssert.DoesNotContain("playLabel: {fileID: 0}", menu);
         }
@@ -262,10 +262,12 @@ namespace BallSort.Tests
             StringAssert.Contains("m_Name: LevelFlow", game);
             StringAssert.Contains(progressionGuid, game);
             StringAssert.Contains(tutorialGuid, game);
-            StringAssert.Contains("m_Name: StartupRouter", menu);
-            StringAssert.Contains(progressionGuid, menu);
-            Assert.AreEqual("Assets/Scenes/MainMenu.unity", EditorBuildSettings.scenes.First(s => s.enabled).path,
-                "MainMenu stays the first scene: the router decides on launch.");
+            string loading = File.ReadAllText(OnboardingSetup.LoadingScenePath);
+            StringAssert.DoesNotContain("m_Name: StartupRouter", menu, "The menu never redirects.");
+            StringAssert.Contains("m_Name: StartupRouter", loading);
+            StringAssert.Contains(progressionGuid, loading);
+            Assert.AreEqual(OnboardingSetup.LoadingScenePath, EditorBuildSettings.scenes.First(s => s.enabled).path,
+                "LoadingScene is the launch scene: its router decides where the player goes.");
         }
     }
 }

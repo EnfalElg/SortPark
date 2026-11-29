@@ -26,7 +26,6 @@ namespace BallSort.Tests
         {
             store = new MemoryKeyValueStore();
             GameSaveStore.OverrideForTests(store);
-            StartupRouter.EndLaunchForTests();
             DeveloperLevelOverride.Clear();
 #if UNITY_EDITOR
             shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<ProgressionSettings>("Assets/Data/ProgressionSettings.asset");

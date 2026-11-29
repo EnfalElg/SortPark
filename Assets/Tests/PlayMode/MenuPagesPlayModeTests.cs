@@ -22,7 +22,6 @@ namespace BallSort.Tests
         {
             store = new MemoryKeyValueStore();
             GameSaveStore.OverrideForTests(store);
-            StartupRouter.EndLaunchForTests();
         }
 
         [TearDown]

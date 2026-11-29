@@ -12,8 +12,8 @@ namespace BallSort.EditorTools
     /// Tools ▸ Ball Sort ▸ Set Up Onboarding &amp; Tutorials: creates / updates the level catalog (scans
     /// Assets/Levels/sp_level_NNN.json), the progression settings and the tutorial settings (created once with the
     /// default content, then left to the designer; only the reused art references are refreshed), adds the
-    /// <see cref="LevelFlow"/> to the gameplay scene and the <see cref="StartupRouter"/> to the main menu, and reports
-    /// missing level files. Safe to run again.
+    /// <see cref="LevelFlow"/> to the gameplay scene, builds LoadingScene (the launch scene with the loading artwork and
+    /// the <see cref="StartupRouter"/>, Build Index 0), and reports missing level files. Safe to run again.
     /// </summary>
     public static class OnboardingSetup
     {
@@ -32,6 +32,7 @@ namespace BallSort.EditorTools
         public const string IrisMaterialPath = "Assets/VFX/Materials/IrisTransition.mat";
         public const string IrisShaderName = "BallSort/UI/IrisTransition";
         public const string LoadingArtPath = "Assets/Loading arayuz .png";
+        public const string LoadingScenePath = "Assets/Scenes/LoadingScene.unity";
 
         [MenuItem("Tools/Ball Sort/Set Up Onboarding and Tutorials")]
         public static void SetUp()
@@ -64,6 +65,7 @@ namespace BallSort.EditorTools
             // Opening a scene can drop the C# handles of just-created assets: the wiring reloads them by path.
             WireGameScene();
             WireMainMenu();
+            WireLoadingScene();
             AssetDatabase.SaveAssets();
 
             ReportContent(AssetDatabase.LoadAssetAtPath<LevelCatalog>(CatalogPath),
@@ -155,7 +157,6 @@ namespace BallSort.EditorTools
             GameObject[] roots = scene.GetRootGameObjects();
 
             MainMenuController menu = roots.SelectMany(r => r.GetComponentsInChildren<MainMenuController>(true)).FirstOrDefault();
-            GameObject menuRoot = null;
             if (menu != null)
             {
                 var serializedMenu = new SerializedObject(menu);
@@ -176,19 +177,131 @@ namespace BallSort.EditorTools
                 }
                 serializedMenu.FindProperty("playLabel").objectReferenceValue = label;
                 serializedMenu.ApplyModifiedPropertiesWithoutUndo();
-                Canvas canvas = menu.GetComponentInParent<Canvas>(true);
-                menuRoot = canvas != null ? canvas.rootCanvas.gameObject : menu.gameObject;
             }
 
-            StartupRouter router = roots.SelectMany(r => r.GetComponentsInChildren<StartupRouter>(true)).FirstOrDefault();
-            if (router == null) router = new GameObject("StartupRouter").AddComponent<StartupRouter>();
+            RemoveRouters(roots);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        [MenuItem("Tools/Ball Sort/Set Up Loading Scene")]
+        public static void SetUpLoadingScene()
+        {
+            if (!Application.isBatchMode && !EditorSceneManager.SaveCurrentModifiedScenesIfUserWantsTo()) return;
+            string previousScene = SceneManager.GetActiveScene().path;
+            RemoveRouterFromMainMenu();
+            WireLoadingScene();
+            AssetDatabase.SaveAssets();
+            if (!Application.isBatchMode && !string.IsNullOrEmpty(previousScene) && File.Exists(previousScene))
+                EditorSceneManager.OpenScene(previousScene);
+        }
+
+        // Launch routing lives in LoadingScene: the menu itself never redirects. Only the router is touched.
+        private static void RemoveRouterFromMainMenu()
+        {
+            if (!File.Exists(GameSessionSetup.MainMenuScenePath)) return;
+            Scene scene = EditorSceneManager.OpenScene(GameSessionSetup.MainMenuScenePath, OpenSceneMode.Single);
+            if (!RemoveRouters(scene.GetRootGameObjects())) return;
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+        }
+
+        private static bool RemoveRouters(GameObject[] roots)
+        {
+            List<StartupRouter> routers = roots.SelectMany(r => r.GetComponentsInChildren<StartupRouter>(true)).ToList();
+            foreach (StartupRouter router in routers)
+            {
+                if (router.gameObject.GetComponents<Component>().Length == 2 && router.transform.childCount == 0) Object.DestroyImmediate(router.gameObject);
+                else Object.DestroyImmediate(router);
+            }
+            return routers.Count > 0;
+        }
+
+        /// <summary>Entry point for <c>-executeMethod BallSort.EditorTools.OnboardingSetup.SetUpLoadingSceneBatch</c>.</summary>
+        public static void SetUpLoadingSceneBatch() => SetUpLoadingScene();
+
+        /// <summary>
+        /// LoadingScene: a camera, the launch artwork filling the screen (aspect kept, overflow cropped, so no borders on any
+        /// phone or tablet) and the <see cref="StartupRouter"/>. It is Build Index 0, followed by the main menu and gameplay.
+        /// The persistent <see cref="SceneTransition"/> shows the same artwork on top from the first frame and keeps it up
+        /// across the load of the destination, so the switch is seamless.
+        /// </summary>
+        private static void WireLoadingScene()
+        {
+            Scene scene = File.Exists(LoadingScenePath)
+                ? EditorSceneManager.OpenScene(LoadingScenePath, OpenSceneMode.Single)
+                : EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            foreach (GameObject root in scene.GetRootGameObjects()) Object.DestroyImmediate(root);
+
+            // Loaded after opening the scene: a Single-mode open unloads asset handles taken before it.
+            var progression = AssetDatabase.LoadAssetAtPath<ProgressionSettings>(ProgressionPath);
+            var transition = AssetDatabase.LoadAssetAtPath<SceneTransitionSettings>(SceneTransitionPath);
+            Sprite art = transition != null && transition.LoadingSprite != null ? transition.LoadingSprite : LargestSprite(LoadingArtPath);
+            Color background = transition != null ? transition.LoadingBackground : new Color(0.27f, 0.62f, 0.66f, 1f);
+            if (progression == null) Debug.LogError($"[Onboarding] {ProgressionPath} is missing; the startup router has no progression.");
+
+            var cameraObject = new GameObject("Main Camera");
+            cameraObject.tag = "MainCamera";
+            var camera = cameraObject.AddComponent<Camera>();
+            camera.orthographic = true;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = background;
+            camera.cullingMask = 0;
+            cameraObject.transform.position = new Vector3(0f, 0f, -10f);
+
+            var canvasObject = new GameObject("LoadingCanvas", typeof(RectTransform));
+            var canvas = canvasObject.AddComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasObject.AddComponent<UnityEngine.UI.CanvasScaler>();
+            scaler.uiScaleMode = UnityEngine.UI.CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1080f, 1920f);
+            scaler.matchWidthOrHeight = 0.5f;
+
+            RectTransform backgroundRect = Stretched("Background", canvasObject.transform);
+            var backgroundImage = backgroundRect.gameObject.AddComponent<UnityEngine.UI.Image>();
+            backgroundImage.color = background;
+            backgroundImage.raycastTarget = false;
+
+            var artRect = new GameObject("LoadingArt", typeof(RectTransform)).GetComponent<RectTransform>();
+            artRect.SetParent(backgroundRect, false);
+            artRect.anchorMin = artRect.anchorMax = artRect.pivot = new Vector2(0.5f, 0.5f);
+            var artImage = artRect.gameObject.AddComponent<UnityEngine.UI.Image>();
+            artImage.sprite = art;
+            artImage.preserveAspect = true;
+            artImage.raycastTarget = false;
+            var fitter = artRect.gameObject.AddComponent<UnityEngine.UI.AspectRatioFitter>();
+            fitter.aspectMode = UnityEngine.UI.AspectRatioFitter.AspectMode.EnvelopeParent;
+            fitter.aspectRatio = art != null ? art.rect.width / art.rect.height : 9f / 16f;
+            if (art == null) Debug.LogError($"[Onboarding] No loading artwork at {LoadingArtPath}.");
+
+            var router = new GameObject("StartupRouter").AddComponent<StartupRouter>();
             var serialized = new SerializedObject(router);
             serialized.FindProperty("progression").objectReferenceValue = progression;
-            serialized.FindProperty("menuRoot").objectReferenceValue = menuRoot;
             serialized.ApplyModifiedPropertiesWithoutUndo();
 
             EditorSceneManager.MarkSceneDirty(scene);
-            EditorSceneManager.SaveScene(scene);
+            EditorSceneManager.SaveScene(scene, LoadingScenePath);
+            AssetDatabase.Refresh();
+            ApplyBuildSceneOrder();
+        }
+
+        /// <summary>LoadingScene first (the launch scene), then the main menu and gameplay; other entries keep their state.</summary>
+        public static void ApplyBuildSceneOrder()
+        {
+            string[] first = { LoadingScenePath, GameSessionSetup.MainMenuScenePath, GameSessionSetup.GameScenePath };
+            var scenes = first.Select(path => new EditorBuildSettingsScene(path, true)).ToList();
+            scenes.AddRange(EditorBuildSettings.scenes.Where(s => !first.Contains(s.path)));
+            EditorBuildSettings.scenes = scenes.ToArray();
+        }
+
+        private static RectTransform Stretched(string name, Transform parent)
+        {
+            var rect = new GameObject(name, typeof(RectTransform)).GetComponent<RectTransform>();
+            rect.SetParent(parent, false);
+            rect.anchorMin = Vector2.zero;
+            rect.anchorMax = Vector2.one;
+            rect.offsetMin = rect.offsetMax = Vector2.zero;
+            return rect;
         }
 
         private static Material GetOrCreateIrisMaterial()

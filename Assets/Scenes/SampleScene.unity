@@ -554,6 +554,7 @@ GameObject:
   - component: {fileID: 402139137}
   - component: {fileID: 402139136}
   - component: {fileID: 402139135}
+  - component: {fileID: 402139138}
   m_Layer: 0
   m_Name: GameUI
   m_TagString: Untagged
@@ -649,6 +650,26 @@ Canvas:
   m_SortingLayerID: 0
   m_SortingOrder: 10
   m_TargetDisplay: 0
+--- !u!114 &402139138
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 402139133}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3cfcb6b86cef9413c91e3dc46dcac980, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BallSort::BallSort.GameplayAreaBounds
+  topElements:
+  - {fileID: 2113583973}
+  - {fileID: 884731728277300564}
+  bottomElements:
+  - {fileID: 3270147964306315928}
+  - {fileID: 8264132560812793586}
+  - {fileID: 1091924057831005739}
+  gap: 24
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0

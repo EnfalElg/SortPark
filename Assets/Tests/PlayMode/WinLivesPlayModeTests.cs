@@ -35,7 +35,6 @@ namespace BallSort.Tests
             GameSaveStore.OverrideForTests(store);
             clock = new ManualEconomyClock();
             BallSort.Economy.ClockOverrideForTests = clock;
-            StartupRouter.EndLaunchForTests();
             DeveloperLevelOverride.Clear();
 #if UNITY_EDITOR
             shipped = UnityEditor.AssetDatabase.LoadAssetAtPath<ProgressionSettings>("Assets/Data/ProgressionSettings.asset");

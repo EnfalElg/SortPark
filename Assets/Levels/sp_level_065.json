@@ -26,8 +26,8 @@
       "type": "curtainBottle",
       "curtainColor": "red",
       "position": [
-        0.168,
-        0.845
+        0.146,
+        0.676
       ]
     },
     {
@@ -50,8 +50,8 @@
       "type": "curtainBottle",
       "curtainColor": "red",
       "position": [
-        0.334,
-        0.845
+        0.382,
+        0.676
       ]
     },
     {
@@ -74,8 +74,8 @@
       "type": "curtainBottle",
       "curtainColor": "yellow",
       "position": [
-        0.5,
-        0.845
+        0.618,
+        0.676
       ]
     },
     {
@@ -99,8 +99,8 @@
       "type": "curtainBottle",
       "curtainColor": "yellow",
       "position": [
-        0.666,
-        0.845
+        0.854,
+        0.676
       ]
     },
     {
@@ -122,8 +122,8 @@
         }
       ],
       "position": [
-        0.832,
-        0.845
+        0.09413,
+        0.349
       ]
     },
     {
@@ -144,8 +144,8 @@
         }
       ],
       "position": [
-        0.168,
-        0.607
+        0.29707,
+        0.349
       ]
     },
     {
@@ -163,12 +163,12 @@
           "color": "yellow"
         },
         {
-          "color": "haki"
+          "color": "yellow"
         }
       ],
       "position": [
-        0.334,
-        0.607
+        0.5,
+        0.349
       ]
     },
     {
@@ -185,12 +185,12 @@
           "color": "darkblue"
         },
         {
-          "color": "yellow"
+          "color": "haki"
         }
       ],
       "position": [
-        0.5,
-        0.607
+        0.70293,
+        0.349
       ]
     },
     {
@@ -212,8 +212,8 @@
         }
       ],
       "position": [
-        0.666,
-        0.607
+        0.90587,
+        0.349
       ]
     },
     {
@@ -229,8 +229,8 @@
         }
       ],
       "position": [
-        0.832,
-        0.607
+        0.09413,
+        0.022
       ]
     },
     {
@@ -238,8 +238,8 @@
       "capacity": 4,
       "balls": [],
       "position": [
-        0.309,
-        0.369
+        0.28006,
+        0.022
       ]
     },
     {
@@ -253,8 +253,8 @@
       "type": "colorReader",
       "requiredColor": "red",
       "position": [
-        0.5,
-        0.369
+        0.47496,
+        0.022
       ]
     },
     {
@@ -268,8 +268,8 @@
       "type": "colorReader",
       "requiredColor": "darkblue",
       "position": [
-        0.691,
-        0.369
+        0.78787,
+        0.022
       ]
     }
   ]

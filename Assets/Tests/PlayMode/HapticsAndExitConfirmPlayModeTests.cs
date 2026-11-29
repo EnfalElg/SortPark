@@ -39,7 +39,6 @@ namespace BallSort.Tests
         {
             store = new MemoryKeyValueStore();
             GameSaveStore.OverrideForTests(store);
-            StartupRouter.EndLaunchForTests();
             DeveloperLevelOverride.Clear();
             haptics = new RecordingBackend();
             Haptics.BackendOverrideForTests = haptics;

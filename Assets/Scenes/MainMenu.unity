@@ -570,52 +570,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 188576765}
   m_CullTransparentMesh: 1
---- !u!1 &204579771
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 204579773}
-  - component: {fileID: 204579772}
-  m_Layer: 0
-  m_Name: StartupRouter
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &204579772
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 204579771}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 185347d5f0445430ab648e18fa12fd8d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: BallSort::BallSort.StartupRouter
-  progression: {fileID: 11400000, guid: 8f11f55e03c8c44058133cf77ed6710f, type: 2}
-  menuRoot: {fileID: 1487767144}
---- !u!4 &204579773
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 204579771}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &384640540
 GameObject:
   m_ObjectHideFlags: 0
@@ -1829,7 +1783,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: 5
+  m_Text: 
 --- !u!222 &1233570017
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -1971,6 +1925,7 @@ GameObject:
   - component: {fileID: 1286744175}
   - component: {fileID: 1286744174}
   - component: {fileID: 1286744176}
+  - component: {fileID: 1286744179}
   m_Layer: 0
   m_Name: PlayButton
   m_TagString: Untagged
@@ -2090,11 +2045,25 @@ RectTransform:
   - {fileID: 766160105}
   m_Father: {fileID: 1836184099}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -650}
+  m_AnchorMin: {x: 0.5, y: 0.109}
+  m_AnchorMax: {x: 0.5, y: 0.109}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 560, y: 200}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1286744179
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1286744173}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c6484dbd0c5f4125a2db474da796220, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
+  bottomNavigator: {fileID: 21709930}
+  referenceAspectRatio: 0.5625
 --- !u!1 &1333420570
 GameObject:
   m_ObjectHideFlags: 0
@@ -3538,4 +3507,3 @@ SceneRoots:
   - {fileID: 495181022}
   - {fileID: 1487767149}
   - {fileID: 2025154131}
-  - {fileID: 204579773}

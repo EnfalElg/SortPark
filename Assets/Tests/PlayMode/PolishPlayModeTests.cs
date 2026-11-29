@@ -127,7 +127,6 @@ namespace BallSort.Tests
         {
             store = new MemoryKeyValueStore();
             GameSaveStore.OverrideForTests(store);
-            StartupRouter.EndLaunchForTests(); // menu loads here are normal visits, never launch routing
         }
 
         [UnityTearDown]

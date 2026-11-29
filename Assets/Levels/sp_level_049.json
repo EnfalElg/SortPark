@@ -26,8 +26,8 @@
       "type": "curtainBottle",
       "curtainColor": "red",
       "position": [
-        0.4194,
-        0.721
+        0.58722,
+        0.676
       ]
     },
     {
@@ -50,8 +50,8 @@
       "type": "curtainBottle",
       "curtainColor": "red",
       "position": [
-        0.5806,
-        0.721
+        0.82322,
+        0.676
       ]
     },
     {
@@ -62,7 +62,7 @@
           "color": "yellow"
         },
         {
-          "color": "red"
+          "color": "green"
         },
         {
           "color": "haki"
@@ -72,8 +72,8 @@
         }
       ],
       "position": [
-        0.7418,
-        0.721
+        0.18448,
+        0.349
       ]
     },
     {
@@ -84,20 +84,20 @@
           "color": "red"
         },
         {
+          "color": "grey"
+        },
+        {
           "type": "keyBall",
           "keyVariant": "blue",
           "targetCabinetId": "cabinet_blue"
-        },
-        {
-          "color": "grey"
         },
         {
           "color": "pink"
         }
       ],
       "position": [
-        0.903,
-        0.721
+        0.39483,
+        0.349
       ]
     },
     {
@@ -108,18 +108,18 @@
           "color": "cyan"
         },
         {
-          "color": "red"
-        },
-        {
           "color": "grey"
         },
         {
-          "color": "green"
+          "color": "red"
+        },
+        {
+          "color": "red"
         }
       ],
       "position": [
-        0.097,
-        0.467
+        0.60517,
+        0.349
       ]
     },
     {
@@ -137,8 +137,8 @@
         }
       ],
       "position": [
-        0.2582,
-        0.467
+        0.81552,
+        0.349
       ]
     },
     {
@@ -159,8 +159,8 @@
         }
       ],
       "position": [
-        0.4194,
-        0.467
+        0.18448,
+        0.022
       ]
     },
     {
@@ -175,8 +175,8 @@
         }
       ],
       "position": [
-        0.5806,
-        0.467
+        0.39483,
+        0.022
       ]
     },
     {
@@ -184,8 +184,8 @@
       "capacity": 4,
       "balls": [],
       "position": [
-        0.7418,
-        0.467
+        0.60517,
+        0.022
       ]
     },
     {
@@ -193,8 +193,8 @@
       "capacity": 4,
       "balls": [],
       "position": [
-        0.903,
-        0.467
+        0.81552,
+        0.022
       ]
     }
   ],
@@ -203,8 +203,8 @@
       "id": "cabinet_blue",
       "lockVariant": "blue",
       "position": [
-        0.1776,
-        0.721
+        0.264,
+        0.676
       ],
       "bottles": [
         {

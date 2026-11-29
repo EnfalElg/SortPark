@@ -1,0 +1,3 @@
+Levels içindeki 100 JSON mevcut seviye dosyalarının yerini alır. Kontrol klasörü proje dışı inceleme içindir.
+Perde görsel listesi: kırmızı, mavi, yeşil, sarı, mor, turuncu. Bu listede mavi görsel için JSON oyun rengi darkblue. Loader, tetik ve görsel eşleme darkblue kabul etmelidir. Mavi anahtar/dolap blue kalır. Developer örneği blue kullandığı için 21 gerçek cihazda kontrol edilmeli. Dörtlü tamamlanınca açılma ve Undo ile geri alınma test edilmeli.
+Üç sıra için toplam fiziksel tüp eşiği 11. Dolap ve basınç çifti tek yerleşim grubudur. Model 9:16, 9:19.5 ve 9:20 oranlarında tahmini statik dış kutu ve kaldırma payını kontrol eder. Unity prefab boyutu, safe area, hitbox, animasyon, ek şişe ve fit scale cihaz testinde doğrulanmalı.

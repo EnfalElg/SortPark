@@ -410,9 +410,14 @@ namespace BallSort.EditorTools
             AssetDatabase.ImportAsset(MainMenuScenePath);
         }
 
-        // MainMenu first so a build starts at the menu; existing entries are kept.
+        // MainMenu and gameplay at the front; LoadingScene (the launch scene), once it exists, stays first. Existing entries are kept.
         private static void EnsureBuildSettings()
         {
+            if (System.IO.File.Exists(OnboardingSetup.LoadingScenePath))
+            {
+                OnboardingSetup.ApplyBuildSceneOrder();
+                return;
+            }
             var scenes = EditorBuildSettings.scenes.Where(s => s.path != MainMenuScenePath && s.path != GameScenePath).ToList();
             scenes.Insert(0, new EditorBuildSettingsScene(GameScenePath, true));
             scenes.Insert(0, new EditorBuildSettingsScene(MainMenuScenePath, true));

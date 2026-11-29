@@ -34,7 +34,6 @@ namespace BallSort.Tests
             store = new MemoryKeyValueStore();
             GameSaveStore.OverrideForTests(store);
             LevelFlow.LoadScenes = true;
-            StartupRouter.ResetLaunchForTests();
             loadedScenes.Clear();
 #if UNITY_EDITOR
             var asset = UnityEditor.AssetDatabase.LoadAssetAtPath<ProgressionSettings>("Assets/Data/ProgressionSettings.asset");
@@ -52,7 +51,6 @@ namespace BallSort.Tests
             LevelFlow.ProgressionOverrideForTests = null;
             LevelFlow.TutorialsOverrideForTests = null;
             LevelFlow.LoadScenes = true;
-            StartupRouter.EndLaunchForTests(); // later MainMenu loads (other tests) behave like normal visits
             DeveloperLevelOverride.Clear();
         }
 
@@ -143,18 +141,40 @@ namespace BallSort.Tests
             yield break;
         }
 
-        // ------------------------------------------------------------ 1, 5: launch routing
+        // ------------------------------------------------------------ 1, 5: launch routing (LoadingScene)
+
+        private const string LaunchScene = "LoadingScene";
+
+        // The app launch: Build Index 0. Returns how long the launch artwork stayed on screen.
+        private IEnumerator Launch(Func<bool> arrived, string what, float[] artSeconds = null)
+        {
+            float started = Time.realtimeSinceStartup, artUntil = started;
+            SceneManager.LoadScene(LaunchScene);
+            yield return null;
+            Assert.IsTrue(SceneTransition.LoadingVisible, "The launch artwork covers the startup from the first frame.");
+            float t = 0f;
+            while (!(arrived() && !SceneTransition.IsBusy) && t < Timeout)
+            {
+                if (SceneTransition.LoadingVisible) artUntil = Time.realtimeSinceStartup;
+                t += Time.unscaledDeltaTime;
+                yield return null;
+            }
+            Assert.IsTrue(arrived() && !SceneTransition.IsBusy, $"Timed out waiting for: {what}");
+            Assert.IsFalse(SceneTransition.LoadingVisible, "The artwork is gone once the destination is revealed.");
+            Assert.IsFalse(SceneTransition.BlocksInput, "Input is released.");
+            Assert.AreEqual(LaunchScene, loadedScenes.FirstOrDefault(), "The launch goes through LoadingScene.");
+            Assert.AreEqual(2, loadedScenes.Count, $"LoadingScene, then straight to the destination: {string.Join(", ", loadedScenes)}");
+            if (artSeconds != null) artSeconds[0] = artUntil - started;
+        }
 
         [UnityTest]
         public IEnumerator NewPlayer_LaunchSkipsTheMenu_AndStartsLevel1Guidance()
         {
-            SceneManager.LoadScene("MainMenu");
-            yield return null;
-            Assert.IsTrue(SceneTransition.LoadingVisible, "The launch artwork covers the startup.");
-            yield return WaitUntil(() => Flow != null && Flow.LevelNumber == 1 && Overlay != null && Overlay.IsShowingGuidance,
-                                   "Level 1 with its tutorial");
+            yield return Launch(() => Flow != null && Flow.LevelNumber == 1 && Overlay != null && Overlay.IsShowingGuidance,
+                                "Level 1 with its tutorial");
 
             Assert.AreEqual("SampleScene", SceneManager.GetActiveScene().name);
+            CollectionAssert.DoesNotContain(loadedScenes, "MainMenu", "No main menu during onboarding.");
             Assert.AreEqual(GuidedPhase.AwaitSelect, Flow.Director.Guided.Phase);
             Assert.AreEqual("Tap to pick from the top", Overlay.MessageText);
             Assert.IsTrue(Overlay.PointerVisible);
@@ -165,33 +185,40 @@ namespace BallSort.Tests
         [UnityTest]
         public IEnumerator Relaunch_DuringOnboarding_ResumesTheCurrentLevel()
         {
-            Progress.SetCurrentLevel(3);
-            SceneManager.LoadScene("MainMenu");
-            yield return WaitUntil(() => Flow != null && Flow.LevelNumber == 3 && Level.Session != null, "level 3 after relaunch");
+            Progress.SetCurrentLevel(5);
+            yield return Launch(() => Flow != null && Flow.LevelNumber == 5 && Level.Session != null, "level 5 after relaunch");
             Assert.AreEqual("SampleScene", SceneManager.GetActiveScene().name);
-            Assert.AreEqual(2, Progress.HighestCompletedLevel, "Completed levels are kept.");
+            CollectionAssert.DoesNotContain(loadedScenes, "MainMenu");
+            Assert.AreEqual(4, Progress.HighestCompletedLevel, "Completed levels are kept.");
+            Assert.AreEqual(5, Progress.CurrentLevel);
         }
 
         [UnityTest]
         public IEnumerator AfterOnboarding_LaunchShowsTheMainMenu()
         {
             Progress.SetCurrentLevel(10); // Level 9 completed
+            var artSeconds = new float[1];
+            yield return Launch(() => SceneManager.GetActiveScene().name == "MainMenu", "the main menu", artSeconds);
+            CollectionAssert.DoesNotContain(loadedScenes, "SampleScene", "Onboarding is never restarted.");
+            Assert.GreaterOrEqual(artSeconds[0], 0.75f, "A short minimum display, so the artwork doesn't flash.");
+            Assert.Less(artSeconds[0], 3f, "No unnecessary delay.");
+            Assert.AreEqual(10, Progress.CurrentLevel, "Progress is untouched.");
+            Assert.AreEqual(9, Progress.HighestCompletedLevel);
+        }
+
+        [UnityTest]
+        public IEnumerator MainMenu_LoadedLater_NeverRoutesNorShowsTheLaunchArtwork()
+        {
+            // A brand-new player would be routed into Level 1 on launch: reaching the menu any other way never redirects.
             SceneManager.LoadScene("MainMenu");
-            bool loadingArtSeen = false;
-            for (int i = 0; i < 5; i++)
+            for (int i = 0; i < 10; i++)
             {
-                loadingArtSeen |= SceneTransition.LoadingVisible;
+                Assert.IsFalse(SceneTransition.LoadingVisible, "No loading artwork outside the app launch.");
                 yield return null;
             }
             Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name);
-            Assert.IsTrue(loadingArtSeen, "The launch artwork shows on application startup.");
-            yield return WaitUntil(() => !SceneTransition.IsBusy, "the launch screen to open on the menu");
-            Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name);
-            Assert.IsFalse(SceneTransition.LoadingVisible);
-            Assert.IsFalse(SceneTransition.BlocksInput);
-            var router = UnityEngine.Object.FindFirstObjectByType<StartupRouter>();
-            Assert.IsNotNull(router);
-            Assert.IsNull(router.RoutedTo);
+            Assert.IsNull(UnityEngine.Object.FindFirstObjectByType<StartupRouter>(), "Routing lives only in LoadingScene.");
+            CollectionAssert.AreEqual(new[] { "MainMenu" }, loadedScenes);
         }
 
         // ------------------------------------------------------------ 2, 6, 7: Level 1 guided move, auto-advance
@@ -246,6 +273,7 @@ namespace BallSort.Tests
             Assert.AreEqual(1, Progress.HighestCompletedLevel, "Level 1 was saved when its win condition was met.");
             Assert.IsTrue(Tutorials.IsBasicLevelDone(1));
             CollectionAssert.DoesNotContain(loadedScenes, "MainMenu", "No main menu (and no tap-to-continue screen) between onboarding levels.");
+            CollectionAssert.DoesNotContain(loadedScenes, LaunchScene, "No LoadingScene between onboarding levels.");
         }
 
         [UnityTest]
@@ -414,7 +442,6 @@ namespace BallSort.Tests
                                    "{\"id\":\"b\",\"capacity\":4,\"position\":[0.7,0.5],\"balls\":[{\"color\":\"red\"}]}]}";
             LevelFlow.ProgressionOverrideForTests = CatalogWith(new Dictionary<int, TextAsset> { { 9, new TextAsset(oneMove) { name = "nine" } } });
             Progress.SetCurrentLevel(9);
-            StartupRouter.EndLaunchForTests(); // reaching the menu from gameplay is not an app launch
             yield return LoadGame();
             Assert.AreEqual(9, Flow.LevelNumber);
 
@@ -438,6 +465,7 @@ namespace BallSort.Tests
             }
             Assert.IsTrue(irisSeen, "Through the iris transition.");
             Assert.IsFalse(loadingArtSeen, "No loading artwork between gameplay and the menu.");
+            CollectionAssert.DoesNotContain(loadedScenes, LaunchScene, "LoadingScene is for the app launch only.");
             Assert.AreEqual("MainMenu", SceneManager.GetActiveScene().name, "The menu stays: onboarding is over.");
             Assert.AreEqual(10, Progress.CurrentLevel);
         }

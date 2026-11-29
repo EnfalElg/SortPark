@@ -35,6 +35,17 @@ MonoBehaviour:
     - {fileID: 21300000, guid: eab10030c33ef4cdcbe793b8dba48e2b, type: 3}
     - {fileID: 21300000, guid: fbe12e3eb59084c2db2fecb387815b16, type: 3}
     - {fileID: 21300000, guid: 4009503bf285d4889bd61ba38f9181a8, type: 3}
+  - colorId: darkblue
+    frames:
+    - {fileID: 21300000, guid: f6430b8c0055a431f8f76472154fbb28, type: 3}
+    - {fileID: 21300000, guid: 0842db4f3213a4325a77cf627f252131, type: 3}
+    - {fileID: 21300000, guid: edd79ac0d82ea41759a56d45701194bf, type: 3}
+    - {fileID: 21300000, guid: 3c249d28652d74a15b89015a45ad6e8e, type: 3}
+    - {fileID: 21300000, guid: 499a1985b0d2843d9abbd8c135b990b3, type: 3}
+    - {fileID: 21300000, guid: d2eb86d7749ff42e0a598fdd3b05d077, type: 3}
+    - {fileID: 21300000, guid: eab10030c33ef4cdcbe793b8dba48e2b, type: 3}
+    - {fileID: 21300000, guid: fbe12e3eb59084c2db2fecb387815b16, type: 3}
+    - {fileID: 21300000, guid: 4009503bf285d4889bd61ba38f9181a8, type: 3}
   - colorId: green
     frames:
     - {fileID: 21300000, guid: a11ce8e65ad5b4c0d87b9eeb24126240, type: 3}

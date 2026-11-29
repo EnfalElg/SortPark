@@ -25,11 +25,13 @@ namespace BallSort
         [Tooltip("The bottle artwork per capacity; its proportions give each capacity's body height. Assigned by Tools ▸ Ball Sort ▸ Set Up Bottle Sprites.")]
         [SerializeField] private BottleSpriteSet bottleSprites;
 
-        [Header("Gameplay area (fractions of the screen safe area)")]
-        [Tooltip("Reserved for the top HUD.")]
+        [Header("Gameplay area")]
+        [Tooltip("Fallback only, when the scene has no GameplayAreaBounds: share of the safe area reserved for the top HUD. " +
+                 "In gameplay the board fits between the measured HUD edges instead.")]
         [Range(0f, 0.4f)] [SerializeField] private float topMargin = 0.1f;
-        [Tooltip("Reserved for the bottom booster panel.")]
+        [Tooltip("Fallback only, when the scene has no GameplayAreaBounds: share of the safe area reserved for the bottom boosters.")]
         [Range(0f, 0.4f)] [SerializeField] private float bottomMargin = 0.06f;
+        [Tooltip("Share of the safe area width kept free at each side.")]
         [Range(0f, 0.2f)] [SerializeField] private float sideMargin = 0.04f;
 
         [Header("Fitting (world units at scale 1)")]
@@ -56,32 +58,63 @@ namespace BallSort
         /// <summary>The bottle artwork per capacity (null when not set up: every capacity uses the formula height).</summary>
         public BottleSpriteSet BottleSprites => bottleSprites;
 
-        /// <summary>World rectangle available to bottles: screen safe area minus HUD/panel margins.</summary>
+        /// <summary>Tests: the safe area (in the camera's pixels) to use instead of the device's.</summary>
+        internal static Rect? SafeAreaOverrideForTests;
+
+        // The safe area in the camera's pixels: the device's on screen; the whole target when rendering off screen.
+        private static Rect SafeArea(Camera camera)
+        {
+            if (SafeAreaOverrideForTests.HasValue) return SafeAreaOverrideForTests.Value;
+            if (camera.targetTexture != null) return new Rect(0f, 0f, camera.pixelWidth, camera.pixelHeight);
+            Rect safe = Screen.safeArea;
+            Rect pixels = camera.pixelRect;
+            return new Rect(safe.x - pixels.x, safe.y - pixels.y, safe.width, safe.height);
+        }
+
+        /// <summary>
+        /// World rectangle available to the board. Vertically: between the highest point of the bottom HUD and the lowest
+        /// point of the top HUD (<see cref="GameplayAreaBounds"/>, measured from their RectTransforms in screen pixels),
+        /// never outside the screen's safe area; without a gameplay HUD in the scene, the safe area minus the fallback
+        /// margins. Horizontally: the safe area minus the side margins. Pixels → viewport → world through the camera.
+        /// </summary>
         public Rect GetGameplayArea(Camera camera)
         {
             if (!camera.orthographic)
                 Debug.LogWarning($"{name}: board fitting expects an orthographic camera.", camera);
 
-            Rect safe = Screen.safeArea;
-            float screenWidth = Mathf.Max(1, Screen.width);
-            float screenHeight = Mathf.Max(1, Screen.height);
+            Rect safe = SafeArea(camera);
+            float width = Mathf.Max(1, camera.pixelWidth);
+            float height = Mathf.Max(1, camera.pixelHeight);
 
-            float xMin = safe.xMin / screenWidth;
-            float xMax = safe.xMax / screenWidth;
-            float yMin = safe.yMin / screenHeight;
-            float yMax = safe.yMax / screenHeight;
+            float xMin = safe.xMin + safe.width * sideMargin;
+            float xMax = safe.xMax - safe.width * sideMargin;
+            float yMin = safe.yMin + safe.height * bottomMargin;
+            float yMax = safe.yMax - safe.height * topMargin;
 
-            float viewportWidth = xMax - xMin;
-            float viewportHeight = yMax - yMin;
-            xMin += viewportWidth * sideMargin;
-            xMax -= viewportWidth * sideMargin;
-            yMin += viewportHeight * bottomMargin;
-            yMax -= viewportHeight * topMargin;
+            GameplayAreaBounds hud = GameplayAreaBounds.Active;
+            if (hud != null)
+            {
+                hud.GetEdges(camera, safe, out float? bottomHud, out float? topHud);
+                float hudMin = bottomHud.HasValue ? Mathf.Max(safe.yMin, bottomHud.Value) : yMin;
+                float hudMax = topHud.HasValue ? Mathf.Min(safe.yMax, topHud.Value) : yMax;
+                if (hudMax - hudMin >= height * 0.2f)
+                {
+                    yMin = hudMin;
+                    yMax = hudMax;
+                }
+                else if (!warnedNarrowBand)
+                {
+                    warnedNarrowBand = true; // a broken HUD setup must not squash the board to nothing
+                    Debug.LogWarning($"{name}: the space between the gameplay HUDs is only {hudMax - hudMin:0} px of {height:0}; using the fallback margins.", hud);
+                }
+            }
 
-            Vector3 min = camera.ViewportToWorldPoint(new Vector3(xMin, yMin, 0f));
-            Vector3 max = camera.ViewportToWorldPoint(new Vector3(xMax, yMax, 0f));
+            Vector3 min = camera.ViewportToWorldPoint(new Vector3(xMin / width, yMin / height, 0f));
+            Vector3 max = camera.ViewportToWorldPoint(new Vector3(xMax / width, yMax / height, 0f));
             return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
         }
+
+        [System.NonSerialized] private bool warnedNarrowBand;
 
         /// <summary>World anchors of the slots at a given board scale (see <see cref="BoardFit.AnchorsAtScale"/>).</summary>
         public Dictionary<string, (float x, float y)> AnchorsAtScale(Camera camera, IReadOnlyList<LayoutSlot> slots, float scale)
@@ -114,8 +147,9 @@ namespace BallSort
         /// <summary>
         /// The level fit magnified to fill the gameplay area: the largest uniform zoom at which both the level's layout
         /// and <paramref name="reserved"/> (the same level after one Extra Bottle insertion; null = no reservation) fit,
-        /// never above <see cref="maxScale"/> and never smaller than the solved layout. Centred horizontally; the
-        /// designer's vertical placement is kept. Returns <paramref name="fit"/> unchanged when filling is off.
+        /// never above <see cref="maxScale"/> and never smaller than the solved layout. Centred in the gameplay area (the
+        /// whole board moves as one piece, so its arrangement is kept). Returns <paramref name="fit"/> unchanged when
+        /// filling is off.
         /// </summary>
         public BoardFit FillFit(Camera camera, BoardFit fit, IReadOnlyList<LayoutSlot> slots, IReadOnlyList<LayoutSlot> reserved)
         {
@@ -124,7 +158,7 @@ namespace BallSort
             LayoutBounds level = BaseBounds(camera, slots, fit.BaseScale);
             LayoutBounds content = reserved != null ? level.Union(BaseBounds(camera, reserved, fit.BaseScale)) : level;
             float maxZoom = Mathf.Max(1f, Mathf.Max(minScale, maxScale) / fit.BaseScale);
-            BoardFrame frame = BoardFrame.Fill(content, area, maxZoom, BoardFrame.FreeBelow(content, area));
+            BoardFrame frame = BoardFrame.Fill(content, area, maxZoom, 0.5f);
             if (frame.Zoom < 1f) frame = BoardFrame.Identity; // the solved layout already fits: never shrink it here
             return fit.WithFrame(frame);
         }

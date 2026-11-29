@@ -271,7 +271,13 @@ namespace BallSort
         public void Shuffle()
         {
             if (session == null || shuffle == null) return;
-            if (shuffle.CancelSelection()) return;
+            if (shuffle.CancelSelection())
+            {
+                // Entering selection dismissed a pending loss (the panel's short delay); backing out shuffled nothing, so the
+                // level is still lost: present it again (the session reports a result only once per state change).
+                if (session.State == GameSessionState.NoAvailableMoves) HandleResultReady(session.State);
+                return;
+            }
             // Shuffle is paid when a bottle is actually shuffled (HandleShuffleUsed); entering selection is free.
             if (economyEnabled && !Economy.Current.CanUseBooster(BoosterKind.Shuffle))
             {

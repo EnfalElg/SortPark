@@ -10,8 +10,8 @@ namespace BallSort
     /// <summary>
     /// The single persistent scene transition: an iris ("eye blink") closes toward the centre, the destination scene
     /// loads while the screen is fully covered, then the iris opens on the new scene once it has started. The loading
-    /// artwork belongs to the app launch only (<see cref="LoadFromCovered"/>, <see cref="RevealLaunchScene"/>); ordinary
-    /// scene changes never show it. Created on first use and kept across scenes (never placed in a scene, so it can't
+    /// artwork belongs to the app launch only: <see cref="StartupRouter"/> in LoadingScene calls <see cref="LoadFromCovered"/>;
+    /// ordinary scene changes (<see cref="TryLoad"/>) never show it. Created on first use and kept across scenes (never placed in a scene, so it can't
     /// be duplicated). While it runs, a full-screen raycast target swallows every tap (UI and gameplay: gameplay ignores
     /// taps over UI), and further transition requests are refused.
     ///
@@ -65,23 +65,10 @@ namespace BallSort
         public static bool TryLoad(string scene, Vector2? center = null) => Start(scene, false, center, startCovered: false);
 
         /// <summary>
-        /// App launch into another scene (onboarding level): the launch artwork covers the screen from the first frame,
-        /// the scene loads, then the iris opens on it.
+        /// App launch (LoadingScene only): the launch artwork covers the screen from the first frame, <paramref name="scene"/>
+        /// (main menu or onboarding level) loads and initialises underneath, then the iris opens on it.
         /// </summary>
         public static bool LoadFromCovered(string scene) => Start(scene, true, null, startCovered: true);
-
-        /// <summary>
-        /// App launch staying in the current scene (main menu): the launch artwork covers it from the first frame while it
-        /// initialises, then the iris opens on it. Nothing is loaded.
-        /// </summary>
-        public static bool RevealLaunchScene()
-        {
-            if (IsBusy) return false;
-            SceneTransition transition = Ensure();
-            if (transition == null) return false;
-            transition.StartCoroutine(transition.Run(null, true, transition.settings.Center, startCovered: true));
-            return true;
-        }
 
         /// <summary>Runs <paramref name="action"/> once the running transition has revealed its scene (at once if none runs).</summary>
         public static void WhenRevealed(Action action)

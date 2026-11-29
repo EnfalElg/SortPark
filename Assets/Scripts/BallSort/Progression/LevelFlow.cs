@@ -145,7 +145,7 @@ namespace BallSort
             {
                 LevelMissing = true;
                 bootstrapper.enabled = false; // never fall back to the scene's serialized level
-                Debug.LogError($"Level {current} ({LevelCatalog.LevelsFolder}/{LevelCatalog.FileNameFor(current)}) does not exist. " +
+                Debug.LogError($"Level {current} can't be loaded: {settings.Catalog.DescribeMissing(current)} " +
                                $"Progress stays at level {progress.HighestCompletedLevel} completed; returning to the main menu.", this);
                 Leave(settings.MainMenuScene, useIris: true);
                 return;

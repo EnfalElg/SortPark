@@ -80,6 +80,30 @@ namespace BallSort.Tests
         }
 
         [Test]
+        public void MissingLevels_ExplainWhy_BrokenReferenceVersusAbsent()
+        {
+            var json = new TextAsset("{}");
+            LevelCatalog catalog = LevelCatalog.Create(new[]
+            {
+                new LevelCatalog.Entry { number = 1, json = json },
+                new LevelCatalog.Entry { number = 2, json = null }, // a replaced file whose GUID changed
+            });
+            try
+            {
+                Assert.IsEmpty(catalog.DescribeMissing(1));
+                StringAssert.Contains("reference is broken", catalog.DescribeMissing(2));
+                StringAssert.Contains("Rebuild Level Catalog", catalog.DescribeMissing(2));
+                StringAssert.Contains("not in the level catalog", catalog.DescribeMissing(3));
+                StringAssert.Contains("sp_level_003.json", catalog.DescribeMissing(3));
+            }
+            finally
+            {
+                Object.DestroyImmediate(catalog);
+                Object.DestroyImmediate(json);
+            }
+        }
+
+        [Test]
         public void GuidedMoves_AreLegalOnTheirRealLevels_InOrder()
         {
             foreach (TutorialSettings.LevelGuide guide in Tutorials.LevelGuides)

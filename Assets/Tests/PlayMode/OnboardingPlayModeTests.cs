@@ -647,7 +647,7 @@ namespace BallSort.Tests
             LevelFlow.LoadScenes = false;
             int missing = shipped.Catalog.HighestNumber + 1; // e.g. 101
             Progress.SetCurrentLevel(missing);
-            LogAssert.Expect(LogType.Error, new Regex($@"Level {missing} .*sp_level_{missing:000}\.json\) does not exist"));
+            LogAssert.Expect(LogType.Error, new Regex($@"Level {missing} can.t be loaded: .*sp_level_{missing:000}\.json is not in the level catalog"));
             yield return LoadGame();
 
             Assert.IsTrue(Flow.LevelMissing);

@@ -56,6 +56,22 @@ namespace BallSort
             return false;
         }
 
+        /// <summary>
+        /// Why <paramref name="number"/> can't be played, for error messages: an entry whose JSON reference is broken
+        /// (the file was replaced together with its .meta, which gives it a new GUID) is reported differently from a
+        /// number that isn't in the catalog at all. Empty when the level is available.
+        /// </summary>
+        public string DescribeMissing(int number)
+        {
+            if (Contains(number)) return string.Empty;
+            string file = $"{LevelsFolder}/{FileNameFor(number)}";
+            foreach (Entry entry in entries)
+                if (entry != null && entry.number == number)
+                    return $"{file} is listed in the level catalog, but its file reference is broken (the file was probably replaced " +
+                           "with a new .meta / GUID). Run Tools ▸ Ball Sort ▸ Rebuild Level Catalog.";
+            return $"{file} is not in the level catalog (add the file, then run Tools ▸ Ball Sort ▸ Rebuild Level Catalog).";
+        }
+
         /// <summary>Highest level number available (0 when empty).</summary>
         public int HighestNumber
         {

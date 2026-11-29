@@ -38,6 +38,9 @@ namespace BallSort
         /// <summary>Tests: the next MainMenu load behaves like a normal (non-launch) visit.</summary>
         internal static void EndLaunchForTests() => launchScenePending = false;
 
+        private string MissingReason(int number) =>
+            progression.Catalog != null ? progression.Catalog.DescribeMissing(number) : "no level catalog is assigned to the progression settings.";
+
         private void Awake()
         {
             if (!launchScenePending) return;
@@ -50,7 +53,7 @@ namespace BallSort
             if (!developerLevel && !OnboardingRules.ShouldStartInGame(current, progression.LastOnboardingLevel, progression.LevelExists))
             {
                 if (OnboardingRules.IsOnboardingLevel(current, progression.LastOnboardingLevel))
-                    Debug.LogError($"Onboarding level {current} ({LevelCatalog.FileNameFor(current)}) is missing; showing the main menu.", this);
+                    Debug.LogError($"Onboarding level {current} can't be loaded: {MissingReason(current)} Showing the main menu.", this);
                 SceneTransition.RevealLaunchScene(); // launch artwork over the menu while it initialises, then the iris opens
                 return;
             }

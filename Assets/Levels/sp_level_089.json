@@ -17,7 +17,7 @@
           "color": "haki"
         },
         {
-          "color": "blue",
+          "color": "darkblue",
           "mystery": true
         },
         {
@@ -68,7 +68,7 @@
           "color": "pink"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         }
       ],
       "position": [
@@ -91,7 +91,7 @@
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -114,7 +114,7 @@
           "color": "grey"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         }
       ],
       "position": [
@@ -224,7 +224,7 @@
               "color": "yellow"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             }
           ]
         },
@@ -233,17 +233,17 @@
           "capacity": 4,
           "balls": [
             {
-              "color": "darkblue",
+              "color": "purple",
               "mystery": true
             },
             {
-              "color": "darkblue"
+              "color": "purple"
             },
             {
               "color": "yellow"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             }
           ]
         }

@@ -43,7 +43,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "purple"
@@ -65,7 +65,7 @@
           "color": "purple"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "green"
@@ -90,7 +90,7 @@
           "color": "orange"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ]
     },
@@ -131,7 +131,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "green"

@@ -99,10 +99,10 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "yellow"
@@ -121,7 +121,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink"
@@ -191,7 +191,7 @@
     {
       "id": "bottle_11",
       "type": "magazineBottle",
-      "visibleBall": "blue",
+      "visibleBall": "darkblue",
       "reserveBalls": [
         "red",
         "green",

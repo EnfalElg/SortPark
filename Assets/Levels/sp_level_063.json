@@ -37,7 +37,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -85,7 +85,7 @@
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink"
@@ -112,7 +112,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -156,7 +156,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [

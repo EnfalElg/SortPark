@@ -14,7 +14,7 @@
           "color": "grey"
         },
         {
-          "color": "darkblue",
+          "color": "purple",
           "mystery": true
         },
         {
@@ -34,7 +34,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink",
@@ -58,7 +58,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "haki",
@@ -92,7 +92,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -147,7 +147,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "color": "red",
@@ -176,10 +176,10 @@
           "color": "haki"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         }
       ],
       "position": [
@@ -242,7 +242,7 @@
       "type": "magazineBottle",
       "visibleBall": "red",
       "reserveBalls": [
-        "blue",
+        "darkblue",
         "cyan",
         "cyan",
         "green",

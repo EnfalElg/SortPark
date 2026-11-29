@@ -59,7 +59,7 @@
           "color": "grey"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -78,7 +78,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
@@ -106,7 +106,7 @@
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink"
@@ -122,7 +122,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "green"

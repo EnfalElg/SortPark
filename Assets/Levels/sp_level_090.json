@@ -15,7 +15,7 @@
           "mystery": true
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "type": "keyBall",
@@ -66,11 +66,14 @@
           "color": "grey"
         },
         {
-          "color": "blue",
+          "color": "darkblue",
           "mystery": true
         },
         {
           "color": "grey"
+        },
+        {
+          "color": "haki"
         }
       ],
       "position": [
@@ -93,7 +96,7 @@
           "mystery": true
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         }
       ],
       "position": [
@@ -117,7 +120,7 @@
           "mystery": true
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -133,7 +136,7 @@
           "color": "haki"
         },
         {
-          "color": "darkblue",
+          "color": "purple",
           "mystery": true
         },
         {
@@ -159,9 +162,6 @@
         },
         {
           "color": "cyan"
-        },
-        {
-          "color": "haki"
         }
       ],
       "position": [
@@ -220,8 +220,8 @@
       "type": "magazineBottle",
       "visibleBall": "green",
       "reserveBalls": [
-        "blue",
-        "blue",
+        "darkblue",
+        "darkblue",
         "orange",
         "cyan",
         "red"
@@ -299,7 +299,7 @@
               "color": "haki"
             },
             {
-              "color": "darkblue",
+              "color": "purple",
               "mystery": true
             },
             {

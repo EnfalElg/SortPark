@@ -14,7 +14,7 @@
           "color": "orange"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "yellow"
@@ -39,7 +39,7 @@
           "color": "green"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -80,7 +80,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -155,7 +155,7 @@
       "type": "magazineBottle",
       "visibleBall": "red",
       "reserveBalls": [
-        "blue"
+        "darkblue"
       ],
       "position": [
         0.8855,

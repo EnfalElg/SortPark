@@ -20,7 +20,7 @@
           "color": "orange"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -55,7 +55,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -157,14 +157,14 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "type": "colorReader",
-      "requiredColor": "blue",
+      "requiredColor": "darkblue",
       "position": [
         0.818,
         0.36375

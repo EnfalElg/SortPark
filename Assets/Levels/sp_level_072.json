@@ -58,7 +58,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
@@ -102,7 +102,7 @@
           "color": "orange"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "green"
@@ -118,7 +118,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "cyan"
@@ -175,7 +175,7 @@
       "visibleBall": "yellow",
       "reserveBalls": [
         "yellow",
-        "blue"
+        "darkblue"
       ],
       "position": [
         0.832,

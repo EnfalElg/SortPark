@@ -43,7 +43,7 @@
           "color": "red"
         },
         {
-          "color": "grey"
+          "color": "haki"
         }
       ],
       "position": [
@@ -61,7 +61,7 @@
           "targetCabinetId": "cabinet_green"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "grey"
@@ -136,7 +136,7 @@
           "mystery": true
         },
         {
-          "color": "haki"
+          "color": "grey"
         }
       ],
       "position": [
@@ -149,7 +149,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink"
@@ -223,11 +223,11 @@
               "color": "yellow"
             },
             {
-              "color": "darkblue",
+              "color": "purple",
               "mystery": true
             },
             {
-              "color": "darkblue"
+              "color": "purple"
             },
             {
               "color": "pink"
@@ -239,12 +239,11 @@
           "capacity": 4,
           "balls": [
             {
-              "color": "blue",
+              "color": "darkblue",
               "mystery": true
             },
             {
-              "color": "darkblue",
-              "mystery": true
+              "color": "purple"
             },
             {
               "type": "keyBall",
@@ -293,10 +292,10 @@
               "color": "cyan"
             },
             {
-              "color": "darkblue"
+              "color": "purple"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "pink"

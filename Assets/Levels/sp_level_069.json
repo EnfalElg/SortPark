@@ -38,7 +38,7 @@
           "color": "cyan"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "color": "cyan"
@@ -62,7 +62,7 @@
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "cyan"
@@ -113,7 +113,7 @@
           "color": "cyan"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "color": "red"
@@ -154,13 +154,13 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         }
       ],
       "position": [
@@ -176,13 +176,13 @@
           "color": "yellow"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -220,7 +220,7 @@
           "color": "haki"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [

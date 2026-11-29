@@ -17,7 +17,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "grey"
@@ -107,10 +107,10 @@
           "color": "green"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue",
+          "color": "darkblue",
           "mystery": true
         },
         {
@@ -212,7 +212,7 @@
               "color": "grey"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "yellow",

@@ -14,7 +14,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "haki"
@@ -87,7 +87,7 @@
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -169,7 +169,7 @@
       "reserveBalls": [
         "cyan",
         "orange",
-        "blue",
+        "darkblue",
         "red"
       ],
       "position": [
@@ -219,7 +219,7 @@
               "mystery": true
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "pink"

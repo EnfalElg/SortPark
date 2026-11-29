@@ -23,7 +23,7 @@
           "mystery": true
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -44,10 +44,10 @@
           "mystery": true
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -94,7 +94,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [

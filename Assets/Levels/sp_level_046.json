@@ -44,7 +44,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -57,7 +57,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "type": "keyBall",
@@ -81,7 +81,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "green"
@@ -199,7 +199,7 @@
               "color": "yellow"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "red"

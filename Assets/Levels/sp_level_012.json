@@ -11,7 +11,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue",
+          "color": "darkblue",
           "mystery": true
         },
         {
@@ -19,7 +19,7 @@
           "mystery": true
         },
         {
-          "color": "blue",
+          "color": "darkblue",
           "mystery": true
         },
         {
@@ -86,7 +86,7 @@
           "color": "purple"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "purple"
@@ -142,7 +142,7 @@
           "mystery": true
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [

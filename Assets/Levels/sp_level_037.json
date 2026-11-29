@@ -68,7 +68,7 @@
           "targetCabinetId": "cabinet_blue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -87,7 +87,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -135,7 +135,7 @@
               "color": "cyan"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "pink"
@@ -204,7 +204,7 @@
               "color": "orange"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             }
           ]
         },

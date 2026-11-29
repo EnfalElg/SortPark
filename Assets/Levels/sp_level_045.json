@@ -36,7 +36,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "color": "green"
@@ -46,7 +46,7 @@
           "mystery": true
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "type": "curtainBottle",
@@ -87,10 +87,10 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
           "color": "orange"
@@ -134,10 +134,10 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "darkblue"
+          "color": "purple"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -159,7 +159,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "grey"
@@ -200,7 +200,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "darkblue",
+          "color": "purple",
           "mystery": true
         },
         {

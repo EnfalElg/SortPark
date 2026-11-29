@@ -26,13 +26,13 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
@@ -72,7 +72,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
@@ -88,13 +88,13 @@
       "capacity": 10,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
@@ -116,19 +116,19 @@
       "capacity": 10,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [

@@ -62,7 +62,7 @@
           "color": "grey"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
@@ -128,7 +128,7 @@
           "color": "green"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -172,7 +172,7 @@
               "color": "yellow"
             },
             {
-              "color": "blue",
+              "color": "darkblue",
               "mystery": true
             },
             {
@@ -198,7 +198,7 @@
               "mystery": true
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             }
           ]
         },

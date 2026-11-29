@@ -33,7 +33,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "yellow"
@@ -63,7 +63,7 @@
           "targetCabinetId": "cabinet_blue"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "grey"
@@ -82,7 +82,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "grey"
@@ -147,7 +147,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "cyan"

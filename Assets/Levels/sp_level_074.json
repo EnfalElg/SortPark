@@ -20,7 +20,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -147,7 +147,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "haki"
@@ -156,7 +156,7 @@
           "color": "orange"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -209,7 +209,7 @@
       "type": "magazineBottle",
       "visibleBall": "green",
       "reserveBalls": [
-        "blue",
+        "darkblue",
         "orange",
         "red",
         "red",

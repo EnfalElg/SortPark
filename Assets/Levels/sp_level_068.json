@@ -59,8 +59,7 @@
           "color": "pink"
         },
         {
-          "color": "orange",
-          "mystery": true
+          "color": "orange"
         },
         {
           "type": "keyBall",
@@ -90,7 +89,7 @@
           "color": "haki"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -110,7 +109,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "haki"
@@ -133,7 +132,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue",
+          "color": "darkblue",
           "mystery": true
         },
         {
@@ -190,7 +189,7 @@
               "color": "grey"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "grey"

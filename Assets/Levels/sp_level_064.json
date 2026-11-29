@@ -35,13 +35,13 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "orange"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "grey"
@@ -84,7 +84,7 @@
           "color": "red"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "type": "keyBall",
@@ -238,7 +238,7 @@
               "color": "cyan"
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "pink"

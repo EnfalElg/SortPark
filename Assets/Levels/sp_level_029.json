@@ -14,13 +14,13 @@
           "color": "red"
         },
         {
-          "color": "orange"
+          "color": "darkblue"
         },
         {
-          "color": "orange"
+          "color": "darkblue"
         },
         {
-          "color": "orange"
+          "color": "darkblue"
         }
       ],
       "type": "curtainBottle",
@@ -44,11 +44,11 @@
           "color": "pink"
         },
         {
-          "color": "orange"
+          "color": "darkblue"
         }
       ],
       "type": "curtainBottle",
-      "curtainColor": "blue",
+      "curtainColor": "orange",
       "position": [
         0.3343,
         0.7208
@@ -92,7 +92,7 @@
           "color": "purple"
         },
         {
-          "color": "blue"
+          "color": "orange"
         }
       ],
       "position": [
@@ -126,8 +126,6 @@
           "color": "cyan"
         }
       ],
-      "type": "curtainBottle",
-      "curtainColor": "orange",
       "position": [
         0.1687,
         0.4667
@@ -147,7 +145,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "orange"
         }
       ],
       "type": "curtainBottle",
@@ -168,7 +166,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "orange"
         },
         {
           "color": "pink"
@@ -192,7 +190,7 @@
           "color": "yellow"
         },
         {
-          "color": "blue"
+          "color": "orange"
         },
         {
           "color": "purple"

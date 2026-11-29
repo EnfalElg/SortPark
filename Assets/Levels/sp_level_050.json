@@ -14,7 +14,7 @@
           "color": "cyan"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "type": "keyBall",
@@ -40,14 +40,14 @@
           "color": "grey"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "green",
           "mystery": true
         },
         {
-          "color": "darkblue"
+          "color": "purple"
         }
       ],
       "type": "curtainBottle",
@@ -93,7 +93,7 @@
           "mystery": true
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink"
@@ -199,8 +199,7 @@
           "capacity": 4,
           "balls": [
             {
-              "color": "grey",
-              "mystery": true
+              "color": "grey"
             },
             {
               "type": "keyBall",
@@ -237,7 +236,7 @@
               "mystery": true
             },
             {
-              "color": "blue"
+              "color": "darkblue"
             },
             {
               "color": "orange"
@@ -249,7 +248,7 @@
           "capacity": 4,
           "balls": [
             {
-              "color": "darkblue"
+              "color": "purple"
             },
             {
               "color": "pink"
@@ -277,13 +276,13 @@
           "capacity": 4,
           "balls": [
             {
-              "color": "darkblue"
+              "color": "purple"
             },
             {
               "color": "yellow"
             },
             {
-              "color": "darkblue"
+              "color": "purple"
             },
             {
               "color": "cyan"

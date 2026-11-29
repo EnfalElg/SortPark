@@ -59,7 +59,7 @@
       "capacity": 4,
       "balls": [
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "red"
@@ -109,7 +109,7 @@
           "color": "grey"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         }
       ],
       "position": [
@@ -128,7 +128,7 @@
           "color": "pink"
         },
         {
-          "color": "blue"
+          "color": "darkblue"
         },
         {
           "color": "pink"
@@ -186,7 +186,7 @@
     {
       "id": "bottle_10",
       "type": "magazineBottle",
-      "visibleBall": "blue",
+      "visibleBall": "darkblue",
       "reserveBalls": [
         "yellow",
         "cyan",

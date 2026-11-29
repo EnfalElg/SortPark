@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
 namespace BallSort
 {
@@ -29,6 +30,11 @@ namespace BallSort
         [SerializeField] private TutorialSettings tutorials;
         [Tooltip("Bottle entrance (every level) and onboarding carousel exit. Empty = bottles appear in place.")]
         [SerializeField] private LevelTransitionSettings transitions;
+        [Tooltip("In-game settings menu Exit button: opens the confirmation panel (or, without one, leaves at once). " +
+                 "Wired here in code, so its OnClick list stays empty.")]
+        [SerializeField] private Button exitButton;
+        [Tooltip("\"Are You Sure?\" panel. Its Quit runs the exit (one life, iris to the main menu); its X just closes it.")]
+        [SerializeField] private ExitConfirmPanel exitConfirm;
 
         private LevelProgress progress;
         private TutorialProgress tutorialProgress;
@@ -37,6 +43,7 @@ namespace BallSort
         private GameSession session;
         private WinContinuation continuation = WinContinuation.ShowResultScreen;
         private bool leaving;
+        private bool exitRequested;
         private BoardSlideAnimator slide;
         private Action releaseInput;
 
@@ -64,6 +71,9 @@ namespace BallSort
         /// <summary>The onboarding carousel is sliding this level out.</summary>
         public bool IsExiting { get; private set; }
 
+        /// <summary>The player left the level with the settings menu Exit button.</summary>
+        public bool ExitedToMenu => exitRequested;
+
         /// <summary>Raised once when <see cref="IsReady"/> becomes true.</summary>
         public event Action Ready;
 
@@ -72,6 +82,8 @@ namespace BallSort
         internal ProgressionSettings Progression => ProgressionOverrideForTests != null ? ProgressionOverrideForTests : progression;
         internal TutorialSettings Tutorials => TutorialsOverrideForTests != null ? TutorialsOverrideForTests : tutorials;
         internal LevelTransitionSettings Transitions => transitions;
+        internal Button ExitButton => exitButton;
+        internal ExitConfirmPanel ExitConfirm => exitConfirm;
 
         /// <summary>Tests: whether continuing should actually load scenes.</summary>
         internal static bool LoadScenes = true;
@@ -82,6 +94,12 @@ namespace BallSort
             ProgressionOverrideForTests = null;
             TutorialsOverrideForTests = null;
             LoadScenes = true;
+        }
+
+        private void Awake()
+        {
+            if (exitButton != null) exitButton.onClick.AddListener(RequestExit);
+            if (exitConfirm != null) exitConfirm.QuitConfirmed += ExitToMainMenu;
         }
 
         private void Start()
@@ -154,6 +172,7 @@ namespace BallSort
             {
                 sessionController.EnableEconomy();
                 sessionController.SetRestartGate(GateRestart);
+                sessionController.ContinuedAfterLoss += HandleContinued;
             }
             bootstrapper.Controller.TransferStarted += HandleMoveAfterLoss;
 
@@ -228,6 +247,10 @@ namespace BallSort
         // A move after reaching No Available Moves (Extra Bottle continued the attempt): not a loss any more.
         private void HandleMoveAfterLoss(Bottle source, Bottle destination) => lossPending = false;
 
+        // Continue after a loss resumes the attempt: the loss is withdrawn at once, so continuing never costs a life
+        // (and a restart right after it is an ordinary, free restart).
+        private void HandleContinued() => lossPending = false;
+
         /// <summary>
         /// Restarting after the attempt ran out of moves is a lost level: one life is used (never on onboarding levels or
         /// developer tests). With no life left the restart is cancelled and the player returns to the main menu, where
@@ -244,6 +267,42 @@ namespace BallSort
             if (economy.Lives > 0) return true;
             Leave(Progression.MainMenuScene, useIris: true);
             return false;
+        }
+
+        /// <summary>
+        /// Settings menu Exit: asks first. Nothing is charged and nothing changes until the panel's Quit (which calls
+        /// <see cref="ExitToMainMenu"/>); its X closes it with no consequence. Without a panel, leaves at once.
+        /// </summary>
+        public void RequestExit()
+        {
+            if (exitRequested || leaving || IsExiting) return;
+            if (exitConfirm != null) exitConfirm.Show();
+            else ExitToMainMenu();
+        }
+
+        /// <summary>
+        /// Quit (confirmed exit): back to the main menu through the iris (no loading screen). Leaving is a lost level: one
+        /// life is used, under the same rules as a restart after No Available Moves (never on onboarding levels, developer
+        /// tests, free play, or a level already won; never below zero; the refill timer keeps running). Progress and coins
+        /// are untouched, so the same level is played next. Only the first call counts: repeated taps do nothing.
+        /// </summary>
+        public void ExitToMainMenu()
+        {
+            if (exitRequested || leaving || IsExiting) return;
+            exitRequested = true;
+            if (exitButton != null) exitButton.interactable = false;
+
+            bool won = session != null && session.State == GameSessionState.Won;
+            lossPending = false; // the exit is the loss: never charged a second time by a restart
+            if (LevelNumber > 0 && !won && !IsDeveloperLevel && Economy.LivesApplyTo(LevelNumber))
+            {
+                PlayerEconomy economy = Economy.Current;
+                economy.LoseLife();
+                Debug.Log($"Level flow: left level {LevelNumber} from the settings menu; counted as a loss, " +
+                          $"{economy.Lives}/{economy.MaxLives} lives left.");
+            }
+            ProgressionSettings settings = Progression;
+            Leave(settings != null ? settings.MainMenuScene : "MainMenu", useIris: true);
         }
 
         private void HandleResult(GameSessionState state)
@@ -316,7 +375,12 @@ namespace BallSort
             }
             if (useIris)
             {
+                // A transition still opening on this scene (e.g. a tap during the entrance): leave once it has finished.
                 if (!SceneTransition.IsBusy) SceneTransition.TryLoad(scene);
+                else SceneTransition.WhenRevealed(() =>
+                {
+                    if (this != null && !SceneTransition.IsBusy) SceneTransition.TryLoad(scene);
+                });
                 return;
             }
             SceneManager.LoadScene(scene);
@@ -324,6 +388,9 @@ namespace BallSort
 
         private void OnDestroy()
         {
+            if (exitButton != null) exitButton.onClick.RemoveListener(RequestExit);
+            if (exitConfirm != null) exitConfirm.QuitConfirmed -= ExitToMainMenu;
+            if (sessionController != null) sessionController.ContinuedAfterLoss -= HandleContinued;
             if (bootstrapper != null) bootstrapper.Built -= HandleBuilt;
             if (bootstrapper != null && bootstrapper.Controller != null) bootstrapper.Controller.TransferStarted -= HandleMoveAfterLoss;
             if (session != null) session.ResultReady -= HandleResult;

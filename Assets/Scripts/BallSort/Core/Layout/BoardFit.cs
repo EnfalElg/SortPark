@@ -15,6 +15,11 @@ namespace BallSort
     /// wins: the min scale is only a readability threshold that produces a warning when the layout needs less.
     /// Pairs no positive scale can separate (identical normalized positions) are excluded from the scale and
     /// reported as unavoidable overlaps.
+    ///
+    /// Framing (<see cref="WithFrame"/>): the solved layout can then be magnified as one piece by a
+    /// <see cref="BoardFrame"/> (one zoom for every anchor and size, plus an offset), so the arrangement is kept exactly
+    /// while the board fills the screen. <see cref="Scale"/> and the anchors are then the framed ones;
+    /// <see cref="BaseScale"/> is the solved scale before the zoom.
     /// </summary>
     public sealed class BoardFit
     {
@@ -26,7 +31,14 @@ namespace BallSort
         private readonly float[] anchorY;
         private readonly List<string> warnings;
 
+        /// <summary>The board scale: <see cref="BaseScale"/> × the frame's zoom.</summary>
         public float Scale { get; }
+
+        /// <summary>The scale solved from the normalized layout, before any framing.</summary>
+        public float BaseScale { get; private set; }
+
+        /// <summary>The magnification applied to the solved layout (identity until <see cref="WithFrame"/>).</summary>
+        public BoardFrame Frame { get; private set; } = BoardFrame.Identity;
 
         /// <summary>Largest scale that satisfies spacing for all separable pairs (before max/edge limits).</summary>
         public float SpacingLimit { get; }
@@ -134,7 +146,8 @@ namespace BallSort
             var fit = new BoardFit(scale, spacingLimit, indexById, anchorX, anchorY, warnings)
             {
                 IsBelowMinScale = belowMin,
-                HasUnavoidableOverlaps = unavoidableOverlaps
+                HasUnavoidableOverlaps = unavoidableOverlaps,
+                BaseScale = scale
             };
             for (int i = 0; i < slots.Count; i++)
             {
@@ -146,6 +159,52 @@ namespace BallSort
                 }
             }
             return fit;
+        }
+
+        /// <summary>
+        /// This layout magnified by <paramref name="frame"/> (applied to the solved, unframed layout): every anchor goes
+        /// through the frame and the scale is multiplied by its zoom, so relative positions and gaps are unchanged.
+        /// </summary>
+        public BoardFit WithFrame(BoardFrame frame)
+        {
+            BoardFrame from = Frame;
+            (float x, float y) Reframe(float wx, float wy) => frame.Apply(((wx - from.OffsetX) / from.Zoom, (wy - from.OffsetY) / from.Zoom));
+            var x = new float[anchorX.Length];
+            var y = new float[anchorY.Length];
+            for (int i = 0; i < x.Length; i++) (x[i], y[i]) = Reframe(anchorX[i], anchorY[i]);
+            var framed = new BoardFit(BaseScale * frame.Zoom, SpacingLimit, indexById, x, y, new List<string>(warnings))
+            {
+                IsBelowMinScale = IsBelowMinScale,
+                HasUnavoidableOverlaps = HasUnavoidableOverlaps,
+                BaseScale = BaseScale,
+                Frame = frame
+            };
+            foreach (KeyValuePair<string, (float x, float y)> member in memberAnchors)
+                framed.memberAnchors[member.Key] = Reframe(member.Value.x, member.Value.y);
+            return framed;
+        }
+
+        /// <summary>
+        /// True when every pair of <paramref name="slots"/> that any scale can separate keeps the minimum spacing at
+        /// <paramref name="scale"/> (the spacing rule of <see cref="Compute"/>, without the area bound). Shrinking a
+        /// layout uniformly keeps it overlap-free, so this is what a layout needs before it is framed smaller.
+        /// </summary>
+        public static bool SpacingHoldsAtScale(float areaWidth, float areaHeight, IReadOnlyList<LayoutSlot> slots, float minSpacing, float scale)
+        {
+            if (slots == null || slots.Count == 0) throw new ArgumentException("At least one layout slot is required.", nameof(slots));
+            float maxWidth = 0f, maxHeight = 0f;
+            foreach (LayoutSlot slot in slots)
+            {
+                maxWidth = Math.Max(maxWidth, slot.Width);
+                maxHeight = Math.Max(maxHeight, slot.Height);
+            }
+            for (int i = 0; i < slots.Count; i++)
+            for (int j = i + 1; j < slots.Count; j++)
+            {
+                float limit = PairLimit(slots[i], slots[j], areaWidth, areaHeight, maxWidth, maxHeight, minSpacing);
+                if (limit > 0f && limit < scale * (1f - ScaleTolerance)) return false;
+            }
+            return true;
         }
 
         /// <summary>

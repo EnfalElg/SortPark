@@ -87,15 +87,22 @@ namespace BallSort.Tests
             return p.x >= 3f && p.y >= 3f && p.x < target.width - 3f && p.y < target.height - 3f;
         }
 
-        // Average of a small patch around the ball's center (its highlight is off-center).
-        private Color RenderedAt(Vector3 world)
+        // Average of a patch around the ball's center (its highlight is off-center). The patch is a fixed share of the
+        // ball's size on screen, so the check samples the same part of the ball at any board scale.
+        private Color RenderedAt(Vector3 world, float radius)
         {
             Vector3 p = ImagePoint(world);
+            float radiusPixels = Mathf.Abs(ImagePoint(world + Vector3.right * radius).x - p.x);
+            int half = Mathf.Max(2, Mathf.RoundToInt(radiusPixels * 0.25f));
             Color sum = Color.clear;
-            for (int dx = -2; dx <= 2; dx++)
-                for (int dy = -2; dy <= 2; dy++)
+            int count = 0;
+            for (int dx = -half; dx <= half; dx++)
+                for (int dy = -half; dy <= half; dy++)
+                {
                     sum += pixels.GetPixel((int)p.x + dx, (int)p.y + dy);
-            return sum / 25f;
+                    count++;
+                }
+            return sum / count;
         }
 
         // Dominant channel, with margin: holds behind the tube's white glass (which lightens a ball) and fails decisively
@@ -137,7 +144,7 @@ namespace BallSort.Tests
             if (view.transform.position.y <= Magazine.EmergenceMask.bounds.max.y) return; // still inside the magazine
             if (!InImage(view.transform.position)) return;                            // flying outside the captured view
             Capture();
-            Color rendered = RenderedAt(view.transform.position);
+            Color rendered = RenderedAt(view.transform.position, view.Radius);
             Ball ball = view.Ball;
             Assert.IsTrue(Looks(ball.ColorId, rendered),
                 $"{phase}: ball #{ball.Id} ({ball.ColorId}, view {view.GetInstanceID()}, sprite {view.RealRenderer.sprite.name}) rendered as {rendered}.");

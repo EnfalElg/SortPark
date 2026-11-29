@@ -456,6 +456,9 @@ namespace BallSort
                 canSelect
             );
 
+            // A bottle picked up, a destination chosen, or a selection put back: one light tick.
+            if (action != TapAction.Ignore) Haptics.Tap();
+
             switch (action)
             {
                 case TapAction.Select:

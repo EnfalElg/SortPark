@@ -42,6 +42,11 @@ namespace BallSort
         [Tooltip("Upper limit so sparse levels don't show oversized elements.")]
         [Min(0.05f)] [SerializeField] private float maxScale = 1.25f;
 
+        [Header("Fill the screen")]
+        [Tooltip("Magnify the whole solved layout as one piece (one zoom for every position and size, arrangement kept " +
+                 "exactly) until it fills the gameplay area, keeping room for one Extra Bottle. Off = the solved layout as is.")]
+        [SerializeField] private bool fillScreen = true;
+
         public float BottleHeadroom => bottleHeadroom;
 
         public BoardMetrics BaseMetrics =>
@@ -90,6 +95,78 @@ namespace BallSort
         {
             Rect area = GetGameplayArea(camera);
             return BoardFit.FitsAtScale(area.width, area.height, slots, minBottleSpacing, scale);
+        }
+
+        public bool FillScreen => fillScreen;
+        public float MinScale => minScale;
+
+        /// <summary>The gameplay area as layout bounds.</summary>
+        public LayoutBounds GetGameplayBounds(Camera camera)
+        {
+            Rect area = GetGameplayArea(camera);
+            return new LayoutBounds(area.xMin, area.yMin, area.xMax, area.yMax);
+        }
+
+        /// <summary>Footprint bounds of <paramref name="slots"/> solved at <paramref name="baseScale"/>, before any framing.</summary>
+        public LayoutBounds BaseBounds(Camera camera, IReadOnlyList<LayoutSlot> slots, float baseScale) =>
+            LayoutBounds.Of(slots, AnchorsAtScale(camera, slots, baseScale), baseScale);
+
+        /// <summary>
+        /// The level fit magnified to fill the gameplay area: the largest uniform zoom at which both the level's layout
+        /// and <paramref name="reserved"/> (the same level after one Extra Bottle insertion; null = no reservation) fit,
+        /// never above <see cref="maxScale"/> and never smaller than the solved layout. Centred horizontally; the
+        /// designer's vertical placement is kept. Returns <paramref name="fit"/> unchanged when filling is off.
+        /// </summary>
+        public BoardFit FillFit(Camera camera, BoardFit fit, IReadOnlyList<LayoutSlot> slots, IReadOnlyList<LayoutSlot> reserved)
+        {
+            if (!fillScreen || fit == null) return fit;
+            LayoutBounds area = GetGameplayBounds(camera);
+            LayoutBounds level = BaseBounds(camera, slots, fit.BaseScale);
+            LayoutBounds content = reserved != null ? level.Union(BaseBounds(camera, reserved, fit.BaseScale)) : level;
+            float maxZoom = Mathf.Max(1f, Mathf.Max(minScale, maxScale) / fit.BaseScale);
+            BoardFrame frame = BoardFrame.Fill(content, area, maxZoom, BoardFrame.FreeBelow(content, area));
+            if (frame.Zoom < 1f) frame = BoardFrame.Identity; // the solved layout already fits: never shrink it here
+            return fit.WithFrame(frame);
+        }
+
+        /// <summary>World anchors of <paramref name="slots"/> solved at <paramref name="baseScale"/> and magnified by <paramref name="frame"/>.</summary>
+        public Dictionary<string, (float x, float y)> AnchorsInFrame(Camera camera, IReadOnlyList<LayoutSlot> slots, float baseScale, BoardFrame frame) =>
+            frame.Apply(AnchorsAtScale(camera, slots, baseScale));
+
+        /// <summary>
+        /// Whether <paramref name="slots"/> fit at the current board scale and placement (<paramref name="frame"/>):
+        /// minimum spacing kept and every footprint inside the gameplay area. Used by the Extra Bottle booster, which
+        /// never changes the board scale.
+        /// </summary>
+        public bool FitsInFrame(Camera camera, IReadOnlyList<LayoutSlot> slots, float baseScale, BoardFrame frame)
+        {
+            Rect area = GetGameplayArea(camera);
+            if (!BoardFit.SpacingHoldsAtScale(area.width, area.height, slots, minBottleSpacing, baseScale)) return false;
+            return frame.Apply(BaseBounds(camera, slots, baseScale)).IsInside(GetGameplayBounds(camera));
+        }
+
+        /// <summary>Whether <paramref name="slots"/> keep the minimum spacing at <paramref name="baseScale"/> (any framing).</summary>
+        public bool SpacingHolds(Camera camera, IReadOnlyList<LayoutSlot> slots, float baseScale)
+        {
+            Rect area = GetGameplayArea(camera);
+            return BoardFit.SpacingHoldsAtScale(area.width, area.height, slots, minBottleSpacing, baseScale);
+        }
+
+        /// <summary>
+        /// Continue after a loss: the frame that fits <paramref name="slots"/> (the board with its new bottle) with the
+        /// least zoom reduction from <paramref name="current"/> (never a larger zoom), centred horizontally, keeping the
+        /// board's current vertical placement. False when the result would fall below the readability threshold (or, for a
+        /// level already below it, more than a quarter smaller).
+        /// </summary>
+        public bool TryShrinkFrame(Camera camera, IReadOnlyList<LayoutSlot> slots, float baseScale, BoardFrame current,
+                                   LayoutBounds currentBoard, out BoardFrame frame)
+        {
+            LayoutBounds area = GetGameplayBounds(camera);
+            LayoutBounds content = BaseBounds(camera, slots, baseScale);
+            frame = BoardFrame.Fill(content, area, current.Zoom, BoardFrame.FreeBelow(currentBoard, area));
+            // Readability floor; a level already denser than the threshold may still shrink by up to a quarter.
+            float floor = Mathf.Min(minScale, baseScale * current.Zoom * 0.75f);
+            return baseScale * frame.Zoom >= floor * (1f - 1e-4f) && frame.Apply(content).IsInside(area);
         }
 
         public BoardFit ComputeFit(Camera camera, IReadOnlyList<LayoutSlot> slots)

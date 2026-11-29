@@ -10,6 +10,9 @@ namespace BallSort
     /// the iris transition (with the loading screen), which plays that level (see <see cref="LevelFlow"/>). With
     /// progression settings assigned, Play does nothing (and says why) while the current level's file doesn't exist yet,
     /// instead of loading an unrelated level.
+    ///
+    /// The button's background follows the difficulty of that level (Normal / Hard / Super Hard), read from the one
+    /// difficulty table (<see cref="Economy.Difficulty"/>, the same table that decides coin rewards).
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class MainMenuController : MonoBehaviour
@@ -23,6 +26,15 @@ namespace BallSort
         [SerializeField] private Text playLabel;
         [Tooltip("{0} = the level number.")]
         [SerializeField] private string playLabelFormat = "Level {0}";
+
+        [Header("Difficulty art")]
+        [Tooltip("The Play button's background image. Empty = the Play button's own Image.")]
+        [SerializeField] private Image playBackground;
+        [SerializeField] private Sprite normalSprite;
+        [SerializeField] private Sprite hardSprite;
+        [SerializeField] private Sprite superHardSprite;
+
+        private int shownDeveloperLevel = -1;
 
         private void Awake()
         {
@@ -47,14 +59,45 @@ namespace BallSort
 
         public string PlayLabelText => playLabel != null ? playLabel.text : null;
 
+        /// <summary>The level Play will start: the developer Level Selector's choice while active, else <see cref="NextLevel"/>.</summary>
+        public int PlayLevel => DeveloperLevelOverride.IsActive ? DeveloperLevelOverride.Level : NextLevel;
+
+        /// <summary>Difficulty of <see cref="PlayLevel"/>, from the shared difficulty table.</summary>
+        public LevelDifficulty PlayDifficulty => Economy.Difficulty.Resolve(PlayLevel);
+
+        public Image PlayBackground => playBackground != null ? playBackground : playButton != null ? playButton.image : null;
+
+        public Sprite SpriteFor(LevelDifficulty difficulty)
+        {
+            switch (difficulty)
+            {
+                case LevelDifficulty.SuperHard: return hardSprite;
+                case LevelDifficulty.Hard: return superHardSprite;
+                default: return normalSprite;
+            }
+        }
+
         /// <summary>Whether Play can start the current level (always true without progression settings).</summary>
         public bool CurrentLevelAvailable =>
             progression == null || progression.LevelExists(DeveloperLevelOverride.IsActive ? DeveloperLevelOverride.Level : NextLevel);
 
         public void RefreshLabel()
         {
-            if (playLabel != null) playLabel.text = string.Format(playLabelFormat, NextLevel);
+            int level = PlayLevel;
+            shownDeveloperLevel = DeveloperLevelOverride.Level;
+            if (playLabel != null) playLabel.text = string.Format(playLabelFormat, level);
+            Image background = PlayBackground;
+            Sprite sprite = SpriteFor(Economy.Difficulty.Resolve(level));
+            if (background != null && sprite != null) background.sprite = sprite; // no art assigned: the scene's sprite stays
         }
+
+#if UNITY_EDITOR
+        // The developer Level Selector lives in an editor window: follow its choice while the menu is open.
+        private void Update()
+        {
+            if (DeveloperLevelOverride.Level != shownDeveloperLevel) RefreshLabel();
+        }
+#endif
 
         public void Play()
         {
@@ -71,7 +114,7 @@ namespace BallSort
                 return;
             }
             // No lives: a normal level can't start (onboarding levels and developer tests are exempt).
-            int level = DeveloperLevelOverride.IsActive ? DeveloperLevelOverride.Level : NextLevel;
+            int level = PlayLevel;
             if (!DeveloperLevelOverride.IsActive && Economy.LivesApplyTo(level) && Economy.Current.Lives <= 0)
             {
                 Canvas canvas = GetComponentInParent<Canvas>();

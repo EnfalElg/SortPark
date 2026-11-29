@@ -38,6 +38,7 @@ namespace BallSort
         private float flashScale = 1f;
 
         public float AscentDuration => settings != null ? settings.SpiralDuration : 0f;
+        public float FinalFlashDuration => settings != null ? settings.FlashDuration : 0f;
         public bool IsPlaying => (ascent != null && ascent.IsActive()) || (flashSequence != null && flashSequence.IsActive());
 
         private void Awake()

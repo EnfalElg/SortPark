@@ -66,6 +66,15 @@ public class SettingsMenuAnimator : MonoBehaviour
         settingsButton.onClick.AddListener(ToggleMenu);
     }
 
+    /// <summary>The slide menu is open (or opening).</summary>
+    public bool IsOpen => isOpen;
+
+    /// <summary>Slides the menu closed (e.g. when a dialog opened from it takes over). Nothing happens if it is closed.</summary>
+    public void Close()
+    {
+        if (isOpen) ToggleMenu();
+    }
+
     private void ToggleMenu()
     {
         // Stop any unfinished animation.

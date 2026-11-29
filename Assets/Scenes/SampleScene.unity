@@ -119,6 +119,110 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!1 &89213727
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 89213729}
+  - component: {fileID: 89213728}
+  m_Layer: 0
+  m_Name: ExitConfirmPanel
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &89213728
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 89213727}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e81e772c5a4e4beebf50f6611b1747b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BallSort::BallSort.ExitConfirmPanel
+  panelSprite: {fileID: -4344576601794633024, guid: b57874a8d769a491e9a41b1dbb8b9830, type: 3}
+  panelVisible:
+    serializedVersion: 2
+    x: 0.004
+    y: 0.009
+    width: 0.992
+    height: 0.925
+  headerSprite: {fileID: -5993112012373322873, guid: 6244b416ea8214bdf83d77ac5873384b, type: 3}
+  headerVisible:
+    serializedVersion: 2
+    x: 0.0426
+    y: 0.0586
+    width: 0.93
+    height: 0.856
+  heartSprite: {fileID: -5791180447301694447, guid: 56364f04f2c074af2aaf6e9e2603eb1f, type: 3}
+  heartVisible:
+    serializedVersion: 2
+    x: 0.0076
+    y: 0.097
+    width: 0.966
+    height: 0.848
+  cardFrameSprite: {fileID: -6614896736114350380, guid: 23eb748bd99ae48f4a9ab871709cd930, type: 3}
+  cardFrameVisible:
+    serializedVersion: 2
+    x: 0.075
+    y: 0.0705
+    width: 0.872
+    height: 0.854
+  cardFrameBorder: 260
+  cardFrameDensity: 2.19
+  quitSprite: {fileID: 1774604316882104529, guid: cc3fa4ec95a79b64cbfd6129964faf77, type: 3}
+  quitVisible:
+    serializedVersion: 2
+    x: 0
+    y: 0
+    width: 1
+    height: 1
+  closeSprite: {fileID: 5251744956290624300, guid: 8571df10225f34f10975e8a06f48bc22, type: 3}
+  closeVisible:
+    serializedVersion: 2
+    x: 0.0986
+    y: 0.1039
+    width: 0.7955
+    height: 0.8019
+  font: {fileID: 0}
+  title: Are You Sure?
+  message: If you give up now, you will lose 1 life!
+  quitLabel: Quit
+  ink: {r: 0.58, g: 0.26, b: 0.72, a: 1}
+  settingsMenu: {fileID: 874387794}
+  dimAlpha: 0.6
+  openDuration: 0.3
+  closeDuration: 0.15
+  startScale: 0.85
+  overshoot: 1.6
+  screenMargin: 40
+--- !u!224 &89213729
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 89213727}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 402139134}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &170045895
 GameObject:
   m_ObjectHideFlags: 0
@@ -378,6 +482,7 @@ RectTransform:
   - {fileID: 3858528381051154689}
   - {fileID: 936668340}
   - {fileID: 874387793}
+  - {fileID: 89213729}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -1404,6 +1509,8 @@ GameObject:
   - component: {fileID: 1373498361}
   - component: {fileID: 1373498363}
   - component: {fileID: 1373498362}
+  - component: {fileID: 1373498365}
+  - component: {fileID: 1373498364}
   m_Layer: 0
   m_Name: VibrationIcon (1)
   m_TagString: Untagged
@@ -1444,13 +1551,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
+  m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 7168652040200454321, guid: a9b14f2fb5640c810ac3a771a8a14120, type: 3}
+  m_Sprite: {fileID: -3397987702252457064, guid: 11b7e7e99c017655f762a1c7904684e9, type: 3}
   m_Type: 0
   m_PreserveAspect: 1
   m_FillCenter: 1
@@ -1468,6 +1575,66 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1373498360}
   m_CullTransparentMesh: 1
+--- !u!114 &1373498364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373498360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1ff500af7fb804134a4aa28e478ef25f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: BallSort::BallSort.HapticsToggleButton
+  onSprite: {fileID: -3397987702252457064, guid: 11b7e7e99c017655f762a1c7904684e9, type: 3}
+  offSprite: {fileID: 7168652040200454321, guid: a9b14f2fb5640c810ac3a771a8a14120, type: 3}
+  label: {fileID: 0}
+  caption: Vibration
+--- !u!114 &1373498365
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1373498360}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 0
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1373498362}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1434935719
 GameObject:
   m_ObjectHideFlags: 0
@@ -1845,6 +2012,8 @@ MonoBehaviour:
   progression: {fileID: 11400000, guid: 8f11f55e03c8c44058133cf77ed6710f, type: 2}
   tutorials: {fileID: 11400000, guid: 7cc2e913bd3444b20904d970dba8781c, type: 2}
   transitions: {fileID: 11400000, guid: 77786749ee84947bba2e70707fe37785, type: 2}
+  exitButton: {fileID: 828118327}
+  exitConfirm: {fileID: 89213728}
 --- !u!4 &2037041560
 Transform:
   m_ObjectHideFlags: 0

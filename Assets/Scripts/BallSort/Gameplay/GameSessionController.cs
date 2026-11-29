@@ -43,6 +43,12 @@ namespace BallSort
 
         public GameSession Session => session;
 
+        /// <summary>The level continued after a loss with an extra bottle (<see cref="ContinueAfterLossWithExtraBottle"/>).</summary>
+        public event Action ContinuedAfterLoss;
+
+        /// <summary>Whether <see cref="ContinueAfterLossWithExtraBottle"/> would succeed right now (for a loss panel's button).</summary>
+        public bool CanContinueAfterLoss => session != null && booster != null && booster.CanContinueAfterLoss;
+
         /// <summary>
         /// Onboarding: once the win celebration has played (same moment the win result would appear), runs
         /// <paramref name="continuation"/> instead of showing the interactive win result. Null restores the result screen.
@@ -181,6 +187,25 @@ namespace BallSort
 
             KillPresentation();
             if (noMoves != null) noMoves.Hide();
+        }
+
+        /// <summary>
+        /// Continue after a loss (entry point for the loss panel's "Continue with Extra Bottle"): from No Available Moves,
+        /// the same attempt goes on with one more empty bottle. Bottles, balls, completed bottles, blockers and the undo
+        /// history are kept exactly; nothing is restarted, saved, rewarded or charged here (the panel decides any price).
+        /// The board keeps its scale when a row has room, otherwise it shrinks uniformly just enough while the bottle is
+        /// added; input returns when the bottle has settled. Returns false, with nothing changed, when it isn't
+        /// possible (not lost, something still animating, or no valid placement even after shrinking), so a failed or
+        /// repeated tap never spends a Continue.
+        /// </summary>
+        public bool ContinueAfterLossWithExtraBottle()
+        {
+            if (session == null || booster == null || session.State != GameSessionState.NoAvailableMoves) return false;
+            if (!booster.TryContinueAfterLoss()) return false;
+            KillPresentation();
+            if (noMoves != null) noMoves.Hide();
+            ContinuedAfterLoss?.Invoke();
+            return true;
         }
 
         /// <summary>

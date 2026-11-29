@@ -55,9 +55,13 @@ namespace BallSort
         /// False, with no plan, when no existing row can take the bottle.
         /// </summary>
         /// <param name="fits">Accepts a candidate slot list, e.g. "fits the board at the current scale".</param>
+        /// <param name="keepRowSpacing">
+        /// Continue after a loss (the board may shrink): the row keeps its own spacing and may extend past 0..1 instead
+        /// of being squeezed back inside; a uniformly smaller board then brings it on screen.
+        /// </param>
         public static bool TryPlan(IReadOnlyList<LayoutSlot> slots, string newBottleId, float width, float height,
                                    float defaultSpacing, float rowTolerance, Func<IReadOnlyList<LayoutSlot>, bool> fits,
-                                   out ExtraBottlePlan plan)
+                                   out ExtraBottlePlan plan, bool keepRowSpacing = false)
         {
             if (slots == null || slots.Count == 0) throw new ArgumentException("At least one slot is required.", nameof(slots));
             if (string.IsNullOrEmpty(newBottleId)) throw new ArgumentException("A bottle id is required.", nameof(newBottleId));
@@ -72,7 +76,7 @@ namespace BallSort
             List<List<int>> rows = GroupRows(slots, rowTolerance);
             foreach (List<int> row in RowsByPreference(rows))
             {
-                plan = PlanRow(slots, rows, row, newBottleId, width, height, defaultSpacing);
+                plan = PlanRow(slots, rows, row, newBottleId, width, height, defaultSpacing, keepRowSpacing);
                 if (fits == null || fits(plan.Slots)) return true;
             }
             plan = null;
@@ -80,7 +84,8 @@ namespace BallSort
         }
 
         private static ExtraBottlePlan PlanRow(IReadOnlyList<LayoutSlot> slots, List<List<int>> rows, List<int> row,
-                                               string newBottleId, float width, float height, float defaultSpacing)
+                                               string newBottleId, float width, float height, float defaultSpacing,
+                                               bool keepRowSpacing)
         {
             row = new List<int>(row);
             row.Sort((a, b) => slots[a].X.CompareTo(slots[b].X));
@@ -90,11 +95,12 @@ namespace BallSort
             float last = slots[row[n - 1]].X;
             float spacing = n >= 2 ? (last - first) / (n - 1) : TypicalSpacing(rows, slots, defaultSpacing);
             if (spacing <= 0f) spacing = defaultSpacing;
-            if (n * spacing > 1f) spacing = 1f / n;
+            if (!keepRowSpacing && n * spacing > 1f) spacing = 1f / n;
 
-            // n + 1 bottles span n spacings, centred on the current row centre, kept inside 0..1.
+            // n + 1 bottles span n spacings, centred on the current row centre, kept inside 0..1 (unless the row keeps
+            // its spacing for a board that will shrink).
             float start = (first + last) * 0.5f - n * spacing * 0.5f;
-            start = Clamp(start, 0f, 1f - n * spacing);
+            if (!keepRowSpacing) start = Clamp(start, 0f, 1f - n * spacing);
 
             float rowY = AverageY(row, slots);
             var result = new List<LayoutSlot>(slots.Count + 1);

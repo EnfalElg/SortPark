@@ -103,9 +103,25 @@ namespace BallSort
             target.raycastTarget = true;
             var button = target.gameObject.AddComponent<Button>();
             button.targetGraphic = target;
-            button.transition = Selectable.Transition.None; // keeps the art's colours
+            KeepArtColors(button);
             if (onClick != null) button.onClick.AddListener(() => onClick());
+            Haptics.AttachTap(button); // every code-built button taps like the scene's buttons
             return button;
+        }
+
+        /// <summary>
+        /// Turns off a selectable's colour transition so its art keeps its own colours, and clears any tint the transition
+        /// has already applied. A Button starts as Color Tint and applies its state's tint (to the CanvasRenderer, not to
+        /// Image.color) as soon as it is enabled: added while a parent CanvasGroup is non-interactable (e.g. a menu page
+        /// being built mid-switch) that is the Disabled tint (grey, half alpha). With the transition then off, nothing
+        /// would ever restore it, and the art stays washed out.
+        /// </summary>
+        public static void KeepArtColors(Selectable selectable)
+        {
+            if (selectable == null) return;
+            selectable.transition = Selectable.Transition.None;
+            Graphic graphic = selectable.targetGraphic;
+            if (graphic != null) graphic.canvasRenderer.SetColor(Color.white);
         }
 
         public static string FormatNumber(int value) => value.ToString("#,0", System.Globalization.CultureInfo.InvariantCulture);

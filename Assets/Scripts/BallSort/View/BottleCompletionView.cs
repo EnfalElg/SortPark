@@ -121,6 +121,7 @@ namespace BallSort
         public void SetClosedImmediate(bool closed)
         {
             KillSequence();
+            Haptics.StopCompletion(this);
             IsClosed = closed;
             if (lightRenderer != null) lightRenderer.enabled = false;
             if (vfx != null) vfx.StopAndReset();
@@ -158,6 +159,12 @@ namespace BallSort
 
             CompletionTimeline timeline = CompletionTimeline.Compute(lightDuration, settings.LidStartDelay,
                 settings.LidMoveDuration, settings.LidDropDuration, settings.LidSettleDuration);
+
+            // Celebration haptics for exactly the glitter's lifetime: pulses from the light's start, a firmer one when
+            // the lid seats (final flash and sparkles), fading out as the effect ends. Concurrent completions merge.
+            float effectEnd = timeline.Seat + settings.LidSettleDuration;
+            if (effect != null) effectEnd = Mathf.Max(effectEnd, timeline.Seat + effect.FinalFlashDuration);
+            Haptics.PlayCompletion(this, effectEnd, timeline.Seat);
 
             // The lid starts behind the bottle (sorted behind the glass), rises above the mouth, drops onto it and settles.
             if (!capEnabled)
@@ -214,6 +221,7 @@ namespace BallSort
         public void PlayRemove()
         {
             KillSequence();
+            Haptics.StopCompletion(this);
             IsClosed = false;
             if (lightRenderer != null) lightRenderer.enabled = false;
             if (vfx != null) vfx.StopAndReset();

@@ -129,6 +129,9 @@ namespace BallSort
             BoardFit fit = layout.ComputeFit(fitCamera, slots);
             foreach (string warning in fit.Warnings)
                 Debug.LogWarning($"Level '{level.id}' layout: {warning}", levelJson);
+            // The solved layout, magnified as one piece to fill the screen, keeping room for one Extra Bottle.
+            IReadOnlyList<LayoutSlot> reserved = ExtraBottleBooster.PlanReservation(slots, layout, extraBottle, fitCamera, fit.BaseScale);
+            fit = layout.FillFit(fitCamera, fit, slots, reserved);
 
             // The session settles the initial board (e.g. reveals accessible Mystery Balls) before views are built.
             session = new GameSession(board, BoardFactory.CreateTransferRule(level, board));
@@ -162,7 +165,7 @@ namespace BallSort
             if (extraBottle != null)
             {
                 booster = new ExtraBottleBooster(session, controller, boardView, animator, layout, fitCamera, extraBottle,
-                                                 slots.AsReadOnly(), fit.Scale);
+                                                 slots.AsReadOnly(), fit);
             }
             else
             {
@@ -190,7 +193,8 @@ namespace BallSort
 
             Debug.Log($"Level '{level.id}' loaded: {board.Bottles.Count} bottles, {board.BallCount} balls, " +
                       $"{colorReaders.Count} Color Reader(s), {board.Cabinets.Count} Locked Cabinet(s), " +
-                      $"{boardView.Magazines.Count} Magazine Bottle(s), {board.PressureButtons.Count} Pressure Button(s), {board.Curtains.Count} Curtain Bottle(s), fit scale {fit.Scale:0.###}.");
+                      $"{boardView.Magazines.Count} Magazine Bottle(s), {board.PressureButtons.Count} Pressure Button(s), {board.Curtains.Count} Curtain Bottle(s), fit scale {fit.Scale:0.###} " +
+                      $"(solved {fit.BaseScale:0.###} × zoom {fit.Frame.Zoom:0.###}).");
             Built?.Invoke();
         }
 

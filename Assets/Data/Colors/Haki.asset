@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 72fbc533d9888481f84bb7416af14117, type: 3}
   m_Name: Haki
   m_EditorClassIdentifier: BallSort::BallSort.BallColorDefinition
-  id: hakii
+  id: haki
   sprite: {fileID: -3908476001806195524, guid: cb71cc3c8106047e7acfa373389f46a6, type: 3}
   tint: {r: 0.45265, g: 0.745283, b: 0.40428087, a: 1}

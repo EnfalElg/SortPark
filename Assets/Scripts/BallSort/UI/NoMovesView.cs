@@ -186,12 +186,6 @@ namespace BallSort
             base.OnDestroy();
         }
 
-        private T Built<T>(T value)
-        {
-            EnsureBuilt();
-            return value;
-        }
-
         // ------------------------------------------------------------ construction
 
         protected override void BuildContent(RectTransform panel)

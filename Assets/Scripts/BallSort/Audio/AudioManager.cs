@@ -105,11 +105,14 @@ namespace BallSort
             UpdateMusic();
         }
 
-        // Volumes follow the settings asset live, so they can be tuned in the Inspector during play.
+#if UNITY_EDITOR
+        // Volumes follow the settings asset live, so they can be tuned in the Inspector during play (editor only;
+        // in a build nothing changes them after Initialize).
         private void Update()
         {
             if (settings != null) ApplyVolumes();
         }
+#endif
 
         // Exactly one listener: the manager's only when the scene brings none (2D sounds don't depend on its position).
         private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)

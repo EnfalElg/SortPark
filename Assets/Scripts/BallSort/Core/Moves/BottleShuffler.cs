@@ -57,7 +57,7 @@ namespace BallSort
         }
 
         /// <summary>Whether <paramref name="order"/> shows the same colors as <paramref name="colors"/>, position by position.</summary>
-        public static bool SameColors(IReadOnlyList<string> colors, IReadOnlyList<int> order)
+        private static bool SameColors(IReadOnlyList<string> colors, IReadOnlyList<int> order)
         {
             for (int i = 0; i < colors.Count; i++)
             {

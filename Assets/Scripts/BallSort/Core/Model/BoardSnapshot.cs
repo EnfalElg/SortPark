@@ -25,8 +25,6 @@ namespace BallSort
         /// <summary>Whether the ball was a still-hidden Mystery Ball when the snapshot was taken.</summary>
         public bool IsHidden(int ballId) => hiddenBallIds.Contains(ballId);
 
-        public int BottleCount => bottleIds.Length;
-
         /// <summary>Ball ids of the given bottle, bottom to top (a copy).</summary>
         public int[] GetBallIds(string bottleId)
         {

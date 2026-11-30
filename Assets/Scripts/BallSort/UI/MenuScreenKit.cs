@@ -91,9 +91,6 @@ namespace BallSort
             rect.offsetMin = rect.offsetMax = Vector2.zero;
         }
 
-        /// <summary>A section heading inside a list.</summary>
-        public static Text Section(Transform list, Font font, string text) => Section(list, font, text, 110f);
-
         /// <summary>A section heading of <paramref name="height"/> inside a list.</summary>
         public static Text Section(Transform list, Font font, string text, float height)
         {

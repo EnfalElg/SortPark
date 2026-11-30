@@ -66,7 +66,6 @@ namespace BallSort
         private string draftFrame;
 
         public string DraftAvatarId => draftAvatar;
-        public string DraftFrameId => draftFrame;
         public string NameText => Built(nameField)?.text;
         public string ErrorText => error != null && error.gameObject.activeSelf ? error.text : null;
         public ProfileAvatarView Preview => Built(preview);
@@ -161,12 +160,6 @@ namespace BallSort
             if (error == null) return;
             error.text = message ?? string.Empty;
             error.gameObject.SetActive(!string.IsNullOrEmpty(message));
-        }
-
-        private T Built<T>(T value)
-        {
-            EnsureBuilt();
-            return value;
         }
 
         private static IReadOnlyList<string> Ids(List<Choice> choices)

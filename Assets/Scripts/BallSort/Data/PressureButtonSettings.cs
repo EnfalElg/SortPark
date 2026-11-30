@@ -130,7 +130,5 @@ namespace BallSort
         public float LightOffDelay => lightOffDelay;
         public float LidCloseDelay => lidCloseDelay;
 
-        /// <summary>From the start of a press until the platform rests exactly pressed.</summary>
-        public float PressTotal => pressDuration + pressSettleDuration;
     }
 }

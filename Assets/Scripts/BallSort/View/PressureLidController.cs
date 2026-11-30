@@ -44,7 +44,6 @@ namespace BallSort
         /// <summary>Whether the lid should be open now: active and not completed, or balls passing through it.</summary>
         public bool WantsOpen => (active && !Host.Bottle.IsCompleted) || passing > 0 || exitHolds > 0;
 
-        public bool IsHoldingForBalls => passing > 0 || exitHolds > 0;
 
         private void Awake()
         {

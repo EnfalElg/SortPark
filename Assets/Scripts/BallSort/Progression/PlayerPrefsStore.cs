@@ -28,8 +28,6 @@ namespace BallSort
 
         public static IKeyValueStore Current => developerSession ?? testOverride ?? new PlayerPrefsStore();
 
-        /// <summary>A developer test session (Level Selector) is running: reads go to the save, writes stay in memory.</summary>
-        public static bool IsDeveloperSession => developerSession != null;
 
         /// <summary>
         /// Developer test session: from now on every write (coins, lives, boosters, progress) stays in memory, so testing

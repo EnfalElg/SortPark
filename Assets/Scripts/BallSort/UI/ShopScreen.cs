@@ -51,7 +51,6 @@ namespace BallSort
 
         public IReadOnlyList<Button> BuyButtons => buyButtons;
 
-        public string LastRequestedProduct { get; private set; }
 
         public string ToastText =>
             toast != null && toast.gameObject.activeSelf
@@ -117,27 +116,6 @@ namespace BallSort
             BoosterCards(list);
 
             
-        }
-
-        // Creates a regular UI Image without 9-slicing.
-        private static Image CreateBackground(
-            string objectName,
-            Transform parent,
-            Sprite sprite)
-        {
-            Image image = UiKit.Image(
-                objectName,
-                parent,
-                sprite
-            );
-
-            image.type = Image.Type.Simple;
-            image.preserveAspect = false;
-            image.raycastTarget = false;
-
-            UiKit.Stretch(image.rectTransform);
-
-            return image;
         }
 
         private void CoinRow(
@@ -278,171 +256,6 @@ namespace BallSort
             }
         }
 
-        private void BundleRow(
-            Transform list,
-            ShopSettings.Bundle bundle)
-        {
-            RectTransform row = MenuScreenKit.Row(
-                list,
-                bundle.title,
-                230f
-            );
-
-            CreateBackground(
-                "Background",
-                row,
-                settings.RowSprite
-            );
-
-            float x = 26f;
-
-            if (bundle.coins > 0)
-            {
-                Image coins = UiKit.Image(
-                    "Coins",
-                    row,
-                    settings.CoinStack
-                );
-
-                UiKit.Place(
-                    coins.rectTransform,
-                    new Vector2(0f, 0.5f),
-                    new Vector2(0f, 0.5f),
-                    new Vector2(x, 0f),
-                    new Vector2(130f, 130f)
-                );
-
-                x += 130f;
-
-                Text plus = UiKit.Text(
-                    "Plus",
-                    row,
-                    font,
-                    "+",
-                    60,
-                    MenuScreenKit.Ink
-                );
-
-                UiKit.Place(
-                    plus.rectTransform,
-                    new Vector2(0f, 0.5f),
-                    new Vector2(0f, 0.5f),
-                    new Vector2(x, 0f),
-                    new Vector2(50f, 80f)
-                );
-
-                x += 50f;
-            }
-
-            foreach (BoosterKind kind in bundle.boosters)
-            {
-                Image icon = UiKit.Image(
-                    kind.ToString(),
-                    row,
-                    settings.BoosterIcon(kind)
-                );
-
-                UiKit.Place(
-                    icon.rectTransform,
-                    new Vector2(0f, 0.5f),
-                    new Vector2(0f, 0.5f),
-                    new Vector2(x, 0f),
-                    new Vector2(110f, 110f)
-                );
-
-                x += 116f;
-            }
-
-            Text title = UiKit.Text(
-                "Title",
-                row,
-                font,
-                bundle.title,
-                44,
-                MenuScreenKit.Ink,
-                TextAnchor.MiddleLeft
-            );
-
-            UiKit.Place(
-                title.rectTransform,
-                new Vector2(0f, 1f),
-                new Vector2(0f, 1f),
-                new Vector2(Mathf.Max(x + 10f, 420f), -20f),
-                new Vector2(560f, 70f)
-            );
-
-            Image badge = UiKit.Image(
-                "Discount",
-                row,
-                settings.DiscountBadge
-            );
-
-            UiKit.Place(
-                badge.rectTransform,
-                new Vector2(1f, 0f),
-                new Vector2(1f, 0f),
-                new Vector2(-470f, 18f),
-                new Vector2(120f, 114f)
-            );
-
-            UiKit.Stretch(
-                UiKit.Text(
-                    "Text",
-                    badge.transform,
-                    font,
-                    bundle.discount,
-                    30,
-                    MenuScreenKit.Ink
-                ).rectTransform
-            );
-
-            Text oldPrice = UiKit.Text(
-                "OldPrice",
-                row,
-                font,
-                bundle.oldPrice,
-                38,
-                new Color(0.45f, 0.25f, 0.4f)
-            );
-
-            UiKit.Place(
-                oldPrice.rectTransform,
-                new Vector2(1f, 0f),
-                new Vector2(1f, 0f),
-                new Vector2(-320f, 40f),
-                new Vector2(170f, 70f)
-            );
-
-            Image strike = UiKit.Image(
-                "Strike",
-                oldPrice.transform,
-                null,
-                new Color(0.85f, 0.15f, 0.2f)
-            );
-
-            strike.preserveAspect = false;
-
-            UiKit.Place(
-                strike.rectTransform,
-                new Vector2(0.5f, 0.5f),
-                new Vector2(0.5f, 0.5f),
-                Vector2.zero,
-                new Vector2(150f, 5f)
-            );
-
-            strike.rectTransform.localRotation =
-                Quaternion.Euler(0f, 0f, 8f);
-
-            PriceButton(
-                row,
-                bundle.price,
-                bundle.productId,
-                new Vector2(-26f, 22f),
-                new Vector2(290f, 110f),
-                new Vector2(1f, 0f)
-            );
-        }
-
         private void PriceButton(
             Transform parent,
             string price,
@@ -500,7 +313,6 @@ namespace BallSort
         // Dummy purchase: no payment and no rewards.
         public void Buy(string productId)
         {
-            LastRequestedProduct = productId;
 
             toast = MenuScreenKit.Toast(
                 transform,

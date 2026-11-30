@@ -1,4 +1,3 @@
-
 using System;
 using System.Collections.Generic;
 
@@ -41,13 +40,10 @@ namespace BallSort
         private readonly Action undoCompletedHandler;
         private readonly Predicate<Bottle> canSelect;
 
-        private readonly HashSet<BottleView> closingLids =
-            new HashSet<BottleView>();
+        private readonly HashSet<BottleView> closingLids = new HashSet<BottleView>();
 
         private State state = State.Idle;
-
         private BottleView selected;
-
         private List<BallView> selectedGroup = new List<BallView>();
 
         // Committed moves still playing out, and the bottles they hold.
@@ -118,8 +114,7 @@ namespace BallSort
         /// <summary>Something is animating: the selection, an Undo, an exclusive action, or a move playing out.</summary>
         public bool IsBusy => state == State.Animating || activeMoves.Count > 0;
 
-        public bool CanUndo =>
-            session.CanUndo && IsReadyForExclusive;
+        public bool CanUndo => session.CanUndo && IsReadyForExclusive;
 
         /// <summary>Undo and exclusive actions may start: no move is playing out and the selection is at rest.</summary>
         public bool IsReadyForExclusive =>
@@ -136,20 +131,10 @@ namespace BallSort
             IKeyActivationPresenter keyPresenter = null,
             IMoveFollowUp followUp = null)
         {
-            this.session = session ??
-                throw new ArgumentNullException(nameof(session));
-
-            this.boardView = boardView
-                ? boardView
-                : throw new ArgumentNullException(nameof(boardView));
-
-            this.animator = animator
-                ? animator
-                : throw new ArgumentNullException(nameof(animator));
-
-            this.input = input
-                ? input
-                : throw new ArgumentNullException(nameof(input));
+            this.session = session ?? throw new ArgumentNullException(nameof(session));
+            this.boardView = boardView ? boardView : throw new ArgumentNullException(nameof(boardView));
+            this.animator = animator ? animator : throw new ArgumentNullException(nameof(animator));
+            this.input = input ? input : throw new ArgumentNullException(nameof(input));
 
             liftCompletedHandler = HandleLiftCompleted;
             dropCompletedHandler = HandleDropCompleted;
@@ -166,8 +151,7 @@ namespace BallSort
 
         public void Dispose()
         {
-            if (input != null)
-                input.Tapped -= HandleTap;
+            if (input != null) input.Tapped -= HandleTap;
             CancelMoves(); // the level is gone: a tween finishing late must not touch it
         }
 
@@ -182,7 +166,6 @@ namespace BallSort
         public void Resync()
         {
             ClearSelection();
-
             CancelMoves();
             followUpGeneration++;
 
@@ -195,37 +178,27 @@ namespace BallSort
             undoGates.Clear();
 
             boardView.SnapAllToModel();
-
             state = State.Idle;
-
             Resynced?.Invoke();
-
             session.ResetPresentation();
         }
 
         public bool TryUndo()
         {
-            if (!CanUndo)
-                return false;
-
+            if (!CanUndo) return false;
             RunAfterSelection(StartUndo);
             return true;
         }
 
         public bool TryRunExclusive(Action<Action> animation)
         {
-            if (animation == null)
-                throw new ArgumentNullException(nameof(animation));
-
-            if (!IsReadyForExclusive)
-                return false;
+            if (animation == null) throw new ArgumentNullException(nameof(animation));
+            if (!IsReadyForExclusive) return false;
 
             RunAfterSelection(() =>
             {
                 state = State.Animating;
-
                 session.BeginPresentation();
-
                 animation(exclusiveCompletedHandler);
             });
 
@@ -247,17 +220,14 @@ namespace BallSort
 
         private void HandleExclusiveCompleted()
         {
-            if (state != State.Animating)
-                return;
-
+            if (state != State.Animating) return;
             state = State.Idle;
             session.EndPresentation();
         }
 
         private void StartUndo()
         {
-            if (!session.CanUndo)
-                return;
+            if (!session.CanUndo) return;
 
             session.BeginPresentation();
 
@@ -271,11 +241,9 @@ namespace BallSort
             boardView.SyncBallAppearances();
             followUp?.OnModelChanged(null);
 
-            foreach (BottleView changed
-                     in boardView.SyncBottleStatesAfterUndo())
+            foreach (BottleView changed in boardView.SyncBottleStatesAfterUndo())
             {
-                if (closingLids.Remove(changed))
-                    session.EndPresentation();
+                if (closingLids.Remove(changed)) session.EndPresentation();
             }
 
             state = State.Animating;
@@ -287,96 +255,50 @@ namespace BallSort
             }
         }
 
-        private bool PlayUndoAnimation(
-            List<BallRelocation> relocations)
+        // Animates the relocations as one group per (source, destination) pair; false when they can't be shown as
+        // stacked groups (the caller then snaps the views).
+        private bool PlayUndoAnimation(List<BallRelocation> relocations)
         {
             var groups = new List<List<BallRelocation>>();
-
             foreach (BallRelocation r in relocations)
             {
-                List<BallRelocation> last =
-                    groups.Count > 0
-                        ? groups[groups.Count - 1]
-                        : null;
-
-                if (last != null &&
-                    last[0].FromBottleId == r.FromBottleId &&
-                    last[0].ToBottleId == r.ToBottleId)
-                {
+                List<BallRelocation> last = groups.Count > 0 ? groups[groups.Count - 1] : null;
+                if (last != null && last[0].FromBottleId == r.FromBottleId && last[0].ToBottleId == r.ToBottleId)
                     last.Add(r);
-                }
                 else
-                {
-                    groups.Add(
-                        new List<BallRelocation> { r }
-                    );
-                }
+                    groups.Add(new List<BallRelocation> { r });
             }
 
-            if (groups.Count == 0)
-                return false;
+            if (groups.Count == 0) return false;
 
             foreach (List<BallRelocation> group in groups)
             {
-                Bottle from = boardView
-                    .GetBottleView(group[0].FromBottleId)
-                    .Bottle;
-
+                Bottle from = boardView.GetBottleView(group[0].FromBottleId).Bottle;
                 for (int k = 0; k < group.Count; k++)
                 {
-                    if (group[k].FromSlot !=
-                        from.Count + group.Count - 1 - k)
-                    {
-                        return false;
-                    }
-
-                    if (group[k].ToSlot !=
-                        group[0].ToSlot + k)
-                    {
-                        return false;
-                    }
+                    if (group[k].FromSlot != from.Count + group.Count - 1 - k) return false;
+                    if (group[k].ToSlot != group[0].ToSlot + k) return false;
                 }
             }
 
-            var landed = new GroupCountdown(
-                groups.Count,
-                undoCompletedHandler
-            );
-
+            var landed = new GroupCountdown(groups.Count, undoCompletedHandler);
             int generation = ++undoGeneration;
 
             foreach (List<BallRelocation> group in groups)
             {
-                BottleView fromView = boardView.GetBottleView(
-                    group[0].FromBottleId
-                );
-
-                BottleView toView = boardView.GetBottleView(
-                    group[0].ToBottleId
-                );
+                BottleView fromView = boardView.GetBottleView(group[0].FromBottleId);
+                BottleView toView = boardView.GetBottleView(group[0].ToBottleId);
 
                 var moving = new List<BallView>(group.Count);
-
                 foreach (BallRelocation r in group)
                 {
-                    session.Board.TryGetBall(
-                        r.BallId,
-                        out Ball ball
-                    );
-
+                    session.Board.TryGetBall(r.BallId, out Ball ball);
                     moving.Add(boardView.GetBallView(ball));
                 }
 
                 int toSlot = group[0].ToSlot;
 
-                void Play() => animator.PlayUndoTransfer(
-                    moving,
-                    fromView,
-                    toView,
-                    StackViews(toView.Bottle),
-                    toSlot,
-                    landed.Signal
-                );
+                void Play() => animator.PlayUndoTransfer(moving, fromView, toView, StackViews(toView.Bottle), toSlot, landed.Signal);
 
                 // A bottle with its own lid (Color Reader): the balls leave only once it is open enough.
                 IBottleMouthGate gate = fromView.MouthGate;
@@ -389,8 +311,7 @@ namespace BallSort
                 undoGates.Add(gate);
                 gate.OpenForExit(() =>
                 {
-                    if (generation == undoGeneration)
-                        Play();
+                    if (generation == undoGeneration) Play();
                 });
             }
 
@@ -445,10 +366,7 @@ namespace BallSort
                 return;
             }
 
-            bool acceptingInput =
-                session.AcceptsInput &&
-                (state == State.Idle ||
-                 state == State.SourceSelected);
+            bool acceptingInput = session.AcceptsInput && (state == State.Idle || state == State.SourceSelected);
 
             if (acceptingInput && !overUI && TapFilter != null &&
                 !TapFilter(selected != null ? selected.Bottle : null, tapped != null ? tapped.Bottle : null))
@@ -457,13 +375,8 @@ namespace BallSort
                 return;
             }
 
-            TapAction action = TapRules.Decide(
-                acceptingInput,
-                overUI,
-                selected != null ? selected.Bottle : null,
-                tapped != null ? tapped.Bottle : null,
-                canSelect
-            );
+            TapAction action = TapRules.Decide(acceptingInput, overUI, selected != null ? selected.Bottle : null,
+                                               tapped != null ? tapped.Bottle : null, canSelect);
 
             // A bottle picked up, a destination chosen, or a selection put back: one light tick.
             if (action != TapAction.Ignore) Haptics.Tap();
@@ -496,30 +409,16 @@ namespace BallSort
         private void Select(BottleView source)
         {
             Bottle bottle = source.Bottle;
-
             int groupSize = MovePlanner.CountTopGroup(bottle);
 
             selectedGroup = new List<BallView>(groupSize);
-
             for (int k = 0; k < groupSize; k++)
-            {
-                selectedGroup.Add(
-                    boardView.GetBallView(
-                        bottle.GetBall(bottle.Count - 1 - k)
-                    )
-                );
-            }
+                selectedGroup.Add(boardView.GetBallView(bottle.GetBall(bottle.Count - 1 - k)));
 
             selected = source;
             state = State.Animating;
-
             SelectionChanged?.Invoke(bottle);
-
-            animator.PlayGroupLift(
-                selectedGroup,
-                source,
-                liftCompletedHandler
-            );
+            animator.PlayGroupLift(selectedGroup, source, liftCompletedHandler);
         }
 
         // ---------------------------------------------------------
@@ -533,16 +432,12 @@ namespace BallSort
             // The move holds its bottles (and linked ones) from now on; a linked bottle another move still holds makes the
             // tap wait like a tap on a reserved bottle.
             MoveFootprint footprint = MoveFootprint.Of(session.Board, source, destination.Bottle);
-            if (!reservations.TryReserve(footprint))
-                return;
+            if (!reservations.TryReserve(footprint)) return;
 
             // The move's presentation, registered before the commit so a terminal result waits for all of it.
             session.BeginPresentation();
 
-            MoveResult result = session.Execute(
-                source,
-                destination.Bottle
-            );
+            MoveResult result = session.Execute(source, destination.Bottle);
 
             if (!result.Succeeded)
             {
@@ -561,24 +456,14 @@ namespace BallSort
             move.BeginPart(); // the pour
 
             // Balls that will move to the destination.
-            var moving = new List<BallView>(
-                result.MovedBalls.Count
-            );
-
+            var moving = new List<BallView>(result.MovedBalls.Count);
             foreach (Ball ball in result.MovedBalls)
-            {
                 moving.Add(boardView.GetBallView(ball));
-            }
 
             // Balls that remain in the source after a partial move.
             var remaining = new List<BallView>();
-
-            for (int k = moving.Count;
-                 k < selectedGroup.Count;
-                 k++)
-            {
+            for (int k = moving.Count; k < selectedGroup.Count; k++)
                 remaining.Add(selectedGroup[k]);
-            }
 
             BottleView sourceView = selected;
             BottleView completedDestination = result.CompletedDestination ? destination : null;
@@ -588,7 +473,6 @@ namespace BallSort
             IReadOnlyList<Ball> reveals = result.RevealedBalls;
 
             TransferStarted?.Invoke(source, destination.Bottle);
-
             ClearSelection();
 
             // The selection is free again: another independent move may start while this one plays out.
@@ -597,28 +481,17 @@ namespace BallSort
             // Released buttons react as the balls depart.
             followUp?.OnModelChanged(footprint);
 
-            animator.PlayGroupTransfer(
-                moving,
-                remaining,
-                sourceView,
-                StackViews(source),
-                destination,
-                StackViews(destination.Bottle),
-                result.FirstDestinationSlot,
-                () => HandleTransferLanded(move, completedDestination, keys)
-            );
+            animator.PlayGroupTransfer(moving, remaining, sourceView, StackViews(source), destination,
+                                       StackViews(destination.Bottle), result.FirstDestinationSlot,
+                                       () => HandleTransferLanded(move, completedDestination, keys));
 
             // Mystery Reveal starts at once, alongside the pour.
             if (reveals != null && reveals.Count > 0)
-            {
                 PlayReveals(move, reveals);
-            }
 
             // The magazine's next ball rises while the taken one flies.
             if (boardView.TryGetMagazine(source, out MagazineBottleView magazine))
-            {
                 PlayMagazineAdvance(move, magazine, moving.Count > 0 ? moving[0] : null);
-            }
         }
 
         private void DropBack()
@@ -628,15 +501,8 @@ namespace BallSort
             dropFootprint = MoveFootprint.Of(session.Board, bottleView.Bottle);
 
             ClearSelection();
-
             state = State.Animating;
-
-            animator.PlayGroupReturn(
-                group,
-                StackViews(bottleView.Bottle),
-                bottleView,
-                dropCompletedHandler
-            );
+            animator.PlayGroupReturn(group, StackViews(bottleView.Bottle), bottleView, dropCompletedHandler);
         }
 
         private void ClearSelection()
@@ -647,21 +513,14 @@ namespace BallSort
             selected = null;
             selectedGroup = new List<BallView>();
 
-            if (hadSelection)
-                SelectionChanged?.Invoke(null);
+            if (hadSelection) SelectionChanged?.Invoke(null);
         }
 
         private List<BallView> StackViews(Bottle bottle)
         {
             var views = new List<BallView>(bottle.Count);
-
             for (int i = 0; i < bottle.Count; i++)
-            {
-                views.Add(
-                    boardView.GetBallView(bottle.GetBall(i))
-                );
-            }
-
+                views.Add(boardView.GetBallView(bottle.GetBall(i)));
             return views;
         }
 
@@ -698,8 +557,7 @@ namespace BallSort
         // the move, then the pour itself ends.
         private void HandleTransferLanded(MovePresentation move, BottleView completedDestination, IReadOnlyList<KeyActivation> keys)
         {
-            if (move.IsCancelled)
-                return;
+            if (move.IsCancelled) return;
 
             if (followUp != null)
             {
@@ -711,10 +569,8 @@ namespace BallSort
             if (keys != null && keys.Count > 0)
             {
                 move.BeginPart();
-                if (keyPresenter != null)
-                    keyPresenter.Play(keys, move.EndPart);
-                else
-                    move.EndPart();
+                if (keyPresenter != null) keyPresenter.Play(keys, move.EndPart);
+                else move.EndPart();
             }
 
             TransferCompleted?.Invoke(move.Source, move.Destination);
@@ -723,17 +579,13 @@ namespace BallSort
             if (completedDestination != null)
             {
                 session.BeginPresentation();
-
                 closingLids.Add(completedDestination);
 
                 // The bottle has just become completed (set only on that transition): with its light effect.
                 AudioManager.Play(SoundEffect.BottleComplete);
                 completedDestination.PlayCompletion(() =>
                 {
-                    if (closingLids.Remove(completedDestination))
-                    {
-                        session.EndPresentation();
-                    }
+                    if (closingLids.Remove(completedDestination)) session.EndPresentation();
                 });
             }
 
@@ -758,9 +610,7 @@ namespace BallSort
             var allDone = new GroupCountdown(reveals.Count, move.EndPart);
 
             foreach (Ball ball in reveals)
-            {
                 boardView.PlayReveal(ball, allDone.Signal);
-            }
         }
 
         // ---------------------------------------------------------
@@ -777,10 +627,7 @@ namespace BallSort
         // TEST SUPPORT
         // ---------------------------------------------------------
 
-        internal void SimulateTap(BottleView tapped)
-        {
-            HandleTap(tapped, false);
-        }
+        internal void SimulateTap(BottleView tapped) => HandleTap(tapped, false);
 
         internal BottleView SelectedBottle => selected;
 
@@ -804,22 +651,16 @@ namespace BallSort
 
             public readonly Action Signal;
 
-            public GroupCountdown(
-                int count,
-                Action done)
+            public GroupCountdown(int count, Action done)
             {
                 pending = count;
                 this.done = done;
-
                 Signal = HandleSignal;
             }
 
             private void HandleSignal()
             {
-                if (--pending == 0)
-                {
-                    done?.Invoke();
-                }
+                if (--pending == 0) done?.Invoke();
             }
         }
     }

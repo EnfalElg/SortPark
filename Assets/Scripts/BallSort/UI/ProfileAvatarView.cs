@@ -15,21 +15,12 @@ namespace BallSort
         [Tooltip("Show the saved profile's avatar and frame, refreshed whenever the profile is saved.")]
         [SerializeField] private bool followSavedProfile;
 
-        private Image mask;
         private Image avatar;
         private AspectRatioFitter avatarFit;
         private Image frame;
 
         public Sprite AvatarSprite => avatar != null ? avatar.sprite : null;
         public Sprite FrameSprite => frame != null ? frame.sprite : null;
-        public Image FrameImage
-        {
-            get
-            {
-                Build();
-                return frame;
-            }
-        }
 
         /// <summary>A new view filling <paramref name="parent"/> (code-built UI).</summary>
         public static ProfileAvatarView Create(RectTransform parent, string name = "Avatar")
@@ -79,7 +70,7 @@ namespace BallSort
             Sprite maskSprite = catalog != null ? catalog.AvatarMask : null;
 
             // Rounded clip inside the frame's ring.
-            mask = UiKit.Image("Clip", root, maskSprite, Color.white);
+            Image mask = UiKit.Image("Clip", root, maskSprite, Color.white);
             mask.preserveAspect = false;
             RectTransform clip = mask.rectTransform;
             clip.anchorMin = new Vector2(inset, inset);

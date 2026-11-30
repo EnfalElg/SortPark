@@ -56,7 +56,6 @@ namespace BallSort
 
         public IReadOnlyList<ColorSequence> Sequences => sequences;
         public float BottleWidthPixels => bottleWidthPixels;
-        public Vector2 ClosedSizePixels => closedSizePixels;
         public float PixelsPerUnit => pixelsPerUnit;
         public int SortingOrder => sortingOrder;
         public float FrameDuration => frameDuration;
@@ -89,8 +88,6 @@ namespace BallSort
             return new CurtainFootprint(closedSizePixels.x * scale, closedSizePixels.y * scale);
         }
 
-        /// <summary>Total opening time: every frame shown for its duration, the pause, then the rise.</summary>
-        public float OpeningDuration(int frameCount) => Mathf.Max(1, frameCount) * frameDuration + riseDelay + riseDuration;
 
 #if UNITY_EDITOR
         /// <summary>Editor (builder) only: assigns the artwork and its measured layout.</summary>

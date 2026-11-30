@@ -119,7 +119,7 @@ namespace BallSort
         }
 
         /// <summary>Slot indices grouped by y, uppermost row first.</summary>
-        public static List<List<int>> GroupRows(IReadOnlyList<LayoutSlot> slots, float rowTolerance)
+        private static List<List<int>> GroupRows(IReadOnlyList<LayoutSlot> slots, float rowTolerance)
         {
             var order = new List<int>(slots.Count);
             for (int i = 0; i < slots.Count; i++) order.Add(i);

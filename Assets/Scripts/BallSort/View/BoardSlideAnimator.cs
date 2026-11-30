@@ -49,7 +49,6 @@ namespace BallSort
             this.link = link;
         }
 
-        public int UnitCount => units.Count;
         public bool IsPlaying => sequence != null && sequence.IsActive();
 
         /// <summary>Groups the built board into slide units, ordered left to right by their laid-out position.</summary>

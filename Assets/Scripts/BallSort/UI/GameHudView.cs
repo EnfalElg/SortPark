@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace BallSort
 {
     /// <summary>
-    /// In-game HUD: Undo and Restart at the top, the Extra Bottle and Shuffle boosters at the bottom. No costs yet; the
-    /// Shuffle button shows the uses left.
+    /// In-game HUD: Undo and Restart at the top, the Extra Bottle and Shuffle boosters at the bottom. With the economy
+    /// on, each booster shows its inventory count or coin price; otherwise the Shuffle button shows the uses left.
     /// </summary>
     [DisallowMultipleComponent]
     public sealed class GameHudView : MonoBehaviour
@@ -97,15 +97,6 @@ namespace BallSort
             else badge.PriceText.text = price.ToString();
         }
 
-        public void HideBoosterBadges()
-        {
-            foreach (Badge badge in badges)
-            {
-                if (badge == null) continue;
-                badge.Count.gameObject.SetActive(false);
-                badge.Price.gameObject.SetActive(false);
-            }
-        }
 
         /// <summary>Whether the quantity (true) or the price (false) shows on <paramref name="kind"/>'s badge (tests).</summary>
         public bool BadgeShowsCount(BoosterKind kind) => badges[(int)kind] != null && badges[(int)kind].Count.gameObject.activeSelf;

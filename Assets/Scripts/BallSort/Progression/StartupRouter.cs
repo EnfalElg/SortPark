@@ -20,8 +20,6 @@ namespace BallSort
     {
         [SerializeField] private ProgressionSettings progression;
 
-        /// <summary>The scene the router decided to load on this launch.</summary>
-        public string RoutedTo { get; private set; }
 
         /// <summary>
         /// Where the app goes on launch: the gameplay scene while the current level is a playable onboarding level (or a
@@ -53,7 +51,6 @@ namespace BallSort
                 scene = menu;
             }
 
-            RoutedTo = scene;
             // The launch artwork covers the screen from the first frame; the iris opens once the destination has started.
             if (!SceneTransition.LoadFromCovered(scene)) SceneManager.LoadScene(scene);
         }

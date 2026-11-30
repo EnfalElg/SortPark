@@ -69,12 +69,7 @@ namespace BallSort
             }
         }
 
-        public RectTransform RootOf(MenuNavigation.Section section)
-        {
-            foreach (Page page in pages)
-                if (page != null && page.section == section) return page.root;
-            return null;
-        }
+        public RectTransform RootOf(MenuNavigation.Section section) => Find(section)?.root;
 
         /// <summary>Shows <paramref name="section"/>'s page. False while another switch runs, or when it's already shown.</summary>
         public bool Show(MenuNavigation.Section section, bool animate = true)

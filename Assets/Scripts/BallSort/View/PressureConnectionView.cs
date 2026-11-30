@@ -27,7 +27,6 @@ namespace BallSort
         private float pulse = 1f;
 
         public bool IsLit { get; private set; }
-        public float LightAmount => lightLevel * pulse;
         public SpriteRenderer Glow => glow;
         public SpriteRenderer Indicator => indicator;
 

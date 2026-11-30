@@ -348,11 +348,5 @@ namespace BallSort
         }
 #endif
 
-        /// <summary>Tests: replaces the content lists.</summary>
-        internal void SetContent(List<LevelGuide> guides, List<BlockerIntro> intros)
-        {
-            if (guides != null) levelGuides = guides;
-            if (intros != null) blockerIntros = intros;
-        }
     }
 }

@@ -268,26 +268,18 @@ namespace BallSort
         // Layout is never changed for an indicator; when the JSON positions leave no room for it, say so.
         private void ReportColorReaderOverlaps(string levelId, Camera fitCamera)
         {
-            float halfHeight = fitCamera.orthographicSize;
-            float halfWidth = halfHeight * fitCamera.aspect;
-            Vector3 center = fitCamera.transform.position;
-
             foreach (ColorReaderController reader in colorReaders)
             {
                 Bounds indicator = reader.Indicator.Bounds;
                 indicator.center = new Vector3(indicator.center.x, indicator.center.y, 0f);
                 indicator.size = new Vector3(indicator.size.x, indicator.size.y, 1f);
-                if (indicator.min.x < center.x - halfWidth || indicator.max.x > center.x + halfWidth ||
-                    indicator.min.y < center.y - halfHeight || indicator.max.y > center.y + halfHeight)
+                if (ExtendsPastScreen(indicator, fitCamera))
                     Debug.LogWarning($"Level '{levelId}' layout: the Color Reader indicator of '{reader.Reader.BottleId}' extends past the screen edge.", levelJson);
 
                 foreach (BottleView other in boardView.BottleViews)
                 {
                     if (other == reader.Host) continue;
-                    Vector3 bottom = other.transform.position;
-                    var body = new Bounds(new Vector3(bottom.x, (bottom.y + other.MouthPosition.y) * 0.5f, 0f),
-                                          new Vector3(other.Width, other.MouthPosition.y - bottom.y, 1f));
-                    if (indicator.Intersects(body))
+                    if (indicator.Intersects(BodyBounds(other)))
                         Debug.LogWarning($"Level '{levelId}' layout: the Color Reader indicator of '{reader.Reader.BottleId}' overlaps bottle " +
                                          $"'{other.Bottle.Id}'. Leave about two bottle widths free to the right of a Color Reader.", levelJson);
                 }
@@ -305,16 +297,11 @@ namespace BallSort
         // the artwork reaches past the screen; the positions are never changed for it.
         private void ReportMagazineOverlaps(string levelId, Camera fitCamera)
         {
-            float halfHeight = fitCamera.orthographicSize;
-            float halfWidth = halfHeight * fitCamera.aspect;
-            Vector3 center = fitCamera.transform.position;
-
             foreach (MagazineBottleView magazine in boardView.Magazines)
             {
                 BottleView host = boardView.GetBottleView(magazine.Bottle.Id);
                 Bounds bounds = BodyBounds(host);
-                if (bounds.min.x < center.x - halfWidth || bounds.max.x > center.x + halfWidth ||
-                    bounds.min.y < center.y - halfHeight || bounds.max.y > center.y + halfHeight)
+                if (ExtendsPastScreen(bounds, fitCamera))
                     Debug.LogWarning($"Level '{levelId}' layout: Magazine Bottle '{magazine.Bottle.Id}' extends past the screen edge.", levelJson);
 
                 foreach (BottleView other in boardView.BottleViews)
@@ -331,15 +318,10 @@ namespace BallSort
         private void ReportPressureButtonLayout(string levelId, Camera fitCamera)
         {
             if (pressureButtons == null) return;
-            float halfHeight = fitCamera.orthographicSize;
-            float halfWidth = halfHeight * fitCamera.aspect;
-            Vector3 center = fitCamera.transform.position;
-
             foreach (PressureButtonsView.Pair pair in pressureButtons.Pairs)
             {
                 Bounds bounds = pair.Button.AssemblyBounds;
-                if (bounds.min.x < center.x - halfWidth || bounds.max.x > center.x + halfWidth ||
-                    bounds.min.y < center.y - halfHeight || bounds.max.y > center.y + halfHeight)
+                if (ExtendsPastScreen(bounds, fitCamera))
                     Debug.LogWarning($"Level '{levelId}' layout: Pressure Button '{pair.Model.Id}' extends past the screen edge.", levelJson);
 
                 foreach (BottleView other in boardView.BottleViews)
@@ -349,6 +331,16 @@ namespace BallSort
                                      "the assembly is about 2.9 bottle widths wide, so move them apart in the level data.", levelJson);
                 }
             }
+        }
+
+        // Whether the bounds reach past the visible area of the (orthographic) fit camera.
+        private static bool ExtendsPastScreen(Bounds bounds, Camera fitCamera)
+        {
+            float halfHeight = fitCamera.orthographicSize;
+            float halfWidth = halfHeight * fitCamera.aspect;
+            Vector3 center = fitCamera.transform.position;
+            return bounds.min.x < center.x - halfWidth || bounds.max.x > center.x + halfWidth ||
+                   bounds.min.y < center.y - halfHeight || bounds.max.y > center.y + halfHeight;
         }
 
         private static Bounds BodyBounds(BottleView bottle)

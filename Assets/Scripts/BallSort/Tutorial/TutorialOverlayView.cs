@@ -594,14 +594,6 @@ namespace BallSort
         /// <summary>Number of sprites in the current illustration (tests).</summary>
         public int IllustrationLayerCount => illustrationLayers.childCount;
 
-        /// <summary>The sprites of the current illustration, back to front (tests).</summary>
-        public List<Sprite> IllustrationSprites()
-        {
-            var result = new List<Sprite>();
-            foreach (Transform child in illustrationLayers)
-                if (child.TryGetComponent(out Image image)) result.Add(image.sprite);
-            return result;
-        }
 
         /// <summary>Canvas rect of each illustration layer's visible art (tests).</summary>
         public List<Rect> IllustrationVisibleRects { get; } = new List<Rect>();

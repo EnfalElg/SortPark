@@ -130,8 +130,6 @@ namespace BallSort
             return BoardFit.FitsAtScale(area.width, area.height, slots, minBottleSpacing, scale);
         }
 
-        public bool FillScreen => fillScreen;
-        public float MinScale => minScale;
 
         /// <summary>The gameplay area as layout bounds.</summary>
         public LayoutBounds GetGameplayBounds(Camera camera)

@@ -78,10 +78,8 @@ namespace BallSort
         public event Action Ready;
 
         internal TutorialDirector Director => director;
-        internal ProgressionSettings SerializedProgression => progression;
         internal ProgressionSettings Progression => ProgressionOverrideForTests != null ? ProgressionOverrideForTests : progression;
         internal TutorialSettings Tutorials => TutorialsOverrideForTests != null ? TutorialsOverrideForTests : tutorials;
-        internal LevelTransitionSettings Transitions => transitions;
         internal Button ExitButton => exitButton;
         internal ExitConfirmPanel ExitConfirm => exitConfirm;
 

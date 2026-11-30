@@ -29,6 +29,12 @@ namespace BallSort
         private SceneTransitionSettings settings;
         private Canvas canvas;
         private RawImage iris;
+        private static readonly int CenterId = Shader.PropertyToID("_Center");
+        private static readonly int AspectId = Shader.PropertyToID("_Aspect");
+        private static readonly int SoftnessId = Shader.PropertyToID("_Softness");
+        private static readonly int ColorId = Shader.PropertyToID("_Color");
+        private static readonly int RadiusId = Shader.PropertyToID("_Radius");
+
         private Material irisMaterial;
         private CanvasGroup loadingGroup;
         private Image loadingArt;
@@ -245,16 +251,16 @@ namespace BallSort
             float dx = Mathf.Max(center.x, 1f - center.x) * aspect;
             float dy = Mathf.Max(center.y, 1f - center.y);
             maxRadius = Mathf.Sqrt(dx * dx + dy * dy) + 0.01f;
-            irisMaterial.SetVector("_Center", new Vector4(center.x, center.y, 0f, 0f));
-            irisMaterial.SetFloat("_Aspect", aspect);
-            irisMaterial.SetFloat("_Softness", settings.Softness);
-            irisMaterial.SetColor("_Color", settings.IrisColor);
+            irisMaterial.SetVector(CenterId, new Vector4(center.x, center.y, 0f, 0f));
+            irisMaterial.SetFloat(AspectId, aspect);
+            irisMaterial.SetFloat(SoftnessId, settings.Softness);
+            irisMaterial.SetColor(ColorId, settings.IrisColor);
         }
 
         private void SetRadius(float value)
         {
             radius = Mathf.Max(0f, value);
-            if (irisMaterial != null) irisMaterial.SetFloat("_Radius", float.IsPositiveInfinity(radius) ? 100f : radius);
+            if (irisMaterial != null) irisMaterial.SetFloat(RadiusId, float.IsPositiveInfinity(radius) ? 100f : radius);
         }
 
         private void OnDestroy()

@@ -42,7 +42,7 @@ namespace BallSort
         private Camera worldCamera;
         private TransferController transfers;
         private SpriteRenderer overlay;
-        private System.Random random = new System.Random();
+        private readonly System.Random random = new System.Random();
 
         // A bottle being shuffled: its rest transform, and each ball's way from its old to its new slot (bottle-local).
         private sealed class Shaken
@@ -77,8 +77,6 @@ namespace BallSort
             }
         }
 
-        /// <summary>Whether <paramref name="renderer"/> is lifted above the overlay right now.</summary>
-        public bool IsLifted(Renderer renderer) => liftedRenderers.ContainsKey(renderer);
 
         public void Initialize(ShuffleBoosterSettings settings, BoardView boardView, Camera worldCamera, TransferController transfers)
         {
@@ -94,8 +92,6 @@ namespace BallSort
             overlay.gameObject.SetActive(false);
         }
 
-        /// <summary>Seeds the sparkle placement (tests).</summary>
-        internal void SetRandom(System.Random value) => random = value ?? new System.Random();
 
         private void OnDestroy()
         {

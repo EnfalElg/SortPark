@@ -39,7 +39,7 @@ namespace BallSort
             return false;
         }
 
-        public bool IsReader(Bottle bottle) => bottle != null && readersByBottle.ContainsKey(bottle.Id);
+        private bool IsReader(Bottle bottle) => bottle != null && readersByBottle.ContainsKey(bottle.Id);
 
         public bool CanSelect(Bottle source) => !IsReader(source) && inner.CanSelect(source);
 

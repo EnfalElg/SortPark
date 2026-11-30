@@ -34,8 +34,6 @@ namespace BallSort
         [Range(0f, 0.5f)] [SerializeField] private float swayDistance = 0.05f;
         [Tooltip("Wobbles per second.")]
         [Min(0.1f)] [SerializeField] private float shakeFrequency = 3.6f;
-        [Tooltip("Delay between consecutive bottles starting to shake.")]
-        [Min(0f)] [SerializeField] private float shakeStagger = 0.05f;
         [Tooltip("Squash and stretch of the bottle while shaking (0 = none).")]
         [Range(0f, 0.2f)] [SerializeField] private float squashIntensity = 0.035f;
         [Tooltip("How the shake ramps up to full strength.")]
@@ -81,7 +79,6 @@ namespace BallSort
         public float ShakeRotation => shakeRotation;
         public float SwayDistance => swayDistance;
         public float ShakeFrequency => shakeFrequency;
-        public float ShakeStagger => shakeStagger;
         public float SquashIntensity => squashIntensity;
         public Ease ShakeEase => shakeEase;
         public float SettleDuration => settleDuration;

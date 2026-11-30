@@ -10,7 +10,7 @@ namespace BallSort
     /// the close button. While shown, its full-screen dim blocks gameplay taps (<see cref="BottleInput"/> ignores
     /// pointers over UI).
     ///
-    /// Vibration and Notifications have no system in the project yet and are shown in their off (grey) state only.
+    /// Vibration is a <see cref="HapticsToggleButton"/>; Notifications has no system and is shown in its off (grey) state only.
     /// Support / Terms of Service / Privacy Policy open their URL when one is set in the Inspector, otherwise do nothing.
     /// </summary>
     [DisallowMultipleComponent]

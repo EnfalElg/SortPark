@@ -81,7 +81,6 @@ namespace BallSort
 
         public float ActiveScale => activeScale;
         public float InactiveScale => inactiveScale;
-        public float SelectDuration => selectDuration;
 
         public RectTransform TabFor(Section section) =>
             section == Section.Shop ? shopTab : section == Section.Home ? homeTab : leaderboardTab;
@@ -92,8 +91,6 @@ namespace BallSort
         /// <summary>The selection animation is running.</summary>
         public bool IsAnimating => selectTween != null && selectTween.IsActive();
 
-        /// <summary>The scene requested by the last tap in scene mode (tests).</summary>
-        public string RequestedScene { get; private set; }
 
         private void Awake()
         {
@@ -127,7 +124,6 @@ namespace BallSort
 
             string scene = SceneFor(section);
             if (scene == SceneManager.GetActiveScene().name) return;
-            RequestedScene = scene;
             if (!SceneTransition.TryLoad(scene) && Application.CanStreamedLevelBeLoaded(scene)) SceneManager.LoadScene(scene);
         }
 
@@ -329,17 +325,6 @@ namespace BallSort
         /// <summary>Editor (setup tool) only.</summary>
         public void SetPages(MenuPages value) => pages = value;
 
-        /// <summary>Editor (setup tool) only.</summary>
-        public void SetTabs(RectTransform shop, RectTransform home, RectTransform leaderboard,
-                            Sprite shopSprite, Sprite homeSprite, Sprite leaderboardSprite)
-        {
-            shopTab = shop;
-            homeTab = home;
-            leaderboardTab = leaderboard;
-            shopBackground = shopSprite;
-            homeBackground = homeSprite;
-            leaderboardBackground = leaderboardSprite;
-        }
 #endif
     }
 }

@@ -95,14 +95,16 @@ namespace BallSort
         {
             if (bottle == null || bottle.IsMagazine || bottle.IsPressureButton || Board.TryGetButtonControlling(bottle, out _)) return false;
             if (!planner.CanSelect(bottle)) return false;
-            var colors = new string[bottle.Count];
+            // Same answer as BottleShuffler.CanChange over the bottle's colors, without allocating: this runs every frame
+            // through the HUD's Shuffle button state.
+            bool twoColors = false;
             for (int i = 0; i < bottle.Count; i++)
             {
                 Ball ball = bottle.GetBall(i);
                 if (ball.IsHidden || ball.IsKey) return false;
-                colors[i] = ball.ColorId;
+                if (ball.ColorId != bottle.GetBall(0).ColorId) twoColors = true;
             }
-            return BottleShuffler.CanChange(colors);
+            return twoColors;
         }
 
         /// <summary>The bottles a shuffle would change now, in board order.</summary>

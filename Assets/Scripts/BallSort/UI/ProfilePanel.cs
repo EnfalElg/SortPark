@@ -98,12 +98,6 @@ namespace BallSort
             Show();
         }
 
-        private T Built<T>(T value)
-        {
-            EnsureBuilt();
-            return value;
-        }
-
         protected override void BuildContent(RectTransform panel)
         {
             RectTransform frame = UiKit.Stretch(UiKit.Rect("Frame", panel));

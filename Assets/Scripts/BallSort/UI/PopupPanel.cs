@@ -74,6 +74,13 @@ namespace BallSort
 
         protected virtual void OnDestroy() => Kill();
 
+        /// <summary>Returns <paramref name="value"/> once the panel is built (for lazily built members read by callers and tests).</summary>
+        protected T Built<T>(T value)
+        {
+            EnsureBuilt();
+            return value;
+        }
+
         protected void EnsureBuilt()
         {
             if (overlay != null) return;

@@ -23,7 +23,6 @@ namespace BallSort
 
         private int shown = -1;
 
-        public int ShownLevel => shown;
         public string Text => label != null ? label.text : null;
         public Sprite FrameSprite => frame != null ? frame.sprite : null;
         public bool IsVisible => frame != null && frame.gameObject.activeSelf;

@@ -94,7 +94,6 @@ namespace BallSort
             RefreshBoosterBadges();
         }
 
-        public bool EconomyEnabled => economyEnabled;
 
         private void RefreshBoosterBadges()
         {

@@ -143,7 +143,7 @@ namespace BallSort
         }
 
         /// <summary>The cabinet holding <paramref name="bottle"/>, if any (locked or not).</summary>
-        public bool TryGetCabinetOf(Bottle bottle, out Cabinet cabinet)
+        private bool TryGetCabinetOf(Bottle bottle, out Cabinet cabinet)
         {
             if (bottle != null) return cabinetByBottle.TryGetValue(bottle.Id, out cabinet);
             cabinet = null;
@@ -166,7 +166,7 @@ namespace BallSort
 
         public bool IsConsumed(int ballId) => consumedKeyIds.Contains(ballId);
 
-        public bool TryGetCurtain(Bottle bottle, out Curtain curtain)
+        private bool TryGetCurtain(Bottle bottle, out Curtain curtain)
         {
             if (bottle != null) return curtainByBottle.TryGetValue(bottle.Id, out curtain);
             curtain = null;

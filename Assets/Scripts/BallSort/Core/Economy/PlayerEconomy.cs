@@ -161,7 +161,6 @@ namespace BallSort
             }
         }
 
-        public bool HasFullLives => Lives >= rules.MaxLives;
 
         /// <summary>Seconds until the next life is restored; 0 when lives are full.</summary>
         public int SecondsUntilNextLife

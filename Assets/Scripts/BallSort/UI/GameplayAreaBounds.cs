@@ -73,8 +73,6 @@ namespace BallSort
             top = topEdge;
         }
 
-        /// <summary>Forgets the measurement (the HUD layout was changed at runtime).</summary>
-        public void Invalidate() => measured = false;
 
         private Canvas RootCanvas()
         {

@@ -86,7 +86,7 @@ namespace BallSort
 
         /// <summary>Whether Play can start the current level (always true without progression settings).</summary>
         public bool CurrentLevelAvailable =>
-            progression == null || progression.LevelExists(DeveloperLevelOverride.IsActive ? DeveloperLevelOverride.Level : NextLevel);
+            progression == null || progression.LevelExists(PlayLevel);
 
         public void RefreshLabel()
         {
@@ -116,7 +116,7 @@ namespace BallSort
             }
             if (!CurrentLevelAvailable)
             {
-                int current = NextLevel;
+                int current = PlayLevel;
                 Debug.LogWarning($"{name}: level {current} ({LevelCatalog.FileNameFor(current)}) is not available yet; Play is ignored.", this);
                 return;
             }

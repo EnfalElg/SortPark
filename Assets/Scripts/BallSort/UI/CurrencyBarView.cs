@@ -12,9 +12,9 @@ namespace BallSort
     {
         [SerializeField] private Text livesLabel;
         [SerializeField] private Text coinsLabel;
-        [Tooltip("Shown until a lives system sets it (placeholder; no lives system exists yet).")]
+        [Tooltip("Initial value shown until the economy presenter sets it.")]
         [Min(0)] [SerializeField] private int lives = 5;
-        [Tooltip("Shown until a currency system sets it (placeholder; no currency system exists yet).")]
+        [Tooltip("Initial value shown until the economy presenter sets it.")]
         [Min(0)] [SerializeField] private int coins = 510;
 
         public int Lives => lives;

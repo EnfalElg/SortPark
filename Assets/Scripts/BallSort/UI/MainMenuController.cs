@@ -133,7 +133,7 @@ namespace BallSort
                 OutOfLivesPopup.Show(canvas != null ? canvas : FindFirstObjectByType<Canvas>());
                 return;
             }
-            AudioManager.Play(SoundEffect.PlayButton); // the manager outlives the menu, so the tap plays to its end
+            AudioManager.Play(SoundEffect.PlayButton); // the clip clicks at once (no leading silence), before the iris closes
             if (!SceneTransition.TryLoad(gameScene)) SceneManager.LoadScene(gameScene);
         }
     }

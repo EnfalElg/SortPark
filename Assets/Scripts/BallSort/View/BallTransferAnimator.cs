@@ -157,13 +157,14 @@ namespace BallSort
         }
 
         /// <summary>
-        /// Cancel: every lifted group ball returns to its own slot, bottom-first, with landing reactions below.
-        /// <paramref name="stack"/> is the bottle's ball views, bottom to top.
+        /// Cancel: every lifted group ball returns to its own slot, bottom-first, with landing reactions below, and the
+        /// landing sound at each ball's first contact (as a transfer's balls have). <paramref name="stack"/> is the
+        /// bottle's ball views, bottom to top.
         /// </summary>
         public void PlayGroupReturn(IReadOnlyList<BallView> group, IReadOnlyList<BallView> stack, BottleView bottle, Action onComplete)
         {
             var completion = new Completion(group.Count, onComplete);
-            PlayReturn(group, stack, bottle, 0f, false, completion.Signal);
+            PlayReturn(group, stack, bottle, 0f, false, completion.Signal, landingSound: true);
         }
 
         /// <summary>
@@ -284,8 +285,10 @@ namespace BallSort
 
         // Returns lifted group balls (top-first list) to their slots, bottom-first. Optionally the top ball first
         // makes a small hop (partial transfer: it "tries" to follow, then settles back).
+        // With landingSound, each ball plays the landing sound at its first contact with its slot (a cancelled selection);
+        // the remainder of a partial transfer settles back silently, as it always has.
         private void PlayReturn(IReadOnlyList<BallView> group, IReadOnlyList<BallView> stack, BottleView bottle,
-                                float startDelay, bool hopTopBall, Action onBallSettled)
+                                float startDelay, bool hopTopBall, Action onBallSettled, bool landingSound = false)
         {
             ILandingSurface surface = bottle.GetComponent<ILandingSurface>();
             for (int k = 0; k < group.Count; k++)
@@ -314,6 +317,7 @@ namespace BallSort
                     float fall = FallDuration(startY - slot.y);
                     seq.Append(ball.transform.DOMove(slot, fall).SetEase(settings.FallEase));
                     seq.Join(ball.DOSquash(settings.FallStretch, fall).SetEase(settings.FallEase));
+                    if (landingSound) seq.AppendCallback(PlayLandSound); // first contact, before the bounce
                     LandOnSurface(seq, ball, surface, bottle, slotIndex, !isTop);
                     ball.PlayMotion(seq, () => bottle.GetSlotPosition(slotIndex), onBallSettled);
                     continue;
@@ -321,6 +325,7 @@ namespace BallSort
 
                 BallView restingBelow = isLowest && bottle.ShowsStack ? RestingBallBelow(stack, slotIndex) : null;
                 float impactTime = AppendFallAndSettle(seq, ball, restingBelow, startY, slot, pinned: !isTop);
+                if (landingSound) seq.InsertCallback(impactTime, PlayLandSound); // first contact, before the bounce
                 if (bottle.ShowsStack) InsertStackReaction(seq, stack, slotIndex, impactTime);
 
                 ball.PlayMotion(seq, slot, onBallSettled);

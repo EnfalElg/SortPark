@@ -20,12 +20,12 @@ namespace BallSort
 
         public bool IsEmpty => parts.Count == 0;
 
-        public void OnModelChanged()
+        public void OnModelChanged(MoveFootprint involved)
         {
-            foreach (IMoveFollowUp part in parts) part.OnModelChanged();
+            foreach (IMoveFollowUp part in parts) part.OnModelChanged(involved);
         }
 
-        public bool TryPlayAfterLanding(Action done)
+        public bool TryPlayAfterLanding(MoveFootprint involved, Action done)
         {
             int pending = 1; // released after every part has started, so a part finishing at once can't end it early
             void Signal()
@@ -36,7 +36,7 @@ namespace BallSort
             foreach (IMoveFollowUp part in parts)
             {
                 pending++;
-                if (part.TryPlayAfterLanding(Signal)) playing = true;
+                if (part.TryPlayAfterLanding(involved, Signal)) playing = true;
                 else pending--;
             }
             if (!playing) return false;

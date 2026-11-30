@@ -66,14 +66,15 @@ namespace BallSort
                 curtain.SnapToModel();
         }
 
-        public void OnModelChanged() { } // curtains only ever open, after the move has landed
+        public void OnModelChanged(MoveFootprint involved) { } // curtains only ever open, after the move has landed
 
-        public bool TryPlayAfterLanding(Action done)
+        public bool TryPlayAfterLanding(MoveFootprint involved, Action done)
         {
             var opening = new List<CurtainBottleView>();
             foreach (CurtainBottleView curtain in curtains)
             {
-                if (curtain.Model.IsOpen && curtain.ShowsClosed) opening.Add(curtain);
+                // Only the curtains this move opened (they are in its footprint); another move's open after its own landing.
+                if (curtain.Model.IsOpen && curtain.ShowsClosed && (involved == null || involved.Contains(curtain.Model.Bottle))) opening.Add(curtain);
             }
             if (opening.Count == 0) return false;
 

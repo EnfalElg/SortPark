@@ -6,21 +6,28 @@ namespace BallSort
 {
     /// <summary>
     /// Orchestrates player input, transfers, undo and exclusive animations.
-    /// Mystery Reveal runs concurrently with the transfer that exposes it.
-    /// Key Balls the move consumed are shown once the transfer has landed (burst, key flight, cabinet opening), by an
-    /// optional <see cref="IKeyActivationPresenter"/>.
-    /// A move out of a Magazine Bottle also plays the magazine's advance alongside the transfer: the next reserve ball
-    /// rises into the tube (or the empty magazine settles), so the new ball can't be picked up until it rests.
-    /// An optional <see cref="IMoveFollowUp"/> (Pressure Buttons) hears about every committed move and Undo, and plays
-    /// what follows once the balls have landed; input stays locked until it finishes.
-    /// Input remains locked until all of them finish (a cabinet counts as finished once its door has retracted).
+    ///
+    /// Moves play out concurrently when they are independent: a committed move reserves the bottles it involves
+    /// (<see cref="MoveFootprint"/> in <see cref="BottleReservations"/>) and is tracked as a <see cref="MovePresentation"/>
+    /// until everything it set off has finished; meanwhile any other bottle can be selected and moved. A reserved bottle
+    /// can't be picked up or poured into until its move is over (taps on it are ignored). The model is updated when a move
+    /// is committed, in tap order, so rules, history and win/loss never depend on animation timing.
+    ///
+    /// What belongs to a move: Mystery Reveals and a Magazine Bottle's advance run alongside its pour; Key Balls it
+    /// consumed are shown once it has landed (burst, key flight, cabinet opening) by an optional
+    /// <see cref="IKeyActivationPresenter"/>; an optional <see cref="IMoveFollowUp"/> (Pressure Buttons, curtains) hears
+    /// about the change and plays what follows the landing, for that move's bottles only.
+    ///
+    /// The selection (lift, put back), Undo and exclusive actions (boosters) still run one at a time: Undo and exclusive
+    /// actions need a stable board, so they wait until no move is playing.
     /// </summary>
     public sealed class TransferController : IDisposable
     {
+        // The selection and the one-at-a-time actions; committed moves are tracked separately (activeMoves).
         private enum State
         {
             Idle,
-            Animating,
+            Animating,      // a selection lifting or being put back, an Undo, or an exclusive action
             SourceSelected
         }
 
@@ -31,7 +38,6 @@ namespace BallSort
 
         private readonly Action liftCompletedHandler;
         private readonly Action dropCompletedHandler;
-        private readonly Action transferCompletedHandler;
         private readonly Action undoCompletedHandler;
         private readonly Predicate<Bottle> canSelect;
 
@@ -44,31 +50,20 @@ namespace BallSort
 
         private List<BallView> selectedGroup = new List<BallView>();
 
-        private Bottle lastSource;
-        private Bottle lastDestination;
-        private BottleView completedDestination;
+        // Committed moves still playing out, and the bottles they hold.
+        private readonly List<MovePresentation> activeMoves = new List<MovePresentation>();
+        private readonly BottleReservations reservations = new BottleReservations();
+        private readonly Action<MovePresentation> moveFinishedHandler;
 
-        // Transfer and Mystery Reveal can now run simultaneously.
-        private bool transferAnimationRunning;
-        private bool revealAnimationRunning;
-
-        // Key Balls consumed by the running transfer, shown after it lands; the generation drops callbacks of a
-        // presentation cancelled by a resync.
         private readonly IKeyActivationPresenter keyPresenter;
-        private IReadOnlyList<KeyActivation> pendingKeys;
-        private bool keyAnimationRunning;
-        private int keyGeneration;
 
-        // Magazine Bottle advance (next ball emerging / exhausting) of the running move; the generation drops its
-        // callback once a resync cancelled it.
-        private bool magazineAnimationRunning;
-        private int magazineGeneration;
-
-        // Follow-up after the balls of a move or Undo landed (Pressure Buttons); the generation drops a callback of a
-        // follow-up cancelled by a resync.
+        // Follow-up after the balls of an Undo or a put-back selection landed (Pressure Buttons); the generation drops a
+        // callback of a follow-up cancelled by a resync. A move's follow-up is a part of its presentation.
         private readonly IMoveFollowUp followUp;
         private int followUpGeneration;
-        private bool followUpRunning;
+
+        // The bottle (and its linked one) of the selection being put back.
+        private MoveFootprint dropFootprint;
 
         private Action afterDrop;
         private readonly Action exclusiveCompletedHandler;
@@ -120,13 +115,18 @@ namespace BallSort
             }
         }
 
-        public bool IsBusy => state == State.Animating;
+        /// <summary>Something is animating: the selection, an Undo, an exclusive action, or a move playing out.</summary>
+        public bool IsBusy => state == State.Animating || activeMoves.Count > 0;
 
         public bool CanUndo =>
             session.CanUndo && IsReadyForExclusive;
 
+        /// <summary>Undo and exclusive actions may start: no move is playing out and the selection is at rest.</summary>
         public bool IsReadyForExclusive =>
-            state == State.Idle || state == State.SourceSelected;
+            (state == State.Idle || state == State.SourceSelected) && activeMoves.Count == 0;
+
+        /// <summary>Whether <paramref name="bottle"/> takes part in a move still playing out (it can't be used until that ends).</summary>
+        public bool IsReserved(Bottle bottle) => reservations.IsReserved(bottle);
 
         public TransferController(
             GameSession session,
@@ -153,11 +153,11 @@ namespace BallSort
 
             liftCompletedHandler = HandleLiftCompleted;
             dropCompletedHandler = HandleDropCompleted;
-            transferCompletedHandler = HandleTransferCompleted;
             undoCompletedHandler = HandleUndoCompleted;
             exclusiveCompletedHandler = HandleExclusiveCompleted;
 
-            canSelect = session.CanSelect;
+            canSelect = bottle => !reservations.IsReserved(bottle) && session.CanSelect(bottle);
+            moveFinishedHandler = HandleMoveFinished;
             this.keyPresenter = keyPresenter;
             this.followUp = followUp;
 
@@ -168,25 +168,26 @@ namespace BallSort
         {
             if (input != null)
                 input.Tapped -= HandleTap;
+            CancelMoves(); // the level is gone: a tween finishing late must not touch it
+        }
+
+        // Every move stops listening and gives its bottles back.
+        private void CancelMoves()
+        {
+            foreach (MovePresentation move in activeMoves) move.Cancel();
+            activeMoves.Clear();
+            reservations.Clear();
         }
 
         public void Resync()
         {
             ClearSelection();
 
-            completedDestination = null;
-
-            transferAnimationRunning = false;
-            revealAnimationRunning = false;
-            keyAnimationRunning = false;
-            pendingKeys = null;
-            keyGeneration++;
-            magazineAnimationRunning = false;
-            magazineGeneration++;
+            CancelMoves();
             followUpGeneration++;
-            followUpRunning = false;
 
             afterDrop = null;
+            dropFootprint = null;
             closingLids.Clear();
 
             // The gates reset themselves on Resynced; pending lid-ready callbacks become stale.
@@ -268,7 +269,7 @@ namespace BallSort
 
             // Restore hidden Mystery Ball appearances immediately.
             boardView.SyncBallAppearances();
-            followUp?.OnModelChanged();
+            followUp?.OnModelChanged(null);
 
             foreach (BottleView changed
                      in boardView.SyncBottleStatesAfterUndo())
@@ -403,7 +404,7 @@ namespace BallSort
                 gate.EndExit();
             undoGates.Clear();
 
-            if (TryPlayFollowUp(() => { state = State.Idle; }))
+            if (TryPlayFollowUp(null, () => { state = State.Idle; }))
             {
                 session.EndPresentation();
                 return;
@@ -413,15 +414,15 @@ namespace BallSort
             session.EndPresentation();
         }
 
-        // Plays the follow-up of landed balls (registered as its own presentation); 'finished' runs when it is done,
-        // unless a resync cancelled it. False if there is nothing to play.
-        private bool TryPlayFollowUp(Action finished)
+        // Plays the follow-up of an Undo's or a put-back selection's landed balls (registered as its own presentation);
+        // 'finished' runs when it is done, unless a resync cancelled it. False if there is nothing to play.
+        private bool TryPlayFollowUp(MoveFootprint involved, Action finished)
         {
             if (followUp == null) return false;
 
             int generation = ++followUpGeneration;
             session.BeginPresentation();
-            bool playing = followUp.TryPlayAfterLanding(() =>
+            bool playing = followUp.TryPlayAfterLanding(involved, () =>
             {
                 if (generation != followUpGeneration) return;
                 session.EndPresentation();
@@ -435,6 +436,14 @@ namespace BallSort
         {
             // Any tap is an interaction: the waiting balls stop wiggling at once (and re-arm below if still selected).
             animator.StopIdleAttention();
+
+            // A bottle still taking part in a move can't be picked up or poured into until that move is over: the tap is
+            // ignored (the selection stays), which also makes repeated taps on a move's bottles harmless.
+            if (tapped != null && reservations.IsReserved(tapped.Bottle))
+            {
+                ArmIdleAttention();
+                return;
+            }
 
             bool acceptingInput =
                 session.AcceptsInput &&
@@ -521,7 +530,13 @@ namespace BallSort
         {
             Bottle source = selected.Bottle;
 
-            // Register transfer presentation before committing move.
+            // The move holds its bottles (and linked ones) from now on; a linked bottle another move still holds makes the
+            // tap wait like a tap on a reserved bottle.
+            MoveFootprint footprint = MoveFootprint.Of(session.Board, source, destination.Bottle);
+            if (!reservations.TryReserve(footprint))
+                return;
+
+            // The move's presentation, registered before the commit so a terminal result waits for all of it.
             session.BeginPresentation();
 
             MoveResult result = session.Execute(
@@ -531,10 +546,19 @@ namespace BallSort
 
             if (!result.Succeeded)
             {
+                reservations.Release(footprint);
                 session.EndPresentation();
                 DropBack();
                 return;
             }
+
+            // The bottles the commit freed (opened cabinets, curtains) are shown opening as part of this move.
+            footprint.AddFreedBy(session.Board, result);
+            reservations.TryReserve(footprint); // they were locked or covered, so no other move can hold them
+
+            var move = new MovePresentation(source, destination.Bottle, footprint, moveFinishedHandler);
+            activeMoves.Add(move);
+            move.BeginPart(); // the pour
 
             // Balls that will move to the destination.
             var moving = new List<BallView>(
@@ -557,14 +581,8 @@ namespace BallSort
             }
 
             BottleView sourceView = selected;
-
-            lastSource = source;
-            lastDestination = destination.Bottle;
-
-            completedDestination =
-                result.CompletedDestination
-                    ? destination
-                    : null;
+            BottleView completedDestination = result.CompletedDestination ? destination : null;
+            IReadOnlyList<KeyActivation> keys = result.KeyActivations;
 
             // Mystery Balls exposed by the committed move.
             IReadOnlyList<Ball> reveals = result.RevealedBalls;
@@ -573,22 +591,12 @@ namespace BallSort
 
             ClearSelection();
 
-            state = State.Animating;
-
-            // Track the two independent animations.
-            transferAnimationRunning = true;
-
-            revealAnimationRunning =
-                reveals != null && reveals.Count > 0;
-
-            // Key Balls the move consumed: shown once the transfer has landed.
-            pendingKeys = result.KeyActivations;
-            keyAnimationRunning = pendingKeys.Count > 0;
+            // The selection is free again: another independent move may start while this one plays out.
+            state = State.Idle;
 
             // Released buttons react as the balls depart.
-            followUp?.OnModelChanged();
+            followUp?.OnModelChanged(footprint);
 
-            // Start the transfer animation.
             animator.PlayGroupTransfer(
                 moving,
                 remaining,
@@ -597,21 +605,19 @@ namespace BallSort
                 destination,
                 StackViews(destination.Bottle),
                 result.FirstDestinationSlot,
-                transferCompletedHandler
+                () => HandleTransferLanded(move, completedDestination, keys)
             );
 
-            // NEW:
-            // Start Mystery Reveal immediately, without waiting
-            // for transfer landing or bounce animations.
-            if (revealAnimationRunning)
+            // Mystery Reveal starts at once, alongside the pour.
+            if (reveals != null && reveals.Count > 0)
             {
-                PlayReveals(reveals);
+                PlayReveals(move, reveals);
             }
 
             // The magazine's next ball rises while the taken one flies.
             if (boardView.TryGetMagazine(source, out MagazineBottleView magazine))
             {
-                PlayMagazineAdvance(magazine, moving.Count > 0 ? moving[0] : null);
+                PlayMagazineAdvance(move, magazine, moving.Count > 0 ? moving[0] : null);
             }
         }
 
@@ -619,6 +625,7 @@ namespace BallSort
         {
             BottleView bottleView = selected;
             List<BallView> group = selectedGroup;
+            dropFootprint = MoveFootprint.Of(session.Board, bottleView.Bottle);
 
             ClearSelection();
 
@@ -668,9 +675,11 @@ namespace BallSort
         {
             Action next = afterDrop;
             afterDrop = null;
+            MoveFootprint involved = dropFootprint;
+            dropFootprint = null;
 
             // A ball put back on a button presses it again; input (and a pending undo) waits for it.
-            if (TryPlayFollowUp(() =>
+            if (TryPlayFollowUp(involved, () =>
             {
                 state = State.Idle;
                 next?.Invoke();
@@ -685,139 +694,72 @@ namespace BallSort
         // TRANSFER COMPLETION
         // ---------------------------------------------------------
 
-        private void HandleTransferCompleted()
+        // The move's balls have landed: what follows the landing (button press, curtain opening, key activations) joins
+        // the move, then the pour itself ends.
+        private void HandleTransferLanded(MovePresentation move, BottleView completedDestination, IReadOnlyList<KeyActivation> keys)
         {
-            // Transfer landed, but Mystery Reveal or a key activation may still run.
-            transferAnimationRunning = false;
+            if (move.IsCancelled)
+                return;
 
-            // A ball that landed on a button presses it; input waits for it like for any animation of the move.
-            followUpRunning = true; // before playing: the follow-up may finish at once
-            if (!TryPlayFollowUp(() =>
+            if (followUp != null)
             {
-                followUpRunning = false;
-                if (!transferAnimationRunning && !revealAnimationRunning && !keyAnimationRunning &&
-                    !magazineAnimationRunning && state == State.Animating)
-                    state = State.Idle;
-            }))
-            {
-                followUpRunning = false;
+                move.BeginPart();
+                if (!followUp.TryPlayAfterLanding(move.Footprint, move.EndPart))
+                    move.EndPart();
             }
 
-            if (keyAnimationRunning)
+            if (keys != null && keys.Count > 0)
             {
-                PlayKeyActivations();
+                move.BeginPart();
+                if (keyPresenter != null)
+                    keyPresenter.Play(keys, move.EndPart);
+                else
+                    move.EndPart();
             }
-            else if (!revealAnimationRunning && !magazineAnimationRunning && !followUpRunning)
-            {
-                state = State.Idle;
-            }
 
-            TransferCompleted?.Invoke(
-                lastSource,
-                lastDestination
-            );
+            TransferCompleted?.Invoke(move.Source, move.Destination);
 
-            BottleView completed = completedDestination;
-            completedDestination = null;
-
-            // Keep original lid animation behavior.
-            if (completed != null)
+            // Keep original lid animation behavior: the completed bottle can't take part in a move anyway.
+            if (completedDestination != null)
             {
                 session.BeginPresentation();
 
-                closingLids.Add(completed);
+                closingLids.Add(completedDestination);
 
                 // The bottle has just become completed (set only on that transition): with its light effect.
                 AudioManager.Play(SoundEffect.BottleComplete);
-                completed.PlayCompletion(() =>
+                completedDestination.PlayCompletion(() =>
                 {
-                    if (closingLids.Remove(completed))
+                    if (closingLids.Remove(completedDestination))
                     {
                         session.EndPresentation();
                     }
                 });
             }
 
-            // Release the transfer presentation registration.
-            session.EndPresentation();
+            move.EndPart(); // the pour
         }
 
-        // ---------------------------------------------------------
-        // KEY BALLS
-        // ---------------------------------------------------------
-
-        private void PlayKeyActivations()
+        // Everything the move set off has finished: its bottles are free again, and a terminal result may now be shown.
+        private void HandleMoveFinished(MovePresentation move)
         {
-            IReadOnlyList<KeyActivation> keys = pendingKeys;
-            pendingKeys = null;
-            int generation = keyGeneration;
-
-            session.BeginPresentation();
-
-            void Opened()
-            {
-                if (generation != keyGeneration)
-                    return;
-
-                keyAnimationRunning = false;
-                session.EndPresentation();
-
-                if (!transferAnimationRunning &&
-                    !revealAnimationRunning &&
-                    !magazineAnimationRunning &&
-                    !followUpRunning &&
-                    state == State.Animating)
-                {
-                    state = State.Idle;
-                }
-            }
-
-            if (keyPresenter != null)
-                keyPresenter.Play(keys, Opened);
-            else
-                Opened();
+            activeMoves.Remove(move);
+            reservations.Release(move.Footprint);
+            session.EndPresentation();
         }
 
         // ---------------------------------------------------------
         // MYSTERY REVEAL
         // ---------------------------------------------------------
 
-        private void PlayReveals(
-            IReadOnlyList<Ball> reveals)
+        private void PlayReveals(MovePresentation move, IReadOnlyList<Ball> reveals)
         {
-            var allDone = new GroupCountdown(
-                reveals.Count,
-                HandleRevealsCompleted
-            );
+            move.BeginPart();
+            var allDone = new GroupCountdown(reveals.Count, move.EndPart);
 
             foreach (Ball ball in reveals)
             {
-                // Register every reveal independently.
-                session.BeginPresentation();
-
-                boardView.PlayReveal(
-                    ball,
-                    () =>
-                    {
-                        allDone.Signal();
-                        session.EndPresentation();
-                    }
-                );
-            }
-        }
-
-        private void HandleRevealsCompleted()
-        {
-            revealAnimationRunning = false;
-
-            // Unlock input only after every animation of the move finishes.
-            if (!transferAnimationRunning &&
-                !keyAnimationRunning &&
-                !magazineAnimationRunning &&
-                !followUpRunning &&
-                state == State.Animating)
-            {
-                state = State.Idle;
+                boardView.PlayReveal(ball, allDone.Signal);
             }
         }
 
@@ -825,30 +767,10 @@ namespace BallSort
         // MAGAZINE BOTTLE
         // ---------------------------------------------------------
 
-        private void PlayMagazineAdvance(MagazineBottleView magazine, BallView departing)
+        private void PlayMagazineAdvance(MovePresentation move, MagazineBottleView magazine, BallView departing)
         {
-            magazineAnimationRunning = true;
-            int generation = ++magazineGeneration;
-
-            session.BeginPresentation();
-
-            magazine.PlayAdvance(departing, () =>
-            {
-                if (generation != magazineGeneration)
-                    return;
-
-                magazineAnimationRunning = false;
-                session.EndPresentation();
-
-                if (!transferAnimationRunning &&
-                    !revealAnimationRunning &&
-                    !keyAnimationRunning &&
-                    !followUpRunning &&
-                    state == State.Animating)
-                {
-                    state = State.Idle;
-                }
-            });
+            move.BeginPart();
+            magazine.PlayAdvance(departing, move.EndPart);
         }
 
         // ---------------------------------------------------------
@@ -861,6 +783,15 @@ namespace BallSort
         }
 
         internal BottleView SelectedBottle => selected;
+
+        /// <summary>No selection is lifting or being put back, and no Undo or exclusive action runs: a tap is taken (tests).</summary>
+        internal bool SelectionAtRest => state != State.Animating;
+
+        /// <summary>Committed moves still playing out (tests).</summary>
+        internal int ActiveMoveCount => activeMoves.Count;
+
+        /// <summary>Bottles currently reserved by moves (tests).</summary>
+        internal int ReservedBottleCount => reservations.Count;
 
         // ---------------------------------------------------------
         // GROUP COUNTDOWN

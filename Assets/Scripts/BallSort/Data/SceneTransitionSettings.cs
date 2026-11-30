@@ -20,9 +20,9 @@ namespace BallSort
         [SerializeField] private Vector2 center = new Vector2(0.5f, 0.5f);
         [Tooltip("Soft edge width, as a fraction of the screen height.")]
         [Range(0f, 0.3f)] [SerializeField] private float softness = 0.04f;
-        [Min(0.05f)] [SerializeField] private float closeDuration = 0.45f;
+        [Min(0.05f)] [SerializeField] private float closeDuration = 0.25f;
         [SerializeField] private Ease closeEase = Ease.InCubic;
-        [Min(0.05f)] [SerializeField] private float openDuration = 0.5f;
+        [Min(0.05f)] [SerializeField] private float openDuration = 0.3f;
         [SerializeField] private Ease openEase = Ease.OutCubic;
 
         [Header("Launch screen (app start only)")]

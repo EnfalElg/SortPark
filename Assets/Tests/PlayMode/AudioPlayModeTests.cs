@@ -222,20 +222,20 @@ namespace BallSort.Tests
         }
 
         [UnityTest]
-        public IEnumerator PlayButton_TapSound_KeepsPlayingThroughTheSceneChange()
+        public IEnumerator PlayButton_TapSound_PlaysOnceAtThePress_NotAtTheLevelStart()
         {
             // Independent of the machine's real save (whose current level might not exist yet, which disables Play).
             GameSaveStore.OverrideForTests(new MemoryKeyValueStore());
             try
             {
                 yield return LoadMainMenu();
+                Assert.Less(Audio.Settings.Get(SoundEffect.PlayButton).Clip.length, 1.3f, "The 0.75 s of leading silence is gone.");
                 FindButton("PlayButton").onClick.Invoke();
-                Assert.AreEqual(1, Count(SoundEffect.PlayButton));
+                Assert.AreEqual(1, Count(SoundEffect.PlayButton), "Played once, at the press.");
+                FindButton("PlayButton").onClick.Invoke(); // a repeated tap during the transition
                 yield return WaitFor(() => SceneManager.GetActiveScene().name == "SampleScene");
-                yield return null;
-                Assert.IsNotNull(Audio);
-                Assert.IsTrue(Audio.SfxSource.isPlaying, "The tap still plays in the game scene.");
                 yield return WaitFor(() => !SceneTransition.IsBusy); // the iris finishes inside this test
+                Assert.AreEqual(1, Count(SoundEffect.PlayButton), "Never again, and nothing as the level starts.");
             }
             finally
             {

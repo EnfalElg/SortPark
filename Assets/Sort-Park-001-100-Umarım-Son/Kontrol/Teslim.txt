@@ -1,3 +1,0 @@
-Unity’ye Levels/ içindeki 100 JSON aktarılır. Bu sürümde yeni oynanış ayarı yapılan seviyeler: 65, 79, 80, 85, 89, 94, 99, 100.
-51–100 taraması boostersız ve gerçek Mystery renkleri bilinen modelle yapılmıştır. CSV’de çıkmaz, çözüme erişemeyen farklı durumların erişilebilir durumlara yüzdesidir. Açılışlar, aynı sonucu veren simetrik hamleler birleştirilerek sayılmıştır. Bu turda 51–100 rotaları tüp kimlikleriyle ayrıca yeniden oynatılmıştır.
-Kontrol/Yerlesimler.html üç sıra kullanan tahtaların geometri önizlemesidir. Cihaz kabulü: darkblue tetik + mavi perde görseli, grup animasyonları ve 9:16 ekranda dikey boşluk.

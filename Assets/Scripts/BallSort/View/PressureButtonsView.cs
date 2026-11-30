@@ -150,10 +150,11 @@ namespace BallSort
             }
         }
 
-        public void OnModelChanged()
+        public void OnModelChanged(MoveFootprint involved)
         {
             foreach (Pair pair in pairs)
             {
+                if (!Involves(involved, pair)) continue; // another move's pair: it follows its own move
                 if (pair.Model.IsPressed)
                 {
                     closing.Remove(pair);
@@ -165,11 +166,11 @@ namespace BallSort
             }
         }
 
-        public bool TryPlayAfterLanding(Action done)
+        public bool TryPlayAfterLanding(MoveFootprint involved, Action done)
         {
             foreach (Pair pair in pairs)
             {
-                if (closing.Remove(pair) && !pair.Model.IsPressed) CloseLid(pair);
+                if (Involves(involved, pair) && closing.Remove(pair) && !pair.Model.IsPressed) CloseLid(pair);
             }
 
             // Wait for every press: those already sinking since their ball's first contact, and (should a ball have arrived
@@ -177,7 +178,7 @@ namespace BallSort
             var waiting = new List<Pressing>();
             foreach (Pair pair in pairs)
             {
-                if (!pair.Model.IsPressed) continue;
+                if (!pair.Model.IsPressed || !Involves(involved, pair)) continue;
                 if (!pressing.TryGetValue(pair, out Pressing press))
                 {
                     if (pair.Button.ShowsPressed) continue;
@@ -199,6 +200,10 @@ namespace BallSort
             }
             return true;
         }
+
+        // A pair belongs to a move when its button or its controlled bottle does (null: every move, e.g. an Undo).
+        private static bool Involves(MoveFootprint involved, Pair pair) =>
+            involved == null || involved.Contains(pair.Model.Button) || involved.Contains(pair.Model.Controlled);
 
         // The committed button holds this ball and it has just touched the raised platform: the press starts now, under
         // its bounce.

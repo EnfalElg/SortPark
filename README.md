@@ -95,4 +95,11 @@ Assets/
 
 ## Credits
 
-Sort Park was developed collaboratively as a team project for the Good Job Game Jam 2026.
+- **Software Development:** Enfal Elgörmüş
+- **Product Design & Art:** Collaborative team effort
+
+Responsible for the entire software development 
+process, including software architecture, gameplay 
+systems, blocker and booster implementations, 
+animation systems, UI integration, level management, 
+mobile optimization, and automated testing.
